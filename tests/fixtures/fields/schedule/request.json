@@ -1,0 +1,73 @@
+{
+  "state": "Northline Rail - winter maintenance schedule, effective 2026-12-14.\nInspection dates: 2026-12-20, 2026-12-27, 2027-01-03, 2027-01-10, 2027-01-17, 2027-01-24.\nTrain 402 departs Kings Cross 07:12, arrives York 08:41. The journey takes 1 hour 29 minutes.\nTrain 418 departs 09:05 and arrives York the same day at 10:52.\nSignal engineers on duty per night: between 6 and 9.\nThe next full closure begins 2027-02-01 and lasts 96 hours.\nNight shift starts 22:00 and ends 06:00.\nOn-time performance target: 92%. Service status: planned.\n",
+  "fields": {
+    "effective": {
+      "type": "date",
+      "instructions": "The schedule effective date."
+    },
+    "inspections": {
+      "type": "list",
+      "items": "date",
+      "max_items": 8,
+      "instructions": "Every inspection date, in printed order."
+    },
+    "departs": {
+      "type": "time",
+      "instructions": "The departure time of train 402."
+    },
+    "arrives": {
+      "type": "time",
+      "instructions": "The arrival time of train 402."
+    },
+    "journey": {
+      "type": "duration",
+      "unit": "minutes",
+      "integer": true,
+      "instructions": "The journey time of train 402 in minutes."
+    },
+    "arrival_418": {
+      "type": "datetime",
+      "instructions": "The arrival of train 418 on the reference date."
+    },
+    "crew": {
+      "type": "estimate",
+      "min": 4,
+      "max": 12,
+      "instructions": "Signal engineers on duty per night."
+    },
+    "closure_start": {
+      "type": "date",
+      "instructions": "The start of the next full closure."
+    },
+    "closure": {
+      "type": "duration",
+      "unit": "hours",
+      "integer": true,
+      "instructions": "How long the closure lasts."
+    },
+    "shift_start": {
+      "type": "time",
+      "instructions": "When the night shift starts."
+    },
+    "shift_end": {
+      "type": "time",
+      "instructions": "When the night shift ends."
+    },
+    "on_time_target": {
+      "type": "number",
+      "unit": "percent",
+      "instructions": "The on-time performance target."
+    },
+    "status": {
+      "type": "enum",
+      "enum": [
+        "planned",
+        "delayed",
+        "cancelled",
+        "completed"
+      ],
+      "instructions": "The service status."
+    }
+  },
+  "reference_date": "2026-12-14"
+}

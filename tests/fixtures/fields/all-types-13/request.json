@@ -1,0 +1,84 @@
+{
+  "state": "Weekly operations report, week 50, Rivertown plant, covering 2026-12-07 to 2026-12-13.\nPlant manager: Dana Whitfield.\nOutput: 12,450 units against a target between 11,000 and 14,000.\nDowntime: 3 hours 20 minutes on line 2, on Tuesday.\nThe last inspection passed on 2026-12-12 at 15:40.\nLines inspected and passed: 2026-12-08, 2026-12-10, 2026-12-12.\nDay shift runs 06:00 to 14:00; the night shift runs 22:00 to 06:00.\nOvertime was approved for the week.\nQuality rating: A.\nScrap estimate for next week: between 1.5% and 3%.\nForecast the weekly output for week 51 and week 52.\nRevenue this week: 268,400 EUR. Expenses: 191,250 EUR.\nThe maintenance contract renews on 2027-01-15.\n",
+  "fields": {
+    "manager": {
+      "type": "text",
+      "instructions": "The plant manager."
+    },
+    "output": {
+      "type": "number",
+      "integer": true,
+      "instructions": "The units produced."
+    },
+    "week_end": {
+      "type": "date",
+      "instructions": "The last day of the reported week."
+    },
+    "inspection": {
+      "type": "datetime",
+      "instructions": "When the last inspection passed."
+    },
+    "shift_start": {
+      "type": "time",
+      "instructions": "When the day shift starts."
+    },
+    "downtime": {
+      "type": "duration",
+      "unit": "minutes",
+      "integer": true,
+      "instructions": "The downtime on line 2 in minutes."
+    },
+    "passed_lines": {
+      "type": "list",
+      "items": "date",
+      "max_items": 6,
+      "instructions": "The dates of the inspections that passed."
+    },
+    "overtime": {
+      "type": "boolean",
+      "instructions": "True if overtime was approved."
+    },
+    "quality": {
+      "type": "enum",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "instructions": "The quality rating."
+    },
+    "scrap": {
+      "type": "estimate",
+      "min": 0,
+      "max": 5,
+      "unit": "percent",
+      "instructions": "Next week's scrap rate."
+    },
+    "output_forecast": {
+      "type": "forecast",
+      "min": 10000,
+      "max": 15000,
+      "horizon": 2,
+      "interval": "week",
+      "instructions": "Weekly output for weeks 51 and 52."
+    },
+    "margin": {
+      "type": "compute",
+      "decimals": 2,
+      "instructions": "Revenue minus expenses."
+    },
+    "plant": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "text"
+        },
+        "manager": {
+          "type": "text"
+        }
+      },
+      "instructions": "The plant name and its manager."
+    }
+  }
+}

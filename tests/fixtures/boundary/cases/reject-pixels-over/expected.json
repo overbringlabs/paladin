@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-pixels-over",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "invalid_image",
+    "error_message": "image dimensions are too large"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py"
+  ],
+  "note": "4000x4001 = 16,004,000 px > MAX_PIXELS (16,000,000)."
+}

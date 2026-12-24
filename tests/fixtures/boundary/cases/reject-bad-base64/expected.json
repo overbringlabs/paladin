@@ -1,0 +1,12 @@
+{
+  "fixture": "boundary/cases/reject-bad-base64",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "invalid_image",
+    "error_message": "image base64 is malformed"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py"
+  ]
+}

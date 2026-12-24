@@ -1,0 +1,12 @@
+{
+  "fixture": "boundary/cases/reject-step-larger-than-range",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "estimate pick: step 2 is larger than the range 0 to 1"
+  },
+  "contract_sources": [
+    "clairic_runtime/clair_schema.py"
+  ]
+}

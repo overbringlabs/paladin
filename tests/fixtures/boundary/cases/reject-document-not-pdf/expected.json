@@ -1,0 +1,12 @@
+{
+  "fixture": "boundary/cases/reject-document-not-pdf",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "document content type must be application/pdf"
+  },
+  "contract_sources": [
+    "clairic_runtime/documents.py"
+  ]
+}

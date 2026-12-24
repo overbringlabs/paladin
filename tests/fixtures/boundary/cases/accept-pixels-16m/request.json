@@ -1,0 +1,14 @@
+{
+  "state": "text",
+  "images": [
+    {
+      "content_type": "image/png",
+      "$file": "payloads/pixels-ok.png"
+    }
+  ],
+  "fields": {
+    "when": {
+      "type": "date"
+    }
+  }
+}

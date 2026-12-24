@@ -1,0 +1,15 @@
+{
+  "state": "text",
+  "images": [
+    {
+      "content_type": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAYUlEQVR4nO3PQQ0AIBDAMMC/tBOFCB4Nyapg2zOzfnZ0wKsGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAub6QLkqkS8agAAAABJRU5ErkJggg==",
+      "rotation": 90.5
+    }
+  ],
+  "fields": {
+    "when": {
+      "type": "date"
+    }
+  }
+}

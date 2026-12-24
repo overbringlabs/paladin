@@ -1,0 +1,27 @@
+{
+  "fixture": "receipts/case-02-invoice",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "merchant": "Bluepeak Components Ltd",
+    "invoice_number": "BP-2026-1183",
+    "date": "2026-11-28",
+    "subtotal": 52.5,
+    "vat": 10.5,
+    "total": 63.0,
+    "items": [
+      "Sensor array",
+      "Controller board"
+    ]
+  },
+  "basis": "ground_truth entries are the render parameters of image.* : generators/gen_receipts.py drew exactly these strings and numbers. The oracle (deferred) compares paladin and reference outputs to these.",
+  "image": {
+    "file": "image.png",
+    "format": "image/png",
+    "width": 760,
+    "height": 526,
+    "bytes": 33023
+  }
+}

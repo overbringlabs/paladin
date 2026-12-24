@@ -1,0 +1,34 @@
+{
+ "fixture": "boundary/cases/reject-source-only-knowledge",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ClairRequestError",
+    "message": "field amount: source_only cannot permit knowledge answers"
+   },
+   {
+    "type": "ValueError",
+    "message": "field amount: source_only cannot permit knowledge answers"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "validation_error",
+  "error_message": "field amount: source_only cannot permit knowledge answers"
+ },
+ "hashes": {
+  "request_file_sha256": "5f6ee64654936d78bae1816f9976f6aae293ee6556c5b1b812d03ee86ce2336d",
+  "expanded_request_sha256": "b37fd162abc2fbfc200054ae137e13e5b715c3affd4ffb8a18efa3593bd5be3d"
+ }
+}

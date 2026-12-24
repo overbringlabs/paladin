@@ -1,0 +1,517 @@
+{
+ "provenance": {
+  "generator": "tests/heuristics/gen_vision_pdf.py",
+  "generator_sha256": "6ee83d8a9a3f257464a5edb13ae7b575822f26b10d8ce0fbfab69518a0994355",
+  "generated_utc": "2026-12-16T09:02:32+00:00",
+  "oracle": {
+   "python": "3.13.5",
+   "pillow": "13.0.0",
+   "pypdfium2": "5.15.2",
+   "numpy": "2.5.5",
+   "pdfium_so_sha256": "c76dc0f7839644bfa7c3e3107a6068df714e339c861bb7d4519907b821d427f9"
+  },
+  "reference_sha256": {
+   "documents.py": "58c9437b67292bbc5742970e8ca8ebd172acfacbfb1baac09bbaeb27a650adfa",
+   "orientation.py": "85fe917c56f14a84a80b628500424ffd36357a3cf48bffa16f51f903ca0db49f",
+   "embedded.py": "096f097e861d17b873f018d71ee026a504b447eb8d4e377dd666e891e38b4b0e"
+  },
+  "fixture_sha256": {
+   "pdf-1p.pdf": "5795fd85571b8a05005aac19bed7c3498c289cfdc26fbbc46c76326fe5524ab9",
+   "pdf-2p.pdf": "0c3e3b84b4ba1b228248838321b2ffd7ccf9c4e33318feafc43d2f723a3987c7",
+   "pdf-3p.pdf": "24b62e40a7cc2afa577f23001a6b0cc89fe84e2be1b615cc87ba56d8bcc75cb5",
+   "pdf-4p.pdf": "d244ea973138627b6ba1b82abe55714279721bc6b06dcf45101d9c9d4eee73ae"
+  },
+  "note": "renders are the FULL reference path: ClairDocument.render() (gate + scale spec + white fill + FPDF_ANNOT + to_pil BGR->RGB + orient_document). Paths in this golden are relative to paladin/tests/."
+ },
+ "renders": [
+  {
+   "name": "pdf-1p",
+   "page_count": 1,
+   "pages": [
+    {
+     "index": 0,
+     "dims": [
+      1224,
+      1584
+     ],
+     "png": "fixtures/vision/renders/pdf-1p-p0.png",
+     "png_sha256": "d56cef26b327990ba533b4d215b09ecf129ac657b9b464cfc4587a4c0aa76a7d",
+     "rgb_sha256": "c18301c4a9f69d6cdf6d03ae3084353fe104a85512169ee2392da02462613c8b"
+    }
+   ],
+   "geometry": [
+    {
+     "index": 0,
+     "size_pt": [
+      612.0,
+      792.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      1224,
+      1584
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pdf-2p",
+   "page_count": 2,
+   "pages": [
+    {
+     "index": 0,
+     "dims": [
+      1224,
+      1584
+     ],
+     "png": "fixtures/vision/renders/pdf-2p-p0.png",
+     "png_sha256": "2200041827d51bdaa0872843033c8ac2af8dc695e1026edb01cb176bcd3fce73",
+     "rgb_sha256": "743b0fe20c51ce196194489048568c945da50b0f8dac20dd5b5af29ddaf07100"
+    },
+    {
+     "index": 1,
+     "dims": [
+      1224,
+      1584
+     ],
+     "png": "fixtures/vision/renders/pdf-2p-p1.png",
+     "png_sha256": "2e4a289235474d1e7e135d5985312641535abe42228eed13e5d06adf52bfdf5f",
+     "rgb_sha256": "fd948cdd5702231121ef53a1789be4d457416d0e0cb41b74cd6c84cb1f349457"
+    }
+   ],
+   "geometry": [
+    {
+     "index": 0,
+     "size_pt": [
+      612.0,
+      792.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      1224,
+      1584
+     ]
+    },
+    {
+     "index": 1,
+     "size_pt": [
+      612.0,
+      792.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      1224,
+      1584
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pdf-3p",
+   "page_count": 3,
+   "pages": [
+    {
+     "index": 0,
+     "dims": [
+      1224,
+      1584
+     ],
+     "png": "fixtures/vision/renders/pdf-3p-p0.png",
+     "png_sha256": "c86d1930404a52a4e085df3858794634028bbc6c741f302c1c2f0286a8e29f26",
+     "rgb_sha256": "7e2bfd3484d1e30aa0d3511c67ea19bd236bab2b47a195dba74e5f8acb30b357"
+    },
+    {
+     "index": 1,
+     "dims": [
+      1224,
+      1584
+     ],
+     "png": "fixtures/vision/renders/pdf-3p-p1.png",
+     "png_sha256": "184b8405646356668c6ffc62a9d5132b2ac7f2c62a24fba0aac256456a68ba11",
+     "rgb_sha256": "b153b84e78f9fb96bf2cbe974ce0dadc833e2836d84a0bf3f87ee13977e7abec"
+    },
+    {
+     "index": 2,
+     "dims": [
+      1224,
+      1584
+     ],
+     "png": "fixtures/vision/renders/pdf-3p-p2.png",
+     "png_sha256": "72c0d6f714412cea331d2864c4cae04887703218fb115a9aa4ee199faa28d28d",
+     "rgb_sha256": "160b6a399c442313feba74cdae4b4d1ee7d70e84426b5b64d672bff6fe84b763"
+    }
+   ],
+   "geometry": [
+    {
+     "index": 0,
+     "size_pt": [
+      612.0,
+      792.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      1224,
+      1584
+     ]
+    },
+    {
+     "index": 1,
+     "size_pt": [
+      612.0,
+      792.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      1224,
+      1584
+     ]
+    },
+    {
+     "index": 2,
+     "size_pt": [
+      612.0,
+      792.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      1224,
+      1584
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pdf-4p",
+   "page_count": 4,
+   "pages": [
+    {
+     "index": 0,
+     "dims": [
+      1224,
+      1584
+     ],
+     "png": "fixtures/vision/renders/pdf-4p-p0.png",
+     "png_sha256": "05fd7e5c226bbd16f5f9a0491a0f2c57dbc58572d7e8b17e06f57e9419de7884",
+     "rgb_sha256": "c25a63bab9bf0bf678309b46b0d4ff176be92d2cf4fe1fab3e68377da8856525"
+    },
+    {
+     "index": 1,
+     "dims": [
+      1224,
+      1584
+     ],
+     "png": "fixtures/vision/renders/pdf-4p-p1.png",
+     "png_sha256": "7afb8a47789add221b739626ec0a929242e6456d753965c356df1ec390439c08",
+     "rgb_sha256": "b99ab9bbf768a333ce2104754a4a0f30ef7d0d9833a50c155ce67f6f13c2da25"
+    },
+    {
+     "index": 2,
+     "dims": [
+      1224,
+      1584
+     ],
+     "png": "fixtures/vision/renders/pdf-4p-p2.png",
+     "png_sha256": "248bb44159b788adfdb9a690ff6e2b3023084796e25e22303be5da739a896514",
+     "rgb_sha256": "4b27a6c35deb42c946bb82bb7a21afe6d6dba91487220b2e212a482cb74be5d3"
+    },
+    {
+     "index": 3,
+     "dims": [
+      1224,
+      1584
+     ],
+     "png": "fixtures/vision/renders/pdf-4p-p3.png",
+     "png_sha256": "ba614160316d98194c7bc506baaa13efe00af29eac9f7fcb010a7e8dea0ffea9",
+     "rgb_sha256": "9c6290a6cd56423fc00d56859ccb99150aac84d9b0624ea0911703ee4ee4aa47"
+    }
+   ],
+   "geometry": [
+    {
+     "index": 0,
+     "size_pt": [
+      612.0,
+      792.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      1224,
+      1584
+     ]
+    },
+    {
+     "index": 1,
+     "size_pt": [
+      612.0,
+      792.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      1224,
+      1584
+     ]
+    },
+    {
+     "index": 2,
+     "size_pt": [
+      612.0,
+      792.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      1224,
+      1584
+     ]
+    },
+    {
+     "index": 3,
+     "size_pt": [
+      612.0,
+      792.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      1224,
+      1584
+     ]
+    }
+   ]
+  },
+  {
+   "name": "synth-large",
+   "page_count": 1,
+   "pages": [
+    {
+     "index": 0,
+     "dims": [
+      2000,
+      2000
+     ],
+     "png": "fixtures/vision/renders/synth-large-p0.png",
+     "png_sha256": "c61421f910d243ec811b1eb07fa3fc974831c7c0dc23038a80503a85dc92e81e",
+     "rgb_sha256": "91a7c6583b5d43b1865702ff18a42a728ffcdd31a3bac1827418af0caddc8883"
+    }
+   ],
+   "geometry": [
+    {
+     "index": 0,
+     "size_pt": [
+      2000.0,
+      2000.0
+     ],
+     "scale": 1.0,
+     "render_dims": [
+      2000,
+      2000
+     ]
+    }
+   ]
+  },
+  {
+   "name": "synth-odd",
+   "page_count": 1,
+   "pages": [
+    {
+     "index": 0,
+     "dims": [
+      1226,
+      1586
+     ],
+     "png": "fixtures/vision/renders/synth-odd-p0.png",
+     "png_sha256": "367ed504ed1a545f5c399f64918568d304276d19c012a88ca511ad6ee13be278",
+     "rgb_sha256": "54007dd0592e22723898d20983c662dd17d96dc1ab3dacd1891ec40f609853f9"
+    }
+   ],
+   "geometry": [
+    {
+     "index": 0,
+     "size_pt": [
+      613.0,
+      793.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      1226,
+      1586
+     ]
+    }
+   ]
+  },
+  {
+   "name": "synth-wide",
+   "page_count": 1,
+   "pages": [
+    {
+     "index": 0,
+     "dims": [
+      2400,
+      800
+     ],
+     "png": "fixtures/vision/renders/synth-wide-p0.png",
+     "png_sha256": "9230cb3dc15909098d8d0dcf780635fe36cf19c9ad5915d305cac02c8ece2846",
+     "rgb_sha256": "862e0189b04d836786daf9682ffe10fa95ffff772575919c1f4ddb36ef7dee35"
+    }
+   ],
+   "geometry": [
+    {
+     "index": 0,
+     "size_pt": [
+      1200.0,
+      400.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      2400,
+      800
+     ]
+    }
+   ]
+  },
+  {
+   "name": "synth-tiny",
+   "page_count": 1,
+   "pages": [
+    {
+     "index": 0,
+     "dims": [
+      144,
+      144
+     ],
+     "png": "fixtures/vision/renders/synth-tiny-p0.png",
+     "png_sha256": "65c717e2a93ef96ae7c7ba76d7f18fc727eae850de1fc5961c7a11804505d3ad",
+     "rgb_sha256": "8f5ad1d90ee9beed355e16a9bf4f9deb1aa6f3d2f72847a75b7ba0ff77c913b2"
+    }
+   ],
+   "geometry": [
+    {
+     "index": 0,
+     "size_pt": [
+      72.0,
+      72.0
+     ],
+     "scale": 2.0,
+     "render_dims": [
+      144,
+      144
+     ]
+    }
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "case": "truncated-header",
+   "input_b64": "JVBERi0=",
+   "raised": "ValueError",
+   "message": "PDF cannot be opened or rendered; encrypted PDFs are unsupported"
+  },
+  {
+   "case": "header-only",
+   "input_b64": "JVBERi0xLjcK",
+   "raised": "ValueError",
+   "message": "PDF cannot be opened or rendered; encrypted PDFs are unsupported"
+  },
+  {
+   "case": "garbage-body",
+   "input_b64": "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",
+   "raised": "ValueError",
+   "message": "PDF cannot be opened or rendered; encrypted PDFs are unsupported"
+  },
+  {
+   "case": "truncated-fixture",
+   "input_b64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFs0IDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNjEyIDc5Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgPj4gPj4gL0NvbnRlbnRzIDU=",
+   "raised": "ValueError",
+   "message": "PDF cannot be opened or rendered; encrypted PDFs are unsupported"
+  }
+ ],
+ "gate": [
+  {
+   "case": "synth-5p/avail-4",
+   "available_pages": 4,
+   "raised": "ValueError",
+   "message": "PDF pages and images together must not exceed 4"
+  },
+  {
+   "case": "synth-5p/avail-5",
+   "available_pages": 5,
+   "ok_pages": 5,
+   "dims": [
+    [
+     1224,
+     1584
+    ],
+    [
+     1224,
+     1584
+    ],
+    [
+     1224,
+     1584
+    ],
+    [
+     1224,
+     1584
+    ],
+    [
+     1224,
+     1584
+    ]
+   ]
+  },
+  {
+   "case": "pdf-4p/avail-3",
+   "available_pages": 3,
+   "raised": "ValueError",
+   "message": "PDF pages and images together must not exceed 4"
+  },
+  {
+   "case": "pdf-4p/avail-4",
+   "available_pages": 4,
+   "ok_pages": 4,
+   "dims": [
+    [
+     1224,
+     1584
+    ],
+    [
+     1224,
+     1584
+    ],
+    [
+     1224,
+     1584
+    ],
+    [
+     1224,
+     1584
+    ]
+   ]
+  },
+  {
+   "case": "pdf-1p/avail-0",
+   "available_pages": 0,
+   "raised": "ValueError",
+   "message": "PDF pages and images together must not exceed 4"
+  },
+  {
+   "case": "pdf-2p/avail-1",
+   "available_pages": 1,
+   "raised": "ValueError",
+   "message": "PDF pages and images together must not exceed 4"
+  },
+  {
+   "case": "pdf-2p/avail-2",
+   "available_pages": 2,
+   "ok_pages": 2,
+   "dims": [
+    [
+     1224,
+     1584
+    ],
+    [
+     1224,
+     1584
+    ]
+   ]
+  }
+ ]
+}

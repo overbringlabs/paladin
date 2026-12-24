@@ -1,0 +1,259 @@
+{
+ "fixture": "seed-pr33729/case-invalid",
+ "expect_each": "reject",
+ "bodies": [
+  {
+   "id": 1,
+   "reason": "fields must declare at least one field",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ValidationError",
+     "message": "1 validation error for PredictRequest\n  fields must declare at least one field [type=empty_fields, input_value={'state': 'text', 'fields': {}}, input_type=dict]"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 2,
+   "reason": "state must be non-empty when no images are sent",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ValidationError",
+     "message": "1 validation error for PredictRequest\n  state must be non-empty when no images are sent [type=empty_state, input_value={'state': ' ', 'fields': {'a': {'type': 'date'}}}, input_type=dict]"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 3,
+   "reason": "PR #33729 is the text-only head-read port: generative types are rejected",
+   "status": "accept",
+   "error": null,
+   "wall_seconds": 0.59
+  },
+  {
+   "id": 4,
+   "reason": "field names must match FIELD_NAME: ^[A-Za-z_][A-Za-z0-9_.\\-]{0,63}$ (first char a letter or underscore)",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ClairRequestError",
+     "message": "invalid field name '1a'"
+    },
+    {
+     "type": "ValueError",
+     "message": "invalid field name '1a'"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 5,
+   "reason": "date specs take no unit: unknown option",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ClairRequestError",
+     "message": "field a: unknown options ['unit']"
+    },
+    {
+     "type": "ValueError",
+     "message": "field a: unknown options ['unit']"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 6,
+   "reason": "decimals must be an integer from 0 to MAX_DECIMALS (6)",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ClairRequestError",
+     "message": "field a: decimals must be an integer from 0 to 6"
+    },
+    {
+     "type": "ValueError",
+     "message": "field a: decimals must be an integer from 0 to 6"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 7,
+   "reason": "duration unit must be one of seconds, minutes, hours, days, weeks, months, years",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ClairRequestError",
+     "message": "duration a needs a unit in ('seconds', 'minutes', 'hours', 'days', 'weeks', 'months', 'years')"
+    },
+    {
+     "type": "ValueError",
+     "message": "duration a needs a unit in ('seconds', 'minutes', 'hours', 'days', 'weeks', 'months', 'years')"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 8,
+   "reason": "estimate needs finite min < max",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ClairRequestError",
+     "message": "field a has an invalid range"
+    },
+    {
+     "type": "ValueError",
+     "message": "field a has an invalid range"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 9,
+   "reason": "scale 'log' needs min > 0",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ClairRequestError",
+     "message": "log field a needs a positive minimum"
+    },
+    {
+     "type": "ValueError",
+     "message": "log field a needs a positive minimum"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 10,
+   "reason": "string bounds make a date estimate; 2026-02-30 is not a real ISO date",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ClairRequestError",
+     "message": "date estimate a needs ISO bounds and a step in days, 'month', or 'year'"
+    },
+    {
+     "type": "ValueError",
+     "message": "date estimate a needs ISO bounds and a step in days, 'month', or 'year'"
+    },
+    {
+     "type": "ValueError",
+     "message": "day is out of range for month"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 11,
+   "reason": "horizon must be an integer from 1 to MAX_FORECAST_HORIZON (64)",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ClairRequestError",
+     "message": "forecast a needs an integer horizon from 1 to 64"
+    },
+    {
+     "type": "ValueError",
+     "message": "forecast a needs an integer horizon from 1 to 64"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 12,
+   "reason": "max_items must be an integer from 0 to MAX_LIST_ITEMS (32)",
+   "status": "accept",
+   "error": null,
+   "wall_seconds": 1.45
+  },
+  {
+   "id": 13,
+   "reason": "PR #33729 supports only lists of dates in the head port",
+   "status": "accept",
+   "error": null,
+   "wall_seconds": 0.42
+  },
+  {
+   "id": 14,
+   "reason": "the generated list item name a.item1 collides with a declared field",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ClairRequestError",
+     "message": "Generated list field conflicts with a.item1"
+    },
+    {
+     "type": "ValueError",
+     "message": "Generated list field conflicts with a.item1"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 15,
+   "reason": "forecast step a.1 collides with a declared field",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ClairRequestError",
+     "message": "forecast a step a.1 collides with another field"
+    },
+    {
+     "type": "ValueError",
+     "message": "forecast a step a.1 collides with another field"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 16,
+   "reason": "PR #33729 rejects images outright (text-only port)",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ValidationError",
+     "message": "1 validation error for PredictRequest\nimages.0\n  image must be an embedded base64 data URI [type=invalid_image, input_value='x', input_type=str]"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 17,
+   "reason": "reference_date must be an ISO date",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ClairRequestError",
+     "message": "reference_date must be an ISO date, got 'yesterday'"
+    },
+    {
+     "type": "ValueError",
+     "message": "reference_date must be an ISO date, got 'yesterday'"
+    },
+    {
+     "type": "ValueError",
+     "message": "Invalid isoformat string: 'yesterday'"
+    }
+   ],
+   "wall_seconds": 0.0
+  },
+  {
+   "id": 18,
+   "reason": "unknown top-level key: PredictRequest is extra=forbid",
+   "status": "reject",
+   "error": [
+    {
+     "type": "ValidationError",
+     "message": "1 validation error for PredictRequest\nstream\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+    }
+   ],
+   "wall_seconds": 0.0
+  }
+ ]
+}

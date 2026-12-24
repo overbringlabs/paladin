@@ -1,0 +1,109 @@
+{
+ "fixture": "fields/invoice-compute",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "goods_total": {
+    "type": "compute",
+    "p_null": 0.004320177715271711,
+    "guess": 1055,
+    "confidence": 0.5207002993335643,
+    "value": 1055
+   },
+   "discount": {
+    "type": "compute",
+    "p_null": 0.003281365381553769,
+    "guess": 105,
+    "confidence": 0.06635125031943337,
+    "value": 105
+   },
+   "goods_after_discount": {
+    "type": "compute",
+    "p_null": 0.0047638011164963245,
+    "guess": 105.5,
+    "confidence": 0.005896371620575047,
+    "value": 105.5
+   },
+   "shipping": {
+    "type": "number",
+    "value": 18.4,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "18.4",
+    "span": [
+     273,
+     278
+    ],
+    "p_null": 8.478758386557561e-05,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9989744288002587,
+    "log_probability": -0.0010260974577249726,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "vat": {
+    "type": "compute",
+    "p_null": 0.002787388162687421,
+    "guess": 158.52,
+    "confidence": 0.004259747297798897,
+    "value": 158.52
+   },
+   "grand_total": {
+    "type": "compute",
+    "p_null": 0.00490013649687171,
+    "guess": 109.48,
+    "confidence": 0.0005032720075917172,
+    "value": 109.48
+   },
+   "issued": {
+    "type": "date",
+    "p_null": 0.005689406767487526,
+    "guess": "2026-11-03",
+    "confidence": 0.9377961509458048,
+    "value": "2026-11-03"
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 138,
+   "image_tokens": 0,
+   "schema_tokens": 700,
+   "input_tokens": 976,
+   "output_tokens": 5,
+   "passes": 5
+  }
+ },
+ "error": null,
+ "wall_seconds": 1.16,
+ "usage": {
+  "state_tokens": 138,
+  "image_tokens": 0,
+  "schema_tokens": 700,
+  "input_tokens": 976,
+  "output_tokens": 5,
+  "passes": 5
+ },
+ "shim": {
+  "native": 1,
+  "fallback": 1488,
+  "fallback_shapes": {
+   "(4096, 8192)": 192,
+   "(4096, 4096)": 336,
+   "(4096, 32)": 288,
+   "(4096, 12288)": 384,
+   "(12288, 4096)": 192,
+   "(4096, 1024)": 96
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "be789b2cc5f026fb7fc1d48392ab9adba8f8b2b25053f2199742edccab95f3dc",
+  "expanded_request_sha256": "f6de4a81b4929e17cd0f83ae2999615eb84dd85bbb7e929038f21e4baad49fc6"
+ }
+}

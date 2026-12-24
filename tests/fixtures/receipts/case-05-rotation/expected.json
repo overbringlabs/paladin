@@ -1,0 +1,31 @@
+{
+  "fixture": "receipts/case-05-rotation",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "merchant": "Hillside Deli",
+    "date": "2026-12-06",
+    "time": "12:10:00",
+    "subtotal": 10.45,
+    "total": 10.45,
+    "payment_method": "cash",
+    "items": [
+      "Ham sandwich",
+      "Iced tea",
+      "Crisps, ready salted"
+    ],
+    "change": 4.55
+  },
+  "basis": "ground_truth entries are the render parameters of image.* : generators/gen_receipts.py drew exactly these strings and numbers. The oracle (deferred) compares paladin and reference outputs to these.",
+  "image": {
+    "file": "image.png",
+    "format": "image/png",
+    "width": 524,
+    "height": 760,
+    "bytes": 37448
+  },
+  "note": "image.png is the upright receipt rotated 90 degrees counter-clockwise at storage time; request.json declares rotation: 90 (clockwise degrees to apply). api.py ClairImage.to_pil does rotate(-90, expand=True), so the runtime reads it upright and the ground truth equals the upright render.",
+  "rotation_flag": 90
+}

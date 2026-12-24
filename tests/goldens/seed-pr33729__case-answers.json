@@ -1,0 +1,104 @@
+{
+ "fixture": "seed-pr33729/case-answers",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "total": {
+    "type": "compute",
+    "p_null": 0.01095763873308897,
+    "guess": 11.2,
+    "confidence": 0.0013638237457767536,
+    "value": 11.2
+   },
+   "delta": {
+    "type": "compute",
+    "p_null": 0.21695691347122192,
+    "guess": 11,
+    "confidence": 0.030683486556332608,
+    "value": 11
+   },
+   "term": {
+    "type": "duration",
+    "p_null": 0.017025651410222054,
+    "unit": "days",
+    "guess": 30,
+    "confidence": 0.07490649344938388,
+    "value": 30
+   },
+   "start": {
+    "type": "datetime",
+    "p_null": 0.21243873238563538,
+    "guess": "2015-05-05T15:00:00",
+    "confidence": 6.018930293542563e-07,
+    "value": "2015-05-05T15:00:00"
+   },
+   "none": {
+    "type": "time",
+    "p_null": 0.905433714389801,
+    "guess": "15:10:00",
+    "confidence": 0.009767293354795602,
+    "value": null
+   },
+   "days": {
+    "type": "list",
+    "value": [],
+    "confidences": [],
+    "confidence": 0.9429011940956116,
+    "valid": true,
+    "complete": true,
+    "p_null": 0.9429011940956116,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": []
+   },
+   "users": {
+    "type": "estimate",
+    "value": 47.56129096901034,
+    "mean": 47.56129096901034,
+    "median": 30.841076648775772,
+    "p10": 1.4140588007963082,
+    "p90": 117.7511440907793,
+    "p_below": 5.6274813687196e-05,
+    "p_above": 0.0010802503675222397
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 1,
+   "image_tokens": 0,
+   "schema_tokens": 705,
+   "input_tokens": 706,
+   "output_tokens": 0,
+   "passes": 1
+  }
+ },
+ "error": null,
+ "wall_seconds": 0.48,
+ "usage": {
+  "state_tokens": 1,
+  "image_tokens": 0,
+  "schema_tokens": 705,
+  "input_tokens": 706,
+  "output_tokens": 0,
+  "passes": 1
+ },
+ "shim": {
+  "native": 1,
+  "fallback": 248,
+  "fallback_shapes": {
+   "(4096, 8192)": 32,
+   "(4096, 4096)": 56,
+   "(4096, 32)": 48,
+   "(4096, 12288)": 64,
+   "(12288, 4096)": 32,
+   "(4096, 1024)": 16
+  }
+ },
+ "expected": {
+  "answers": "pr-validated deterministic"
+ },
+ "hashes": {
+  "request_file_sha256": "c13e7adfdf5375f459567dea8ecdfeb6df39ba4aac33f691bd418d846cb405b1",
+  "expanded_request_sha256": "031b3d2ec7baccec104599907480431bf70050c566ce98398d47a581bbe89c2b"
+ }
+}

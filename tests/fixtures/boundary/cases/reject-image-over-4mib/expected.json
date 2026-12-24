@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-image-over-4mib",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "image_too_large",
+    "error_message": "image exceeds the decoded byte limit"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py"
+  ],
+  "note": "pad-4mib-plus.png decodes to 4,194,307 bytes > MAX_IMAGE_BYTES (4,194,304)."
+}

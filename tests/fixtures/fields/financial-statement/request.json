@@ -1,0 +1,79 @@
+{
+  "state": "Meridian Textiles AS - income statement, fiscal year 2025, audited.\nRevenue 4,820,000 EUR. Cost of goods sold 2,955,000 EUR. Gross profit 1,865,000 EUR.\nOperating expenses 1,204,500 EUR. Operating profit 660,500 EUR.\nTax 147,800 EUR. Net profit 512,700 EUR.\nAudit opinion: unqualified.\nBalance sheet at 2025-12-31: current assets 2,310,000 EUR, non-current assets 4,150,000 EUR, total assets 6,460,000 EUR, equity 3,905,000 EUR, liabilities 2,555,000 EUR.\nRevenue guidance for the next quarter: growth between 2% and 8% over the prior-year quarter.\nMonthly revenue for October, November and December 2025: 412,000; 438,500; 451,200 EUR.\nForecast the monthly revenue for January and February 2026.\n",
+  "fields": {
+    "revenue": {
+      "type": "number",
+      "instructions": "The printed revenue."
+    },
+    "cogs": {
+      "type": "number",
+      "instructions": "The printed cost of goods sold."
+    },
+    "gross_profit": {
+      "type": "compute",
+      "instructions": "Revenue minus cost of goods sold."
+    },
+    "operating_expenses": {
+      "type": "number",
+      "instructions": "The printed operating expenses."
+    },
+    "operating_profit": {
+      "type": "compute",
+      "instructions": "Gross profit minus operating expenses."
+    },
+    "net_profit": {
+      "type": "compute",
+      "instructions": "Operating profit minus tax."
+    },
+    "opinion": {
+      "type": "enum",
+      "enum": [
+        "unqualified",
+        "qualified",
+        "adverse",
+        "disclaimer"
+      ],
+      "instructions": "The audit opinion."
+    },
+    "fiscal_year_end": {
+      "type": "date",
+      "instructions": "The balance sheet date."
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "current": {
+          "type": "number"
+        },
+        "noncurrent": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "instructions": "The balance sheet asset rows."
+    },
+    "growth_estimate": {
+      "type": "estimate",
+      "min": 0,
+      "max": 20,
+      "unit": "percent",
+      "instructions": "Next-quarter revenue growth."
+    },
+    "monthly_revenue": {
+      "type": "list",
+      "items": "number",
+      "max_items": 5,
+      "instructions": "The three printed monthly revenues, in order."
+    },
+    "revenue_forecast": {
+      "type": "forecast",
+      "min": 300000,
+      "max": 600000,
+      "horizon": 2,
+      "interval": "month",
+      "instructions": "Monthly revenue for January and February 2026."
+    }
+  }
+}

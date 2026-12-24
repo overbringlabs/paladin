@@ -1,0 +1,111 @@
+{
+ "fixture": "seed-pr33729/case-parse",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "when": {
+    "type": "date",
+    "p_null": 0.8769745230674744,
+    "guess": "2010-03-05",
+    "confidence": 0.00202859509576918,
+    "value": null
+   },
+   "days": {
+    "type": "list",
+    "value": [],
+    "confidences": [],
+    "confidence": 0.9983019828796387,
+    "valid": true,
+    "complete": true,
+    "p_null": 0.9983019828796387,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": []
+   },
+   "sales": {
+    "type": "forecast",
+    "value": [
+     2.039417048118951,
+     1.9959717416672114
+    ],
+    "median": [
+     1.876475534286848,
+     1.6206449013100106
+    ],
+    "p10": [
+     0.018192094033939184,
+     0.017249176656207257
+    ],
+    "p90": [
+     5.014184066877348,
+     5.0166243543841595
+    ],
+    "steps": [
+     {
+      "value": 2.039417048118951,
+      "mean": 2.039417048118951,
+      "median": 1.876475534286848,
+      "p10": 0.018192094033939184,
+      "p90": 5.014184066877348,
+      "p_below": 0.00024035417300183326,
+      "p_above": 0.001607183599844575
+     },
+     {
+      "value": 1.9959717416672114,
+      "mean": 1.9959717416672114,
+      "median": 1.6206449013100106,
+      "p10": 0.017249176656207257,
+      "p90": 5.0166243543841595,
+      "p_below": 0.00024675537133589387,
+      "p_above": 0.0016789931105449796
+     }
+    ]
+   },
+   "ratio": {
+    "type": "compute",
+    "p_null": 0.027269437909126282,
+    "guess": 0.1,
+    "confidence": 0.13903260300943981,
+    "value": 0.1
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 1,
+   "image_tokens": 0,
+   "schema_tokens": 715,
+   "input_tokens": 716,
+   "output_tokens": 0,
+   "passes": 1
+  }
+ },
+ "error": null,
+ "wall_seconds": 0.47,
+ "usage": {
+  "state_tokens": 1,
+  "image_tokens": 0,
+  "schema_tokens": 715,
+  "input_tokens": 716,
+  "output_tokens": 0,
+  "passes": 1
+ },
+ "shim": {
+  "native": 1,
+  "fallback": 248,
+  "fallback_shapes": {
+   "(4096, 8192)": 32,
+   "(4096, 4096)": 56,
+   "(4096, 32)": 48,
+   "(4096, 12288)": 64,
+   "(12288, 4096)": 32,
+   "(4096, 1024)": 16
+  }
+ },
+ "expected": {
+  "parse": "accept"
+ },
+ "hashes": {
+  "request_file_sha256": "3b9e1a68da7096b8fc5c064855a485507a79751a7a0f2be1e7a1d2929fbbb1fb",
+  "expanded_request_sha256": "157edb383ff291c76b472be08bb82ff482505b992eda03c5bbe55382bc2c69a4"
+ }
+}

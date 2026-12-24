@@ -1,0 +1,305 @@
+# paladin
+
+A standalone runtime for [Cloudflare's clairic-flash](https://huggingface.co/Cloudflare/clairic-flash):
+a pruned [llama.cpp](https://github.com/ggml-org/llama.cpp) variant that loads
+[GGUF](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md) quantizations and serves the full
+`/v1/extraction` API natively — single binary, CUDA + Vulkan + CPU, multi-slot, no Python.
+
+clairic-flash is a 9B System One **extraction** model
+([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) open weights): given a
+document state, a JSON field schema, and optional images/PDFs, it returns per-field typed
+answers with confidences. The reference runtime is Python; paladin implements the same wire
+contract against GGUF artifacts — the typed extraction head, the generative AR path, and
+image/document/PDF media serving. Upstream llama.cpp support
+([PR #33729](https://github.com/ggml-org/llama.cpp/pull/33729)) is text-only and
+still pending; this is the full-media runtime available today.
+
+## Build
+
+Prerequisites: [CMake](https://cmake.org/) ≥ 3.14, a C++17 compiler, `python3` (tests +
+conversion). Optional: [CUDA toolkit](https://developer.nvidia.com/cuda-toolkit) for
+`-dev CUDA*`, [Vulkan SDK](https://vulkan.lunarg.com/) + loader for `-dev Vulkan*`.
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release \
+      -DGGML_CUDA=ON -DGGML_VULKAN=ON -DLLAMA_BUILD_SERVER=ON
+cmake --build build -j
+ctest --test-dir build          # 67 tests; run serial — the definitive gate
+```
+
+The build produces `build/bin/paladin` (server + CLI) and `build/bin/llama-quantize`.
+
+**PDF support** comes from `vendor/pdfium/libpdfium.so`, a prebuilt shared library
+copied verbatim from the pinned `pypdfium2_raw` wheel so the renderer matches the
+reference runtime byte for byte. Its sha256 is enforced at configure time. It is the
+one binary the `.gitignore` `*.so` rule deliberately does not ignore: if it is
+missing, `vendor/pdfium/CMakeLists.txt` self-gates off, `mtmd` compiles with
+`MTMD_NO_PDFIUM`, and document requests answer the reference "unsupported" error
+instead of extracting — the build and the suite stay green either way, so check
+that the file is present if PDFs return nothing.
+
+## Model artifacts
+
+The extraction route gates on the GGUF architecture string `clairic`. Community GGUFs
+([Xylolabs/clairic-flash-GGUF](https://huggingface.co/Xylolabs/clairic-flash-GGUF)) ship
+the bare `qwen35` backbone **without the typed head**, and `/v1/extraction` answers 501 for
+them. Two ways to get a clairic-arch GGUF (run from the repo root):
+
+**1. Head injection** — graft the extraction head onto any backbone quant:
+
+```bash
+python3 -m conversion.inject_head \
+    --backbone clairic-flash-Q5_K_M.gguf \
+    --head     clair_head.safetensors \
+    --head-config clair_head_config.json     # optional, defaults to next to --head
+# -> clairic-flash-Q5_K_M-clairic.gguf
+```
+
+[`clair_head.safetensors`](https://huggingface.co/Cloudflare/clairic-flash/blob/main/clair_head.safetensors) +
+[`clair_head_config.json`](https://huggingface.co/Cloudflare/clairic-flash/blob/main/clair_head_config.json)
+come from the [HF model repo](https://huggingface.co/Cloudflare/clairic-flash).
+
+**2. Full reconvert** — from the [HF checkpoint directory](https://huggingface.co/Cloudflare/clairic-flash) (auto-detected):
+
+```bash
+python3 convert_hf_to_gguf.py /path/to/Cloudflare/clairic-flash --outtype f16
+./build/bin/llama-quantize clairic-flash-f16.gguf clairic-flash-Q5_K_M.gguf Q5_K_M
+```
+
+**Vision projector** (required for image/document input):
+
+```bash
+python3 convert_hf_to_gguf.py /path/to/Cloudflare/clairic-flash --mmproj --outtype f16
+# -> mmproj-clairic-flash-f16.gguf; quantize to Q8_0 with llama-quantize for serving
+```
+
+## Serve
+
+```bash
+build/bin/paladin -m clairic-flash-Q5_K_M-clairic.gguf \
+    --mmproj mmproj-clairic-flash-Q8_0.gguf \
+    -dev CUDA0 -ngl 99 --parallel 4 \
+    -kvu --kv-unified-per-slot 4096 -b 4096 -ub 4096 \
+    --host 127.0.0.1 --port 18941
+```
+
+**Devices.**
+
+- Check enumeration first: `build/bin/paladin --list-devices`.
+- **Hybrid-graphics desktops:** Vulkan enumerates the iGPU first and it can crash the
+  desktop under load. Pin the discrete GPU's ICD
+  ([loader docs](https://github.com/KhronosGroup/Vulkan-Loader/blob/main/loader/README.md)):
+  `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json build/bin/paladin -dev Vulkan0 ...`
+- **CPU-only:** use `--device none`. (`-ngl 0` alone keeps weights on CPU but still
+  reserves GPU compute buffers.)
+
+**VRAM.** Q5_K_M ≈ 6.7 GB weights + ≈ 0.6 GB mmproj + KV (`--kv-unified-per-slot` × slots):
+the command above fits a 12 GB card at `--parallel 4`. For co-resident deployments
+(embedding/rerank/chat models on the same GPU) use Q4_K_M (≈ 5.4 GB). See the benchmark
+table below for measured totals.
+
+## Performance — 12 GB desktop GPU, CUDA vs Vulkan
+
+Measured with the release binary across both artifact paths — **Q4_K_M / Q5_K_M** built by
+full reconversion from [Cloudflare's safetensors](https://huggingface.co/Cloudflare/clairic-flash)
+(`convert_hf_to_gguf.py` + `llama-quantize`), **Q6_K / Q8_0** built from the
+[Xylolabs/clairic-flash-GGUF](https://huggingface.co/Xylolabs/clairic-flash-GGUF)
+backbone ladder with the typed head injected via `conversion/inject_head.py` — using
+`mmproj-clairic-flash-Q8_0`, the serve flags above (`--parallel 4 -kvu
+--kv-unified-per-slot 4096 -b 4096 -ub 4096`), and Vulkan pinned to the discrete GPU via
+`VK_ICD_FILENAMES`. Median of 3 runs, wall-clock per `/v1/extraction` request; VRAM is the
+whole card while serving (includes the desktop compositor). The two paths are equivalent
+where it matters: all 25 head tensors are byte-identical between them (sha256), as are the
+decision KV keys (`decision.type=clairic`, `block_count=2`, `head_count=8`) — injection
+grafts the same head onto an untouched backbone:
+
+| quant | backend | invoice (7 fields) | 4 images | 4-page PDF | PDF + images | VRAM |
+|---|---|---|---|---|---|---|
+| Q4_K_M | CUDA | 3.96 s | 0.14 s | 4.07 s | 2.34 s | 7,870 MiB |
+| Q4_K_M | Vulkan | 4.63 s | 0.20 s | 4.69 s | 2.67 s | 7,674 MiB |
+| Q5_K_M | CUDA | 4.09 s | 0.15 s | 4.10 s | 2.35 s | 8,486 MiB |
+| Q5_K_M | Vulkan | 4.69 s | 0.20 s | 4.72 s | 2.70 s | 8,289 MiB |
+| Q6_K | CUDA | 4.25 s | 0.15 s | 4.30 s | 2.25 s | 9,187 MiB |
+| Q6_K | Vulkan | 4.75 s | 0.20 s | 4.79 s | 2.50 s | 8,991 MiB |
+| Q8_0 | CUDA | 4.07 s | 0.14 s | 3.97 s | 2.31 s | 11,020 MiB |
+| Q8_0 | Vulkan | 4.70 s | 0.19 s | 4.66 s | 2.70 s | 10,823 MiB |
+
+- CUDA runs ~13–15% faster than Vulkan on the same card; both backends produce the same
+  extractions (the cross-backend parity gate is decision-exact on deterministic fields).
+- Every quant in the ladder fits a 12 GB card at `--parallel 4`; Q8_0 leaves ~1 GB of
+  headroom, so it is a solo-tenant choice.
+- Head-readout-dominated requests (images, no generative fields) answer in ~0.15 s;
+  multi-field invoices with AR text decoding take ~4 s regardless of quant size —
+  extraction is head-bound, not memory-bound, at these batch shapes.
+- Recommendations: **Q5_K_M** for a 12 GB workstation (the artifact the parity gate ran
+  on), **Q4_K_M** for GPU slots shared with other models, **Q8_0** for maximum quality.
+  Q4_K_M and below sit in the functional tier of the harness policy (numeric comparisons
+  advisory); Q5_K_M/Q8_0 are the value-exact tier.
+
+## Extract
+
+```bash
+curl -s http://127.0.0.1:18941/v1/extraction \
+    -H 'Content-Type: application/json' -d @request.json
+```
+
+A request carries a document `state` (free text), a `fields` schema (per-field `type` +
+`instructions`), and optional base64 `images` / `documents`:
+
+```json
+{
+  "state": "Invoice for office supplies.",
+  "fields": {
+    "seller_name":    {"type": "text", "instructions": "The seller's name as printed on the document."},
+    "invoice_number": {"type": "text", "instructions": "Extract the invoice number printed on the document."}
+  },
+  "images": [{ "content_type": "image/png", "base64": "..." }]
+}
+```
+
+Response shape — verbatim capture from the release binary (CPU backend) for a
+full 7-field invoice fixture, three answers shown; values are deterministic
+across runs (two independent captures matched bit-for-bit). The same request
+takes seconds on a 12 GB GPU, minutes on CPU:
+
+```json
+{
+  "model": "./models/clairic-flash-Q5_K_M-clairic.gguf",
+  "answers": {
+    "merchant": {
+      "type": "text",
+      "value": "Bluepeak Components Ltd",
+      "valid": true,
+      "complete": true,
+      "decoder": "parallel-ar-json-scalar-v1",
+      "tokens": 7,
+      "raw": "\"Bluepeak Components Ltd\"",
+      "span": null,
+      "p_null": 2.36201903766352e-10,
+      "p_null_method": "ar_first_token_null_probability",
+      "confidence": 0.998955319008744,
+      "log_probability": -0.00104522705078125,
+      "confidence_method": "ar_sequence_probability"
+    },
+    "date": {
+      "type": "date",
+      "p_null": 0.004896882408059357,
+      "guess": "2026-11-28",
+      "confidence": 0.9555962391160712,
+      "value": "2026-11-28"
+    },
+    "subtotal": {
+      "type": "number",
+      "value": 52.5,
+      "valid": true,
+      "complete": true,
+      "decoder": "parallel-ar-json-scalar-v1",
+      "tokens": 5,
+      "raw": "52.5",
+      "span": null,
+      "p_null": 2.415743149583685e-05,
+      "p_null_method": "ar_first_token_null_probability",
+      "confidence": 0.9628413826745398,
+      "log_probability": -0.03786659240722656,
+      "confidence_method": "ar_sequence_probability"
+    }
+  }
+}
+```
+
+Field types: `text`, `number`, `date`, `boolean`, `list`, `object` (nested children).
+Every answer carries `value`/`null`, `confidence`, and `p_null`. Media contract limits,
+each pinned by a boundary fixture in
+[`tests/fixtures/boundary/cases/`](tests/fixtures/boundary/cases/): ≤ 4 images,
+≤ 4 MiB each, ≤ 8 MiB combined, ≤ 4 documents (PDF only, ≤ 4 pages), PNG/JPEG/WebP only
+(GIF rejected), pixel budget enforced.
+
+Endpoints: `POST /v1/extraction`, `GET /v1/models`, `GET /v1/health`, `GET /health`.
+
+### Request bounds
+
+Beyond the media limits above, the server rejects oversized or over-nested requests
+before doing any work. These are paladin's own hardening limits, not reference
+semantics — the Python runtime is a library whose caller is its own problem, while
+paladin is a network service. Every one of them is far above what a real contract uses:
+
+| Bound | Limit | Rejected with |
+|---|---|---|
+| Request body | 32 MiB | 413 |
+| JSON nesting depth | 64 levels | 400 |
+| Field schema nesting depth | 32 levels | 400 |
+| `state` length | 1 MiB | 400 |
+| Fields per request | 128 | 400 |
+| Per-field `instructions` length | 4 KiB | 400 |
+| `max_items` | 2^20 | 400 |
+| Queued tasks | 128 | 503 |
+| Wait for a free slot | `--timeout` / `-to` (default 3600 s) | 503 |
+
+The queue bound and the wait deadline matter because an extraction chain holds its
+slot for its whole duration: **chains serialize on slot 0 by design** (the joint head
+reads the whole batch), so `--parallel 4` parallelizes admission and queuing, not GPU
+forward passes.
+
+The queue bound counts *tasks*, and a request contributes one chain that expands
+into stage tasks while it runs. So the guard binds on wide or long chains and on many
+concurrent chains, not on the number of waiting clients: a handful of contracts with
+many fields is enough to exceed it, and the next request is refused with 503 rather
+than joining a queue that cannot drain in any useful time.
+
+## Tests
+
+- `ctest --test-dir build` — 67 tests: backend ops, the vision pipeline (focus, orientation,
+  PDF rasterization), heuristic ports, the extraction batteries (schema, generative, media,
+  view-chain, integration) replayed against oracle-generated goldens in
+  [`tests/goldens/`](tests/goldens/).
+- [`tests/probes/s5_live.py`](tests/probes/s5_live.py) — live probe suite
+  (images, financial doc, PDF, state variants, oversized-400).
+- [`tests/parity/parity.py`](tests/parity/parity.py) — the full parity harness: seed replay, HTTP
+  contract, decode-intra, cross-backend and golden channels against the reference runtime.
+
+## Goldens — what parity was measured against
+
+The batteries in `tests/` replay committed reference data from
+[`tests/goldens/`](tests/goldens/) (84 JSON files). That data was generated by the scripts in
+[`tests/heuristics/`](tests/heuristics/), which run **Cloudflare's reference Python runtime** —
+the [`clairic_runtime`](https://huggingface.co/Cloudflare/clairic-flash/tree/main/clairic_runtime)
+package shipped in the [HF model repo](https://huggingface.co/Cloudflare/clairic-flash)
+([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)) — as the oracle:
+
+- each generator imports the reference modules (`backend.py`, the heuristic
+  sources, [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), [Pillow](https://python-pillow.org/))
+  and records what the oracle produced for the same
+  inputs the C++ batteries replay;
+- [`tests/goldens/provenance.json`](tests/goldens/provenance.json) pins the oracle's identity — sha256 of every
+  reference source file plus the python/PIL/pdfium versions — so each golden is
+  traceable to the exact reference build that produced it;
+- generators must mirror the production entry path: the view-chain generator
+  assigns the cache flag the way `_encode_request` does and captures the
+  post-focus rasters the oracle actually encodes. Goldens minted off a stub or
+  a shortcut path freeze a misread as truth;
+- regenerate with `python3 tests/heuristics/gen_<name>.py --help` inside a
+  reference environment (needs `clairic_runtime`, Pillow, pypdfium2).
+
+The parity harness (`tests/parity/parity.py`) layers on top: seed replay, HTTP
+contract, decode-intra, cross-backend and golden channels, with a documented
+rule that a ground-truth mismatch where paladin and the oracle agree is model
+error, not port divergence.
+
+## Built with
+
+paladin was developed agentically with [Basalt](https://basaltllm.com/), running a
+combination of **Qwen3.8-Flash-Next** and **Qwen4-35B-A3B** locally on
+[OVERBRING Labs](https://overbring.com) hardware — every subsystem (conversion, vision
+pipeline, extraction batteries, parity harness) was implemented, reviewed, and verified
+against the reference runtime in that loop.
+
+## Provenance & license
+
+- Derived from [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT, © 2023–2026 The ggml
+  authors), pruned to the clairic/qwen35 + clip vision paths; the extraction API follows
+  upstream [PR #33729](https://github.com/ggml-org/llama.cpp/pull/33729). See
+  [`AUTHORS`](AUTHORS) for the upstream contributor list.
+- clairic-flash model © Cloudflare, [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) — weights are not distributed here.
+- Vendored dependencies ship their license texts in-tree
+  ([`vendor/*/LICENSE`](vendor/), [`licenses/`](licenses/)).
+- `paladin` is MIT licensed — see [`LICENSE`](LICENSE).

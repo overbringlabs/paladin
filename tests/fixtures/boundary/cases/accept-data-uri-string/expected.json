@@ -1,0 +1,11 @@
+{
+  "fixture": "boundary/cases/accept-data-uri-string",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py"
+  ],
+  "note": "ClairImage accepts the strict data-URI string form as well as the object form."
+}

@@ -1,0 +1,156 @@
+{
+ "fixture": "receipts/case-02-invoice",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "merchant": {
+    "type": "text",
+    "value": "Bluepeak Components Ltd",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 7,
+    "raw": "\"Bluepeak Components Ltd\"",
+    "span": null,
+    "p_null": 1.1628166493128219e-10,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9989203367599493,
+    "log_probability": -0.0010802464962580416,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "invoice_number": {
+    "type": "text",
+    "value": "BP-2026-1183",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 14,
+    "raw": "\"BP-2026-1183\"",
+    "span": null,
+    "p_null": 4.508574650780496e-12,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9982403903952716,
+    "log_probability": -0.0017611595361586296,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "date": {
+    "type": "date",
+    "p_null": 0.0054390328004956245,
+    "guess": "2026-11-28",
+    "confidence": 0.9580045541915946,
+    "value": "2026-11-28"
+   },
+   "subtotal": {
+    "type": "number",
+    "value": 52.5,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "52.5",
+    "span": null,
+    "p_null": 1.182602238115015e-05,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9973604623048299,
+    "log_probability": -0.0026430274169797485,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "vat": {
+    "type": "number",
+    "value": 10.5,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "10.5",
+    "span": null,
+    "p_null": 1.0608226012738396e-06,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9931089392710392,
+    "log_probability": -0.006914913732771311,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "total": {
+    "type": "number",
+    "value": 63.0,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 3,
+    "raw": "63",
+    "span": null,
+    "p_null": 8.587744027265846e-06,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9856146434109548,
+    "log_probability": -0.014489828956357087,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "items": {
+    "type": "list",
+    "value": [
+     "Sensor array",
+     "Controller board"
+    ],
+    "confidences": [
+     0.9964486429627551,
+     0.9702954652749529
+    ],
+    "confidence": 0.966849599646142,
+    "valid": true,
+    "complete": true,
+    "p_null": 7.337543387277419e-07,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     7.337543387277419e-07,
+     1.0129340083469924e-05
+    ],
+    "log_probability": -0.033712328566252836,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     null,
+     null
+    ]
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 6,
+   "image_tokens": 384,
+   "schema_tokens": 2976,
+   "input_tokens": 7266,
+   "output_tokens": 50,
+   "passes": 14
+  }
+ },
+ "error": null,
+ "wall_seconds": 9.69,
+ "usage": {
+  "state_tokens": 6,
+  "image_tokens": 384,
+  "schema_tokens": 2976,
+  "input_tokens": 7266,
+  "output_tokens": 50,
+  "passes": 14
+ },
+ "shim": {
+  "native": 440,
+  "fallback": 6200,
+  "fallback_shapes": {
+   "(4096, 8192)": 800,
+   "(4096, 4096)": 1400,
+   "(4096, 32)": 1200,
+   "(4096, 12288)": 1600,
+   "(12288, 4096)": 800,
+   "(4096, 1024)": 400
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "e448273770092157ee284e6452986fafb476efd3d30990b8b51450d36aa8006c",
+  "expanded_request_sha256": "08f485fdafb9f0b787583e443dc2f0544e02f166f28de98e29dddf8a45349f72"
+ }
+}

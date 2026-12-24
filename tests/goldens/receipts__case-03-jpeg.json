@@ -1,0 +1,143 @@
+{
+ "fixture": "receipts/case-03-jpeg",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "merchant": {
+    "type": "text",
+    "value": "Corner Cup Coffee",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "\"Corner Cup Coffee\"",
+    "span": null,
+    "p_null": 8.591920798831805e-10,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9998116735578648,
+    "log_probability": -0.00018834417778634815,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "date": {
+    "type": "date",
+    "p_null": 0.005875255912542343,
+    "guess": "2026-12-09",
+    "confidence": 0.9621629620824792,
+    "value": "2026-12-09"
+   },
+   "time": {
+    "type": "time",
+    "value": "08:15:00",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 8,
+    "raw": "\"08:15\"",
+    "span": null,
+    "p_null": 6.411877525401033e-08,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9994129095040997,
+    "log_probability": -0.0005872629010070796,
+    "confidence_method": "ar_sequence_probability",
+    "printed_value": "08:15",
+    "normalization_method": "printed_temporal_v1"
+   },
+   "total": {
+    "type": "number",
+    "value": 7.75,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "7.75",
+    "span": null,
+    "p_null": 1.8369951258115615e-08,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9999434976695811,
+    "log_probability": -5.650392673572924e-05,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "payment_method": {
+    "type": "enum",
+    "value": "card",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 4,
+    "raw": "\"card\"",
+    "span": null,
+    "p_null": 1.8189616875530459e-09,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9999982118636268,
+    "log_probability": -1.7881379719142387e-06,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "items": {
+    "type": "list",
+    "value": [
+     "Flat white",
+     "Blueberry muffin"
+    ],
+    "confidences": [
+     0.9998143001361026,
+     0.9999321729204875
+    ],
+    "confidence": 0.9997464856520696,
+    "valid": true,
+    "complete": true,
+    "p_null": 1.6373256010926473e-07,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     1.6373256010926473e-07,
+     4.94430904209868e-09
+    ],
+    "log_probability": -0.00025354648812481173,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     null,
+     null
+    ]
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 6,
+   "image_tokens": 384,
+   "schema_tokens": 1537,
+   "input_tokens": 5437,
+   "output_tokens": 41,
+   "passes": 8
+  }
+ },
+ "error": null,
+ "wall_seconds": 5.2,
+ "usage": {
+  "state_tokens": 6,
+  "image_tokens": 384,
+  "schema_tokens": 1537,
+  "input_tokens": 5437,
+  "output_tokens": 41,
+  "passes": 8
+ },
+ "shim": {
+  "native": 330,
+  "fallback": 3968,
+  "fallback_shapes": {
+   "(4096, 8192)": 512,
+   "(4096, 4096)": 896,
+   "(4096, 32)": 768,
+   "(4096, 12288)": 1024,
+   "(12288, 4096)": 512,
+   "(4096, 1024)": 256
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "6d9b7b2b7950e4f199a788eda92fd909a7facf910e5472cb03fd97b032d6e29b",
+  "expanded_request_sha256": "3621a5c0426a93a000accc66f2b39e606da33e0e4bc71388b9feeee95889ca2a"
+ }
+}

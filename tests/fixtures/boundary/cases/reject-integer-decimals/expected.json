@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-integer-decimals",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "field count: an integer field has 0 decimals"
+  },
+  "contract_sources": [
+    "clairic_runtime/clair_schema.py",
+    "llama.cpp PR #33729 tools/server/server-extraction.cpp"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "fixture": "fields/table-html",
+  "doc_style": "table-html",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "week_end": "2026-12-13",
+    "employees": [
+      {
+        "name": "Ana Silva",
+        "hours": 38,
+        "rate": 21.5,
+        "pay": 817.0
+      },
+      {
+        "name": "Bo Chen",
+        "hours": 41,
+        "rate": 19.75,
+        "pay": 809.75
+      },
+      {
+        "name": "Cira Adams",
+        "hours": 36,
+        "rate": 24.0,
+        "pay": 864.0
+      }
+    ],
+    "pay_total": 2490.75
+  },
+  "basis": "HTML table state; row values verbatim; 817.00+809.75+864.00 = 2490.75.",
+  "contract_sources": [
+    "clairic_runtime/contracts.py",
+    "clairic_runtime/html_rows.py"
+  ],
+  "note": "HTML-shaped text state: targets the html_rows heuristic."
+}

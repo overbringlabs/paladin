@@ -1,0 +1,34 @@
+{
+ "fixture": "boundary/cases/reject-compute-not-nullable",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ClairRequestError",
+    "message": "compute total does not support AR grammar constraints"
+   },
+   {
+    "type": "ValueError",
+    "message": "compute total does not support AR grammar constraints"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "validation_error",
+  "error_message": "field total: a compute field is nullable"
+ },
+ "hashes": {
+  "request_file_sha256": "dce452b02e2483a1e3677c3daf18a6a842ff2e74c256f99463c938b64f54850c",
+  "expanded_request_sha256": "51f7f823bf1be771b90d3549992c9c98a9bd3cee4a930a15833d6a96c6366f11"
+ }
+}

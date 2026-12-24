@@ -1,0 +1,10 @@
+{
+  "state": "text",
+  "fields": {
+    "amount": {
+      "type": "number",
+      "source_only": true,
+      "null_threshold": 0.5
+    }
+  }
+}

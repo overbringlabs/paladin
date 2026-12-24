@@ -1,0 +1,142 @@
+{
+ "fixture": "boundary/cases/accept-source-only",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "amount": {
+    "type": "number",
+    "value": null,
+    "valid": false,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 10,
+    "raw": "\"404.60 EUR\"",
+    "span": null,
+    "grounding_method": "literal_source",
+    "span_method": "unique_literal_match",
+    "p_null": 0.0010321871641132544,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.0,
+    "log_probability": -0.18444459675583857,
+    "confidence_method": "ar_sequence_probability",
+    "failure_reason": "invalid_printed_number"
+   },
+   "issued": {
+    "type": "date",
+    "value": "2026-11-28",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 13,
+    "raw": "\"2026-11-28\"",
+    "span": [
+     25,
+     35
+    ],
+    "grounding_method": "literal_source",
+    "span_method": "unique_literal_match",
+    "p_null": 3.5356219531090163e-05,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9137650889873369,
+    "log_probability": -0.0901817547988557,
+    "confidence_method": "ar_sequence_probability",
+    "printed_value": "2026-11-28",
+    "normalization_method": "printed_temporal_v1"
+   },
+   "issued_time": {
+    "type": "time",
+    "value": "14:05:00",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 8,
+    "raw": "\"14:05\"",
+    "span": [
+     39,
+     44
+    ],
+    "grounding_method": "literal_source",
+    "span_method": "unique_literal_match",
+    "p_null": 0.3486339944471152,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.5046891865513211,
+    "log_probability": -0.6838125113631293,
+    "confidence_method": "ar_sequence_probability",
+    "printed_value": "14:05",
+    "normalization_method": "printed_temporal_v1"
+   },
+   "payments": {
+    "type": "list",
+    "value": [
+     200,
+     204.6
+    ],
+    "confidences": [
+     0.8302594279449232,
+     0.9939370468645587
+    ],
+    "confidence": 0.8252148812556808,
+    "valid": true,
+    "complete": true,
+    "p_null": 0.14803425493961372,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     0.14803425493961372,
+     0.004609487166481322
+    ],
+    "log_probability": -0.1921114644337294,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     [
+      88,
+      94
+     ],
+     [
+      96,
+      102
+     ]
+    ]
+   }
+  },
+  "truncated": true,
+  "usage": {
+   "state_tokens": 61,
+   "image_tokens": 0,
+   "schema_tokens": 1490,
+   "input_tokens": 1978,
+   "output_tokens": 55,
+   "passes": 13
+  }
+ },
+ "error": null,
+ "wall_seconds": 2.83,
+ "usage": {
+  "state_tokens": 61,
+  "image_tokens": 0,
+  "schema_tokens": 1490,
+  "input_tokens": 1978,
+  "output_tokens": 55,
+  "passes": 13
+ },
+ "shim": {
+  "native": 0,
+  "fallback": 3224,
+  "fallback_shapes": {
+   "(4096, 8192)": 416,
+   "(4096, 4096)": 728,
+   "(4096, 32)": 624,
+   "(4096, 12288)": 832,
+   "(12288, 4096)": 416,
+   "(4096, 1024)": 208
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "591f53fb9384229f974e4688048a21d0892e0f2e53383009c86040baae7d1406",
+  "expanded_request_sha256": "c2712b23badcc3a5abebc3bb3bbafc4d58bbd5bb665272191363e104c5a2c41e"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-rotation-45",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\nimages.0\n  rotation must be 0, 90, 180 or 270 clockwise degrees [type=invalid_image, input_value={'content_type': 'image/p...Jggg==', 'rotation': 45}, input_type=dict]"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "invalid_image",
+  "error_message": "rotation must be 0, 90, 180 or 270 clockwise degrees"
+ },
+ "hashes": {
+  "request_file_sha256": "cd4f0c2bbc7166a615123bbb8d378dc631e343e0fdc226336aa9de245fcac49a",
+  "expanded_request_sha256": "8120b987efb7991016621f0c53ad984343f4b113ba2751bbe4943baa34093a50"
+ }
+}

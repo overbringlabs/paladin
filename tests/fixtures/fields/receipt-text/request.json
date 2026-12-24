@@ -1,0 +1,57 @@
+{
+  "state": "RECEIPT - Daily Crumb Bakery, 14 Harrow Lane\nDate: 2026-12-01  Time: 08:45\nRegister 2, Transaction 0173\nSourdough loaf 7.50\nButter croissant 3.20\nOrange juice 4.85\nSubtotal 15.55\nVAT 7% 1.09\nTotal 16.64\nPaid by card. Change: 0.00\nThe ovens ran 26 hours that day; the bakery opened at 06:00.\n",
+  "fields": {
+    "merchant": {
+      "type": "text",
+      "instructions": "The merchant name."
+    },
+    "date": {
+      "type": "date",
+      "instructions": "The receipt date."
+    },
+    "time": {
+      "type": "time",
+      "instructions": "The printed time of sale."
+    },
+    "subtotal": {
+      "type": "number",
+      "decimals": 2,
+      "instructions": "The printed subtotal."
+    },
+    "vat": {
+      "type": "number",
+      "decimals": 2,
+      "instructions": "The printed VAT."
+    },
+    "total": {
+      "type": "number",
+      "decimals": 2,
+      "instructions": "The printed total."
+    },
+    "paid_card": {
+      "type": "boolean",
+      "instructions": "True if the receipt was paid by card."
+    },
+    "payment_method": {
+      "type": "enum",
+      "enum": [
+        "cash",
+        "card",
+        "transfer"
+      ],
+      "instructions": "How the receipt was paid."
+    },
+    "items": {
+      "type": "list",
+      "items": "text",
+      "max_items": 5,
+      "instructions": "The purchased item names, in printed order."
+    },
+    "oven_hours": {
+      "type": "duration",
+      "unit": "hours",
+      "integer": true,
+      "instructions": "How many hours the ovens ran."
+    }
+  }
+}

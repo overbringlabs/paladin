@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-type-mismatch",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\nimages.0\n  image payload does not match its content type [type=invalid_image, input_value={'content_type': 'image/j...2QtgAAAABJRU5ErkJggg=='}, input_type=dict]"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "invalid_image",
+  "error_message": "image payload does not match its content type"
+ },
+ "hashes": {
+  "request_file_sha256": "94246097cbe8466f15732f5017031a8c837b065727924fac704d4043cbe57442",
+  "expanded_request_sha256": "4d6e30264e06a661a819e228bc2c4ed52008049c4330ab58c520c6cad89d268c"
+ }
+}

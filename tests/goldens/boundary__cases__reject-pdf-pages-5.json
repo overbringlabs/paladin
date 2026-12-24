@@ -1,0 +1,34 @@
+{
+ "fixture": "boundary/cases/reject-pdf-pages-5",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ClairRequestError",
+    "message": "PDF pages and images together must not exceed 4"
+   },
+   {
+    "type": "ValueError",
+    "message": "PDF pages and images together must not exceed 4"
+   }
+  ]
+ },
+ "wall_seconds": 1.85,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "validation_error",
+  "error_message": "PDF pages and images together must not exceed 4"
+ },
+ "hashes": {
+  "request_file_sha256": "84f83ecf5e3e588f97bfbf02b24892835f214d4f5b7e841dd62669f43581913a",
+  "expanded_request_sha256": "e3ea4263eda9a9546ce2c8a71804e13ccfe16d649a4da0435b0b32f6690575c7"
+ }
+}

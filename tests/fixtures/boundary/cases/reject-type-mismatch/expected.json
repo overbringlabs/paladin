@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-type-mismatch",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "invalid_image",
+    "error_message": "image payload does not match its content type"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py"
+  ],
+  "note": "PNG bytes labelled image/jpeg: strict mode verifies the full raster against the declared format."
+}

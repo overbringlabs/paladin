@@ -1,0 +1,14 @@
+{
+  "state": "text",
+  "images": [
+    {
+      "content_type": "image/png",
+      "$file": "payloads/pad-4mib-plus.png"
+    }
+  ],
+  "fields": {
+    "when": {
+      "type": "date"
+    }
+  }
+}

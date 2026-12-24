@@ -1,0 +1,259 @@
+{
+ "fixture": "fields/financial-statement",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "revenue": {
+    "type": "number",
+    "value": 4820000,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 8,
+    "raw": "4820000",
+    "span": [
+     76,
+     85
+    ],
+    "p_null": 0.005218694803403386,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9924764685926512,
+    "log_probability": -0.007551975928407728,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "cogs": {
+    "type": "number",
+    "value": 2955000,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 8,
+    "raw": "2955000",
+    "span": [
+     110,
+     119
+    ],
+    "p_null": 0.09531816137381238,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9029231085513424,
+    "log_probability": -0.10211788029664604,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "gross_profit": {
+    "type": "compute",
+    "p_null": 0.007420290727168322,
+    "guess": 1865000,
+    "confidence": 0.5184328287123982,
+    "value": 1865000
+   },
+   "operating_expenses": {
+    "type": "number",
+    "value": 1204500,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 8,
+    "raw": "1204500",
+    "span": [
+     172,
+     181
+    ],
+    "p_null": 0.017977705443981,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9806031502228832,
+    "log_probability": -0.01958743722388334,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "operating_profit": {
+    "type": "compute",
+    "p_null": 0.004880910273641348,
+    "guess": 666500,
+    "confidence": 0.2206559613494547,
+    "value": 666500
+   },
+   "net_profit": {
+    "type": "compute",
+    "p_null": 0.0076121059246361256,
+    "guess": 512700,
+    "confidence": 0.5770098309433219,
+    "value": 512700
+   },
+   "opinion": {
+    "type": "enum",
+    "value": "unqualified",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "\"unqualified\"",
+    "span": [
+     273,
+     284
+    ],
+    "p_null": 4.944450501938644e-09,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.99999415877825,
+    "log_probability": -5.841238809978222e-06,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "fiscal_year_end": {
+    "type": "date",
+    "p_null": 0.010169600136578083,
+    "guess": "2025-12-31",
+    "confidence": 0.8973322904698283,
+    "value": "2025-12-31"
+   },
+   "assets": {
+    "type": "object",
+    "value": {
+     "current": 2310000,
+     "noncurrent": 4150000,
+     "total": 6460000
+    },
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 38,
+    "raw": "{\"current\": 2310000, \"noncurrent\": 4150000, \"total\": 6460000}",
+    "span": null,
+    "p_null": 0.4259028050005922,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.37673817601231524,
+    "log_probability": -0.9762048261423715,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "growth_estimate": {
+    "type": "estimate",
+    "value": 5.441488976531628,
+    "mean": 5.441488976531628,
+    "median": 5.2671540012522655,
+    "p10": 5.0079556429765395,
+    "p90": 5.9342002749630876,
+    "p_below": 5.188155409996398e-05,
+    "p_above": 0.000255893130088225
+   },
+   "monthly_revenue": {
+    "type": "list",
+    "value": [
+     412000,
+     438500,
+     451200
+    ],
+    "confidences": [
+     0.9784365969625283,
+     0.9978583046704805,
+     0.9977506318842257
+    ],
+    "confidence": 0.974144468860119,
+    "valid": true,
+    "complete": true,
+    "p_null": 0.004607230399029412,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     0.004607230399029412,
+     0.0019267057720564343,
+     0.0013249311956709652
+    ],
+    "log_probability": -0.026195661020317118,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     [
+      606,
+      613
+     ],
+     [
+      615,
+      622
+     ],
+     [
+      624,
+      631
+     ]
+    ]
+   },
+   "revenue_forecast": {
+    "type": "forecast",
+    "value": [
+     449212.75078208046,
+     456526.2683528105
+    ],
+    "median": [
+     451664.82848822535,
+     457308.6926884946
+    ],
+    "p10": [
+     418974.16148974927,
+     417791.29003044916
+    ],
+    "p90": [
+     474909.90233927243,
+     490776.8105563817
+    ],
+    "steps": [
+     {
+      "value": 449212.75078208046,
+      "mean": 449212.75078208046,
+      "median": 451664.82848822535,
+      "p10": 418974.16148974927,
+      "p90": 474909.90233927243,
+      "p_below": 1.3413503438641783e-05,
+      "p_above": 0.0001761439925758168
+     },
+     {
+      "value": 456526.2683528105,
+      "mean": 456526.2683528105,
+      "median": 457308.6926884946,
+      "p10": 417791.29003044916,
+      "p90": 490776.8105563817,
+      "p_below": 3.016543087142054e-05,
+      "p_above": 0.001685410039499402
+     }
+    ]
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 289,
+   "image_tokens": 0,
+   "schema_tokens": 2204,
+   "input_tokens": 5672,
+   "output_tokens": 94,
+   "passes": 38
+  }
+ },
+ "error": null,
+ "wall_seconds": 8.24,
+ "usage": {
+  "state_tokens": 289,
+  "image_tokens": 0,
+  "schema_tokens": 2204,
+  "input_tokens": 5672,
+  "output_tokens": 94,
+  "passes": 38
+ },
+ "shim": {
+  "native": 1,
+  "fallback": 9672,
+  "fallback_shapes": {
+   "(4096, 8192)": 1248,
+   "(4096, 4096)": 2184,
+   "(4096, 32)": 1872,
+   "(4096, 12288)": 2496,
+   "(12288, 4096)": 1248,
+   "(4096, 1024)": 624
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "dc894cffaac598dbdf06f574f1c063200868571b684374c409f78a9c42c0e33b",
+  "expanded_request_sha256": "ecfa66ec26073451f0f26594fe5738e571839c8fa47a537845a4b7d699fecd13"
+ }
+}

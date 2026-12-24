@@ -1,0 +1,41 @@
+{
+  "state": "text",
+  "fields": {
+    "n6": {
+      "type": "number",
+      "decimals": 6
+    },
+    "h64": {
+      "type": "forecast",
+      "min": 0,
+      "max": 10,
+      "horizon": 64,
+      "interval": "day"
+    },
+    "m32": {
+      "type": "list",
+      "items": "date",
+      "max_items": 32
+    },
+    "m0": {
+      "type": "list",
+      "items": "date",
+      "max_items": 0
+    },
+    "t1": {
+      "type": "date",
+      "null_threshold": 1.0
+    },
+    "logest": {
+      "type": "estimate",
+      "min": 1,
+      "max": 1000000,
+      "scale": "log"
+    },
+    "dateest": {
+      "type": "estimate",
+      "min": "2026-01-01",
+      "max": "2027-01-01"
+    }
+  }
+}

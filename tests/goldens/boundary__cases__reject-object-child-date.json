@@ -1,0 +1,34 @@
+{
+ "fixture": "boundary/cases/reject-object-child-date",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ClairRequestError",
+    "message": "field row: row properties must be text, number, boolean or enum"
+   },
+   {
+    "type": "ValueError",
+    "message": "field row: row properties must be text, number, boolean or enum"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "validation_error",
+  "error_message": "field row: row properties must be text, number, boolean or enum"
+ },
+ "hashes": {
+  "request_file_sha256": "056f862c323ef65c903e5edc4bbe2d56e90b96df79c9eee8a411da27ed72f535",
+  "expanded_request_sha256": "67a2a9d79bf9a314d54a4e0a3651d79956d42c24a132ac39f2be56cc87de2892"
+ }
+}

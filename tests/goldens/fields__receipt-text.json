@@ -1,0 +1,235 @@
+{
+ "fixture": "fields/receipt-text",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "merchant": {
+    "type": "text",
+    "value": "Daily Crumb Bakery",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 7,
+    "raw": "\"Daily Crumb Bakery\"",
+    "span": [
+     10,
+     28
+    ],
+    "grounding_method": "literal_source",
+    "span_method": "unique_literal_match",
+    "p_null": 5.344571995310114e-06,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9840952626735522,
+    "log_probability": -0.016032574955715972,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "date": {
+    "type": "date",
+    "p_null": 0.009743526577949524,
+    "guess": "2026-12-01",
+    "confidence": 0.9546487051209664,
+    "value": "2026-12-01"
+   },
+   "time": {
+    "type": "time",
+    "value": "08:45:00",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 8,
+    "raw": "\"08:45\"",
+    "span": [
+     69,
+     74
+    ],
+    "grounding_method": "literal_source",
+    "span_method": "unique_literal_match",
+    "p_null": 0.0021826576316773816,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9787088859001538,
+    "log_probability": -0.02152103930256999,
+    "confidence_method": "ar_sequence_probability",
+    "printed_value": "08:45",
+    "normalization_method": "printed_temporal_v1"
+   },
+   "subtotal": {
+    "type": "number",
+    "value": 15.55,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "15.55",
+    "span": [
+     173,
+     178
+    ],
+    "p_null": 1.1478713790975014e-05,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9999300277186614,
+    "log_probability": -6.997472951297823e-05,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "vat": {
+    "type": "number",
+    "value": 7.0,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 2,
+    "raw": "7",
+    "span": [
+     183,
+     184
+    ],
+    "p_null": 0.0031360910685261337,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9849305620545981,
+    "log_probability": -0.015184135671006516,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "total": {
+    "type": "number",
+    "value": 16.64,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "16.64",
+    "span": [
+     197,
+     202
+    ],
+    "p_null": 2.1444549352517e-05,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9998109580383467,
+    "log_probability": -0.00018905983233707957,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "paid_card": {
+    "type": "boolean",
+    "value": true,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 2,
+    "raw": "true",
+    "span": null,
+    "p_null": 3.9278597995802437e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9999985694905718,
+    "log_probability": -1.4305104514278355e-06,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "payment_method": {
+    "type": "enum",
+    "value": "card",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 4,
+    "raw": "\"card\"",
+    "span": [
+     211,
+     215
+    ],
+    "p_null": 3.398267819495071e-09,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9999979734461775,
+    "log_probability": -2.0265558760002023e-06,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "items": {
+    "type": "list",
+    "value": [
+     "Sourdough loaf",
+     "Butter croissant",
+     "Orange juice"
+    ],
+    "confidences": [
+     0.9983774842137068,
+     0.9992771000800683,
+     0.9997770002839181
+    ],
+    "confidence": 0.9849987484540491,
+    "valid": true,
+    "complete": true,
+    "p_null": 8.473932433957817e-05,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     8.473932433957817e-05,
+     7.333611774784046e-07,
+     0.00013981709188696847
+    ],
+    "log_probability": -0.0151149084158817,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     [
+      104,
+      118
+     ],
+     [
+      124,
+      140
+     ],
+     [
+      146,
+      158
+     ]
+    ]
+   },
+   "oven_hours": {
+    "type": "duration",
+    "p_null": 0.004054564982652664,
+    "unit": "hours",
+    "guess": 26,
+    "confidence": 0.980288245856245,
+    "value": 26
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 141,
+   "image_tokens": 0,
+   "schema_tokens": 2105,
+   "input_tokens": 4079,
+   "output_tokens": 58,
+   "passes": 8
+  }
+ },
+ "error": null,
+ "wall_seconds": 3.6,
+ "usage": {
+  "state_tokens": 141,
+  "image_tokens": 0,
+  "schema_tokens": 2105,
+  "input_tokens": 4079,
+  "output_tokens": 58,
+  "passes": 8
+ },
+ "shim": {
+  "native": 1,
+  "fallback": 2232,
+  "fallback_shapes": {
+   "(4096, 8192)": 288,
+   "(4096, 4096)": 504,
+   "(4096, 32)": 432,
+   "(4096, 12288)": 576,
+   "(12288, 4096)": 288,
+   "(4096, 1024)": 144
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "a18e461a9082d819435bc9706aca644eff506849d6ad9302d5f17ba1dea42a59",
+  "expanded_request_sha256": "fac458ab16f652602b75c8ef31c9df4310880b70052d9a8a5fdf750e2029eee7"
+ }
+}

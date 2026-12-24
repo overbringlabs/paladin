@@ -1,0 +1,29 @@
+{
+  "fixture": "receipts/case-01-grocery",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "merchant": "Fresh & Co Grocers",
+    "date": "2026-12-05",
+    "time": "17:32:00",
+    "subtotal": 7.45,
+    "total": 7.45,
+    "payment_method": "cash",
+    "items": [
+      "Apples, 1kg bag",
+      "Whole milk, 2L",
+      "Country bread"
+    ],
+    "change": 2.55
+  },
+  "basis": "ground_truth entries are the render parameters of image.* : generators/gen_receipts.py drew exactly these strings and numbers. The oracle (deferred) compares paladin and reference outputs to these.",
+  "image": {
+    "file": "image.png",
+    "format": "image/png",
+    "width": 760,
+    "height": 524,
+    "bytes": 31184
+  }
+}

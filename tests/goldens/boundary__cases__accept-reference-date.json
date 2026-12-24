@@ -1,0 +1,55 @@
+{
+ "fixture": "boundary/cases/accept-reference-date",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "signed": {
+    "type": "date",
+    "p_null": 0.005456538870930672,
+    "guess": "2026-12-15",
+    "confidence": 0.8845689833961768,
+    "value": "2026-12-15"
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 11,
+   "image_tokens": 0,
+   "schema_tokens": 222,
+   "input_tokens": 233,
+   "output_tokens": 0,
+   "passes": 1
+  }
+ },
+ "error": null,
+ "wall_seconds": 0.19,
+ "usage": {
+  "state_tokens": 11,
+  "image_tokens": 0,
+  "schema_tokens": 222,
+  "input_tokens": 233,
+  "output_tokens": 0,
+  "passes": 1
+ },
+ "shim": {
+  "native": 0,
+  "fallback": 248,
+  "fallback_shapes": {
+   "(4096, 8192)": 32,
+   "(4096, 4096)": 56,
+   "(4096, 32)": 48,
+   "(4096, 12288)": 64,
+   "(12288, 4096)": 32,
+   "(4096, 1024)": 16
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "64a4d1f3c616a95c21fc9985a010ac844b0a5b9ff672b2bdf9e9ed5c3f593746",
+  "expanded_request_sha256": "67eef99e3997d0afa389bb479712d91a84fab5d64d16527f600643d9b096ce16"
+ }
+}

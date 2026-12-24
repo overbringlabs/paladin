@@ -1,0 +1,11 @@
+{
+  "fixture": "boundary/cases/accept-pixels-16m",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py"
+  ],
+  "note": "4000x4000 = 16,000,000 pixels == MAX_PIXELS; the strict raster check rejects only width*height > 16,000,000."
+}

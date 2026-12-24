@@ -1,0 +1,120 @@
+{
+ "fixture": "boundary/cases/accept-knowledge",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "capital": {
+    "type": "text",
+    "value": "Paris",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 4,
+    "raw": "\"Paris\"",
+    "span": null,
+    "p_null": 9.926422012182381e-08,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9968177303894076,
+    "log_probability": -0.003187343798344955,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "population": {
+    "type": "number",
+    "value": 2.1,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 4,
+    "raw": "2.1",
+    "span": null,
+    "p_null": 0.0047787811451241256,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.19238970912564068,
+    "log_probability": -1.6482322290539742,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "neighbors": {
+    "type": "list",
+    "value": [
+     "Belgium",
+     "Belgium",
+     "Belgium",
+     "Belgium",
+     "Spain",
+     "Spain"
+    ],
+    "confidences": [
+     0.6362229314226507,
+     0.5185681619741945,
+     0.25276683588667076,
+     0.21119918217171846,
+     0.24518391440814094,
+     0.2211535958222438
+    ],
+    "confidence": 0.0,
+    "valid": true,
+    "complete": false,
+    "p_null": 0.00029171637502393874,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     0.00029171637502393874,
+     1.3974103765619107e-05,
+     6.406214830459757e-07,
+     1.845604077438748e-05,
+     0.00018784183013483005,
+     0.005360710931894142
+    ],
+    "log_probability": -6.953775962043437,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "truncated": true,
+  "usage": {
+   "state_tokens": 7,
+   "image_tokens": 0,
+   "schema_tokens": 1501,
+   "input_tokens": 1557,
+   "output_tokens": 36,
+   "passes": 5
+  }
+ },
+ "error": null,
+ "wall_seconds": 1.44,
+ "usage": {
+  "state_tokens": 7,
+  "image_tokens": 0,
+  "schema_tokens": 1501,
+  "input_tokens": 1557,
+  "output_tokens": 36,
+  "passes": 5
+ },
+ "shim": {
+  "native": 0,
+  "fallback": 1240,
+  "fallback_shapes": {
+   "(4096, 8192)": 160,
+   "(4096, 4096)": 280,
+   "(4096, 32)": 240,
+   "(4096, 12288)": 320,
+   "(12288, 4096)": 160,
+   "(4096, 1024)": 80
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "6759dea8fc67ac247f291987d93d39ecf95489ba32ee5aed25bb2ef66cb7abec",
+  "expanded_request_sha256": "a10e350e7dad141ac5f9112a094ba8bce5f32f5d560f93dd8f39e8e59aaf9e2a"
+ }
+}

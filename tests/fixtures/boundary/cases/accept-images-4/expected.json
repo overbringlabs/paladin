@@ -1,0 +1,12 @@
+{
+  "fixture": "boundary/cases/accept-images-4",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py",
+    "clairic_runtime/api.py"
+  ],
+  "note": "Four images is exactly MAX_IMAGES; the count limit rejects only > 4."
+}

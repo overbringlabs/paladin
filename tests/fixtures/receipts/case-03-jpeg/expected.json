@@ -1,0 +1,26 @@
+{
+  "fixture": "receipts/case-03-jpeg",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "merchant": "Corner Cup Coffee",
+    "date": "2026-12-09",
+    "time": "08:15:00",
+    "total": 7.75,
+    "payment_method": "card",
+    "items": [
+      "Flat white",
+      "Blueberry muffin"
+    ]
+  },
+  "basis": "ground_truth entries are the render parameters of image.* : generators/gen_receipts.py drew exactly these strings and numbers. The oracle (deferred) compares paladin and reference outputs to these.",
+  "image": {
+    "file": "image.jpg",
+    "format": "image/jpeg",
+    "width": 760,
+    "height": 524,
+    "bytes": 46788
+  }
+}

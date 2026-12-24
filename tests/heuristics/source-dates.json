@@ -1,0 +1,4784 @@
+{
+ "meta": {
+  "module": "source_dates",
+  "version": "source-date-candidates-v1",
+  "instruction_sha256": "9548cdfcd8117661def53a38c8173681fe68534a37e5c07e6bb08e70d3bb8f09",
+  "reference": "/tmp/clairic-ref/clairic_runtime/source_dates.py",
+  "reference_sha256": "9a89975b5875cba3d690a3d20b3028ccfb7fde5f5a6b8ac84bda5d2c89643d3c",
+  "python": "3.10.13",
+  "generated": "2026-12-15",
+  "generator": "tests/heuristics/gen_source_dates.py",
+  "consumer": "tests/test-source-dates.cpp"
+ },
+ "sections": {
+  "surface": [
+   {
+    "input": "3rd January 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-03"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 16,
+        "printed": "3rd January 2024",
+        "iso_values": [
+         "2024-01-03"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\""
+     }
+    }
+   },
+   {
+    "input": "the 3rd of January 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-03"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 23,
+        "printed": "the 3rd of January 2024",
+        "iso_values": [
+         "2024-01-03"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\""
+     }
+    }
+   },
+   {
+    "input": "1st February 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-02-01"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 17,
+        "printed": "1st February 2024",
+        "iso_values": [
+         "2024-02-01"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-02-01\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-02-01\\\"\""
+     }
+    }
+   },
+   {
+    "input": "21st March 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-03-21"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 15,
+        "printed": "21st March 2024",
+        "iso_values": [
+         "2024-03-21"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-03-21\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-03-21\\\"\""
+     }
+    }
+   },
+   {
+    "input": "22nd April 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-04-22"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 15,
+        "printed": "22nd April 2024",
+        "iso_values": [
+         "2024-04-22"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-04-22\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-04-22\\\"\""
+     }
+    }
+   },
+   {
+    "input": "23rd May 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-05-23"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 13,
+        "printed": "23rd May 2024",
+        "iso_values": [
+         "2024-05-23"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-05-23\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-05-23\\\"\""
+     }
+    }
+   },
+   {
+    "input": "31st December 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-12-31"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 18,
+        "printed": "31st December 2024",
+        "iso_values": [
+         "2024-12-31"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-12-31\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-12-31\\\"\""
+     }
+    }
+   },
+   {
+    "input": "11th June 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-06-11"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 14,
+        "printed": "11th June 2024",
+        "iso_values": [
+         "2024-06-11"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-06-11\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-06-11\\\"\""
+     }
+    }
+   },
+   {
+    "input": "12th July 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-07-12"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 14,
+        "printed": "12th July 2024",
+        "iso_values": [
+         "2024-07-12"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-07-12\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-07-12\\\"\""
+     }
+    }
+   },
+   {
+    "input": "13th August 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-08-13"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 16,
+        "printed": "13th August 2024",
+        "iso_values": [
+         "2024-08-13"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-08-13\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-08-13\\\"\""
+     }
+    }
+   },
+   {
+    "input": "4th September 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-09-04"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 18,
+        "printed": "4th September 2024",
+        "iso_values": [
+         "2024-09-04"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-09-04\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-09-04\\\"\""
+     }
+    }
+   },
+   {
+    "input": "1th October 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "24th February 2025",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2025-02-24"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 18,
+        "printed": "24th February 2025",
+        "iso_values": [
+         "2025-02-24"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2025-02-24\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2025-02-24\\\"\""
+     }
+    }
+   },
+   {
+    "input": "11 January 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-11"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 15,
+        "printed": "11 January 2024",
+        "iso_values": [
+         "2024-01-11"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-11\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-11\\\"\""
+     }
+    }
+   },
+   {
+    "input": "The 12th day of march 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-03-12"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 26,
+        "printed": "The 12th day of march 2024",
+        "iso_values": [
+         "2024-03-12"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-03-12\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-03-12\\\"\""
+     }
+    }
+   },
+   {
+    "input": "the 23rd day of april 2024,",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-04-23"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 26,
+        "printed": "the 23rd day of april 2024",
+        "iso_values": [
+         "2024-04-23"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-04-23\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-04-23\\\"\""
+     }
+    }
+   },
+   {
+    "input": "25 dec 2026",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-12-25"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 11,
+        "printed": "25 dec 2026",
+        "iso_values": [
+         "2026-12-25"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-12-25\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-12-25\\\"\""
+     }
+    }
+   },
+   {
+    "input": "1st jan 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-01"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 12,
+        "printed": "1st jan 2024",
+        "iso_values": [
+         "2024-01-01"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-01\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-01\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Signed 3rd February 2026 and 4th March 2026.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-02-03",
+       "2026-03-04"
+      ],
+      "candidates": [
+       {
+        "start": 7,
+        "end": 24,
+        "printed": "3rd February 2026",
+        "iso_values": [
+         "2026-02-03"
+        ],
+        "notation": "named_month"
+       },
+       {
+        "start": 29,
+        "end": 43,
+        "printed": "4th March 2026",
+        "iso_values": [
+         "2026-03-04"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-02-03\\\"\" | \"\\\"2026-03-04\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-02-03\\\"\" | \"\\\"2026-03-04\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Range 2026-01-01 to 2026-12-31, audited 15 JANUARY 2027.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-01-01",
+       "2026-12-31",
+       "2027-01-15"
+      ],
+      "candidates": [
+       {
+        "start": 6,
+        "end": 16,
+        "printed": "2026-01-01",
+        "iso_values": [
+         "2026-01-01"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 20,
+        "end": 30,
+        "printed": "2026-12-31",
+        "iso_values": [
+         "2026-12-31"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 40,
+        "end": 55,
+        "printed": "15 JANUARY 2027",
+        "iso_values": [
+         "2027-01-15"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-01-01\\\"\" | \"\\\"2026-12-31\\\"\" | \"\\\"2027-01-15\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-01-01\\\"\" | \"\\\"2026-12-31\\\"\" | \"\\\"2027-01-15\\\"\""
+     }
+    }
+   },
+   {
+    "input": "January 3rd, 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-03"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 17,
+        "printed": "January 3rd, 2024",
+        "iso_values": [
+         "2024-01-03"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\""
+     }
+    }
+   },
+   {
+    "input": "January 3, 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-03"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 15,
+        "printed": "January 3, 2024",
+        "iso_values": [
+         "2024-01-03"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Jan. 3rd 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-03"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 13,
+        "printed": "Jan. 3rd 2024",
+        "iso_values": [
+         "2024-01-03"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\""
+     }
+    }
+   },
+   {
+    "input": "sept. 5 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-09-05"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 12,
+        "printed": "sept. 5 2024",
+        "iso_values": [
+         "2024-09-05"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-09-05\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-09-05\\\"\""
+     }
+    }
+   },
+   {
+    "input": "25 December 2026",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-12-25"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 16,
+        "printed": "25 December 2026",
+        "iso_values": [
+         "2026-12-25"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-12-25\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-12-25\\\"\""
+     }
+    }
+   },
+   {
+    "input": "December 25, 2026",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-12-25"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 17,
+        "printed": "December 25, 2026",
+        "iso_values": [
+         "2026-12-25"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-12-25\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-12-25\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Dec. 25, 2026",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-12-25"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 13,
+        "printed": "Dec. 25, 2026",
+        "iso_values": [
+         "2026-12-25"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-12-25\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-12-25\\\"\""
+     }
+    }
+   },
+   {
+    "input": "February 29, 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-02-29"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 17,
+        "printed": "February 29, 2024",
+        "iso_values": [
+         "2024-02-29"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-02-29\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-02-29\\\"\""
+     }
+    }
+   },
+   {
+    "input": "February 29, 2023",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "31 February 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "31 February 2024 and 1 February 2025",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2025-02-01"
+      ],
+      "candidates": [
+       {
+        "start": 21,
+        "end": 36,
+        "printed": "1 February 2025",
+        "iso_values": [
+         "2025-02-01"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2025-02-01\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2025-02-01\\\"\""
+     }
+    }
+   },
+   {
+    "input": "3 rd January 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "January 3, 2024é",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "xthe 3rd January 2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-03"
+      ],
+      "candidates": [
+       {
+        "start": 5,
+        "end": 21,
+        "printed": "3rd January 2024",
+        "iso_values": [
+         "2024-01-03"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-03\\\"\""
+     }
+    }
+   },
+   {
+    "input": "2024-01-15",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-15"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "2024-01-15",
+        "iso_values": [
+         "2024-01-15"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\""
+     }
+    }
+   },
+   {
+    "input": "2024/1/5",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-05"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 8,
+        "printed": "2024/1/5",
+        "iso_values": [
+         "2024-01-05"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-05\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-05\\\"\""
+     }
+    }
+   },
+   {
+    "input": "2024.12.01",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-12-01"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "2024.12.01",
+        "iso_values": [
+         "2024-12-01"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-12-01\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-12-01\\\"\""
+     }
+    }
+   },
+   {
+    "input": "2024-13-01",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "2023-02-29",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "2024-02-29",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-02-29"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "2024-02-29",
+        "iso_values": [
+         "2024-02-29"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-02-29\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-02-29\\\"\""
+     }
+    }
+   },
+   {
+    "input": "2024-01-00",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "2024-00-15",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "0000-01-15",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "0079-01-15",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "0079-01-15"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "0079-01-15",
+        "iso_values": [
+         "0079-01-15"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"0079-01-15\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"0079-01-15\\\"\""
+     }
+    }
+   },
+   {
+    "input": "9999-12-31",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "9999-12-31"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "9999-12-31",
+        "iso_values": [
+         "9999-12-31"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"9999-12-31\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"9999-12-31\\\"\""
+     }
+    }
+   },
+   {
+    "input": "2024-1-5",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-05"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 8,
+        "printed": "2024-1-5",
+        "iso_values": [
+         "2024-01-05"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-05\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-05\\\"\""
+     }
+    }
+   },
+   {
+    "input": "2024-01-15.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-15"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "2024-01-15",
+        "iso_values": [
+         "2024-01-15"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\""
+     }
+    }
+   },
+   {
+    "input": "x2024-01-15",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "2024-01-15x",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "v2024.1.5",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "2024-01-15.2024-01-16",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "2024-01-15/2024-01-16",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "2024-01-15日",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "前日2024-01-15",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "Issued 2026-11-28, due 2026-12-13.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-11-28",
+       "2026-12-13"
+      ],
+      "candidates": [
+       {
+        "start": 7,
+        "end": 17,
+        "printed": "2026-11-28",
+        "iso_values": [
+         "2026-11-28"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 23,
+        "end": 33,
+        "printed": "2026-12-13",
+        "iso_values": [
+         "2026-12-13"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-11-28\\\"\" | \"\\\"2026-12-13\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-11-28\\\"\" | \"\\\"2026-12-13\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Due 2026-12-13, issued 2026-11-28.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-12-13",
+       "2026-11-28"
+      ],
+      "candidates": [
+       {
+        "start": 4,
+        "end": 14,
+        "printed": "2026-12-13",
+        "iso_values": [
+         "2026-12-13"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 23,
+        "end": 33,
+        "printed": "2026-11-28",
+        "iso_values": [
+         "2026-11-28"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-12-13\\\"\" | \"\\\"2026-11-28\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-12-13\\\"\" | \"\\\"2026-11-28\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Issued 2026-11-28 and reissued 2026-11-28.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-11-28"
+      ],
+      "candidates": [
+       {
+        "start": 7,
+        "end": 17,
+        "printed": "2026-11-28",
+        "iso_values": [
+         "2026-11-28"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 31,
+        "end": 41,
+        "printed": "2026-11-28",
+        "iso_values": [
+         "2026-11-28"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-11-28\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-11-28\\\"\""
+     }
+    }
+   },
+   {
+    "input": "2024-01-15 2024-01-16",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-15",
+       "2024-01-16"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "2024-01-15",
+        "iso_values": [
+         "2024-01-15"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 11,
+        "end": 21,
+        "printed": "2024-01-16",
+        "iso_values": [
+         "2024-01-16"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\" | \"\\\"2024-01-16\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\" | \"\\\"2024-01-16\\\"\""
+     }
+    }
+   },
+   {
+    "input": "2024-01-15,2024-01-16",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-15",
+       "2024-01-16"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "2024-01-15",
+        "iso_values": [
+         "2024-01-15"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 11,
+        "end": 21,
+        "printed": "2024-01-16",
+        "iso_values": [
+         "2024-01-16"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\" | \"\\\"2024-01-16\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\" | \"\\\"2024-01-16\\\"\""
+     }
+    }
+   },
+   {
+    "input": "date: 2024-01-15",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-15"
+      ],
+      "candidates": [
+       {
+        "start": 6,
+        "end": 16,
+        "printed": "2024-01-15",
+        "iso_values": [
+         "2024-01-15"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\""
+     }
+    }
+   },
+   {
+    "input": "03/04/2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "03/04/2024",
+        "iso_values": [
+         "2024-03-04",
+         "2024-04-03"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "ambiguous_candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "03/04/2024",
+        "iso_values": [
+         "2024-03-04",
+         "2024-04-03"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "01-15-2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-15"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "01-15-2024",
+        "iso_values": [
+         "2024-01-15"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\""
+     }
+    }
+   },
+   {
+    "input": "15-01-2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-01-15"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "15-01-2024",
+        "iso_values": [
+         "2024-01-15"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-01-15\\\"\""
+     }
+    }
+   },
+   {
+    "input": "32/04/2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "1.2.2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 8,
+        "printed": "1.2.2024",
+        "iso_values": [
+         "2024-01-02",
+         "2024-02-01"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "ambiguous_candidates": [
+       {
+        "start": 0,
+        "end": 8,
+        "printed": "1.2.2024",
+        "iso_values": [
+         "2024-01-02",
+         "2024-02-01"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "31.12.2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-12-31"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "31.12.2024",
+        "iso_values": [
+         "2024-12-31"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-12-31\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-12-31\\\"\""
+     }
+    }
+   },
+   {
+    "input": "03/04/2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "03/04/2024",
+        "iso_values": [
+         "2024-03-04",
+         "2024-04-03"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "ambiguous_candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "03/04/2024",
+        "iso_values": [
+         "2024-03-04",
+         "2024-04-03"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "date_add(start, 30)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "x = date(2024, 1, 15) + timedelta(days=1)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "timedelta(days=7)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": ".setDate(2024, 0, 15)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "interval '3 days'",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "interval 3",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "EDATE(report_date, 1)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "add_days(5)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "subtract_months(1)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "x.shift_days(2)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "set_business_days(1)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "date_add (",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "WORKDAY(start, 5) plus 3",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "relativedelta(days=1)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "DateOffset(days=3)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "EOMONTH(date, 0)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "datediff(a, b)",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "datetime(2024,1,1) + x",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "x.datetime.foo(1) - 2",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "set date(x) + 1",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": true,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "The date(2024) is printed.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "set date(",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "interval",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "add days",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "net 30 terms",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "The contract was signed three days before the reference date.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "03/04/2024",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "03/04/2024",
+        "iso_values": [
+         "2024-03-04",
+         "2024-04-03"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "ambiguous_candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "03/04/2024",
+        "iso_values": [
+         "2024-03-04",
+         "2024-04-03"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "03/04/2024",
+    "numeric_order": "mdy",
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-03-04"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "03/04/2024",
+        "iso_values": [
+         "2024-03-04"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-03-04\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-03-04\\\"\""
+     }
+    }
+   },
+   {
+    "input": "03/04/2024",
+    "numeric_order": "dmy",
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2024-04-03"
+      ],
+      "candidates": [
+       {
+        "start": 0,
+        "end": 10,
+        "printed": "03/04/2024",
+        "iso_values": [
+         "2024-04-03"
+        ],
+        "notation": "numeric"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2024-04-03\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2024-04-03\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Read the attached receipt image.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "text",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "A short note about European capitals.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "Read the attached document.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "The contract was signed three days before the reference date.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [],
+      "candidates": [],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": false
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"null\""
+     },
+     "constraint_nonnullable": {
+      "error": "No unambiguous source date satisfies a nonnullable date contract"
+     }
+    }
+   },
+   {
+    "input": "Invoice 2026-1183 issued 2026-11-28 at 14:05. Amount due 404.60 EUR. Payments received: 200.00, 204.60.",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-11-28"
+      ],
+      "candidates": [
+       {
+        "start": 25,
+        "end": 35,
+        "printed": "2026-11-28",
+        "iso_values": [
+         "2026-11-28"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-11-28\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-11-28\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Weekly operations report, week 50, Rivertown plant, covering 2026-12-07 to 2026-12-13.\nPlant manager: Dana Whitfield.\nOutput: 12,450 units against a target between 11,000 and 14,000.\nDowntime: 3 hours 20 minutes on line 2, on Tuesday.\nThe last inspection passed on 2026-12-12 at 15:40.\nLines inspected and passed: 2026-12-08, 2026-12-10, 2026-12-12.\nDay shift runs 06:00 to 14:00; the night shift runs 22:00 to 06:00.\nOvertime was approved for the week.\nQuality rating: A.\nScrap estimate for next week: between 1.5% and 3%.\nForecast the weekly output for week 51 and week 52.\nRevenue this week: 268,400 EUR. Expenses: 191,250 EUR.\nThe maintenance contract renews on 2027-01-15.\n",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-12-07",
+       "2026-12-13",
+       "2026-12-12",
+       "2026-12-08",
+       "2026-12-10",
+       "2027-01-15"
+      ],
+      "candidates": [
+       {
+        "start": 61,
+        "end": 71,
+        "printed": "2026-12-07",
+        "iso_values": [
+         "2026-12-07"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 75,
+        "end": 85,
+        "printed": "2026-12-13",
+        "iso_values": [
+         "2026-12-13"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 265,
+        "end": 275,
+        "printed": "2026-12-12",
+        "iso_values": [
+         "2026-12-12"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 314,
+        "end": 324,
+        "printed": "2026-12-08",
+        "iso_values": [
+         "2026-12-08"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 326,
+        "end": 336,
+        "printed": "2026-12-10",
+        "iso_values": [
+         "2026-12-10"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 338,
+        "end": 348,
+        "printed": "2026-12-12",
+        "iso_values": [
+         "2026-12-12"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 666,
+        "end": 676,
+        "printed": "2027-01-15",
+        "iso_values": [
+         "2027-01-15"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-12-07\\\"\" | \"\\\"2026-12-13\\\"\" | \"\\\"2026-12-12\\\"\" | \"\\\"2026-12-08\\\"\" | \"\\\"2026-12-10\\\"\" | \"\\\"2027-01-15\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-12-07\\\"\" | \"\\\"2026-12-13\\\"\" | \"\\\"2026-12-12\\\"\" | \"\\\"2026-12-08\\\"\" | \"\\\"2026-12-10\\\"\" | \"\\\"2027-01-15\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Meridian Textiles AS - income statement, fiscal year 2025, audited.\nRevenue 4,820,000 EUR. Cost of goods sold 2,955,000 EUR. Gross profit 1,865,000 EUR.\nOperating expenses 1,204,500 EUR. Operating profit 660,500 EUR.\nTax 147,800 EUR. Net profit 512,700 EUR.\nAudit opinion: unqualified.\nBalance sheet at 2025-12-31: current assets 2,310,000 EUR, non-current assets 4,150,000 EUR, total assets 6,460,000 EUR, equity 3,905,000 EUR, liabilities 2,555,000 EUR.\nRevenue guidance for the next quarter: growth between 2% and 8% over the prior-year quarter.\nMonthly revenue for October, November and December 2025: 412,000; 438,500; 451,200 EUR.\nForecast the monthly revenue for January and February 2026.\n",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2025-12-31"
+      ],
+      "candidates": [
+       {
+        "start": 303,
+        "end": 313,
+        "printed": "2025-12-31",
+        "iso_values": [
+         "2025-12-31"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2025-12-31\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2025-12-31\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Invoice from Northwind Supply. Issued 2026-09-02.\nBill to: Acme Retail GmbH, 12 Market Street, Berlin.\nInvoice number: NW-2026-0917. Terms: net 30.\nItems:\n- Wireless keyboard, 3 at 45.00 each, 135.00\n- USB-C hub, 2 at 60.00 each, 120.00\n- Laptop stand, 1 at 85.00, 85.00\nSubtotal: 340.00 EUR\nVAT 19%: 64.60 EUR\nTotal due: 404.60 EUR\nDue date: 2026-10-02.\n",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-09-02",
+       "2026-10-02"
+      ],
+      "candidates": [
+       {
+        "start": 38,
+        "end": 48,
+        "printed": "2026-09-02",
+        "iso_values": [
+         "2026-09-02"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 343,
+        "end": 353,
+        "printed": "2026-10-02",
+        "iso_values": [
+         "2026-10-02"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-09-02\\\"\" | \"\\\"2026-10-02\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-09-02\\\"\" | \"\\\"2026-10-02\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Quotation from Bluepeak Components for the Acme order dated 2026-11-03.\nUnit prices: sensor array 120.00 EUR x 4 = 480.00 EUR; controller board 75.50 EUR x 6 = 453.00 EUR; cable set 12.25 EUR x 10 = 122.50 EUR.\nA 10% discount applies to the goods total.\nShipping is a flat 18.40 EUR.\nVAT 19% applies to the discounted goods plus shipping.\n",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-11-03"
+      ],
+      "candidates": [
+       {
+        "start": 60,
+        "end": 70,
+        "printed": "2026-11-03",
+        "iso_values": [
+         "2026-11-03"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-11-03\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-11-03\\\"\""
+     }
+    }
+   },
+   {
+    "input": "RECEIPT - Daily Crumb Bakery, 14 Harrow Lane\nDate: 2026-12-01  Time: 08:45\nRegister 2, Transaction 0173\nSourdough loaf 7.50\nButter croissant 3.20\nOrange juice 4.85\nSubtotal 15.55\nVAT 7% 1.09\nTotal 16.64\nPaid by card. Change: 0.00\nThe ovens ran 26 hours that day; the bakery opened at 06:00.\n",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-12-01"
+      ],
+      "candidates": [
+       {
+        "start": 51,
+        "end": 61,
+        "printed": "2026-12-01",
+        "iso_values": [
+         "2026-12-01"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-12-01\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-12-01\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Northline Rail - winter maintenance schedule, effective 2026-12-14.\nInspection dates: 2026-12-20, 2026-12-27, 2027-01-03, 2027-01-10, 2027-01-17, 2027-01-24.\nTrain 402 departs Kings Cross 07:12, arrives York 08:41. The journey takes 1 hour 29 minutes.\nTrain 418 departs 09:05 and arrives York the same day at 10:52.\nSignal engineers on duty per night: between 6 and 9.\nThe next full closure begins 2027-02-01 and lasts 96 hours.\nNight shift starts 22:00 and ends 06:00.\nOn-time performance target: 92%. Service status: planned.\n",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-12-14",
+       "2026-12-20",
+       "2026-12-27",
+       "2027-01-03",
+       "2027-01-10",
+       "2027-01-17",
+       "2027-01-24",
+       "2027-02-01"
+      ],
+      "candidates": [
+       {
+        "start": 56,
+        "end": 66,
+        "printed": "2026-12-14",
+        "iso_values": [
+         "2026-12-14"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 86,
+        "end": 96,
+        "printed": "2026-12-20",
+        "iso_values": [
+         "2026-12-20"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 98,
+        "end": 108,
+        "printed": "2026-12-27",
+        "iso_values": [
+         "2026-12-27"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 110,
+        "end": 120,
+        "printed": "2027-01-03",
+        "iso_values": [
+         "2027-01-03"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 122,
+        "end": 132,
+        "printed": "2027-01-10",
+        "iso_values": [
+         "2027-01-10"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 134,
+        "end": 144,
+        "printed": "2027-01-17",
+        "iso_values": [
+         "2027-01-17"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 146,
+        "end": 156,
+        "printed": "2027-01-24",
+        "iso_values": [
+         "2027-01-24"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 398,
+        "end": 408,
+        "printed": "2027-02-01",
+        "iso_values": [
+         "2027-02-01"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-12-14\\\"\" | \"\\\"2026-12-20\\\"\" | \"\\\"2026-12-27\\\"\" | \"\\\"2027-01-03\\\"\" | \"\\\"2027-01-10\\\"\" | \"\\\"2027-01-17\\\"\" | \"\\\"2027-01-24\\\"\" | \"\\\"2027-02-01\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-12-14\\\"\" | \"\\\"2026-12-20\\\"\" | \"\\\"2026-12-27\\\"\" | \"\\\"2027-01-03\\\"\" | \"\\\"2027-01-10\\\"\" | \"\\\"2027-01-17\\\"\" | \"\\\"2027-01-24\\\"\" | \"\\\"2027-02-01\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Ferry manifest, port of Kinsale, sailing 2026-12-11.\nVEHICLE        CLASS      WEIGHT_KG  FEE_EUR\nCar            standard    1450      32.00\nVan            standard    2300      48.50\nMotorcycle     light        260      18.00\nBus            heavy       11800     95.00\nFees total 193.50 EUR.\n",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-12-11"
+      ],
+      "candidates": [
+       {
+        "start": 41,
+        "end": 51,
+        "printed": "2026-12-11",
+        "iso_values": [
+         "2026-12-11"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-12-11\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-12-11\\\"\""
+     }
+    }
+   },
+   {
+    "input": "<p>Payroll extract, week 50 of 2026.</p>\n<table>\n<tr><th>name</th><th>hours</th><th>rate</th><th>pay</th></tr>\n<tr><td>Ana Silva</td><td>38</td><td>21.50</td><td>817.00</td></tr>\n<tr><td>Bo Chen</td><td>41</td><td>19.75</td><td>809.75</td></tr>\n<tr><td>Cira Adams</td><td>36</td><td>24.00</td><td>864.00</td></tr>\n</table>\n<p>Week ends 2026-12-13.</p>\n",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-12-13"
+      ],
+      "candidates": [
+       {
+        "start": 336,
+        "end": 346,
+        "printed": "2026-12-13",
+        "iso_values": [
+         "2026-12-13"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-12-13\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-12-13\\\"\""
+     }
+    }
+   },
+   {
+    "input": "Stock table, warehouse 4, counted 2026-12-10.\n| sku | name | qty | unit_price | amount |\n| A-101 | steel bolt m8 | 1200 | 0.35 | 420.00 |\n| A-102 | steel nut m8 | 2400 | 0.22 | 528.00 |\n| B-201 | copper pipe 1m | 85 | 14.90 | 1266.50 |\n| B-202 | pvc elbow | 310 | 1.15 | 356.50 |\nAmounts total 2571.00.\n",
+    "numeric_order": null,
+    "expected": {
+     "report": {
+      "version": "source-date-candidates-v1",
+      "values": [
+       "2026-12-10"
+      ],
+      "candidates": [
+       {
+        "start": 34,
+        "end": 44,
+        "printed": "2026-12-10",
+        "iso_values": [
+         "2026-12-10"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "ambiguous_candidates": [],
+      "calendar_expression_in_source": false,
+      "automatic_route_safe": true
+     },
+     "constraint_nullable": {
+      "ebnf": "root ::= \"\\\"2026-12-10\\\"\" | \"null\""
+     },
+     "constraint_nonnullable": {
+      "ebnf": "root ::= \"\\\"2026-12-10\\\"\""
+     }
+    }
+   }
+  ],
+  "order_error": [
+   {
+    "input": "03/04/2024",
+    "numeric_order": "ymd",
+    "expected_error": "Numeric date order must be explicitly mdy or dmy"
+   },
+   {
+    "input": "03/04/2024",
+    "numeric_order": "MDY",
+    "expected_error": "Numeric date order must be explicitly mdy or dmy"
+   }
+  ],
+  "eligible": [
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The printed issue date."
+    },
+    "expected": true
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The date stated on the invoice."
+    },
+    "expected": true
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "Return the date verbatim."
+    },
+    "expected": true
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The explicitly printed calendar day."
+    },
+    "expected": true
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The recorded date, shown in full."
+    },
+    "expected": true
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The printed date.",
+     "knowledge": false
+    },
+    "expected": true
+   },
+   {
+    "spec": {
+     "type": "date"
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "Calculate the due date."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The date 30 days after signing."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "Today's date."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "Due 3 business days from issue."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "IN 3 BUSINESS DAYS"
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The date last week."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "days from today"
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The value of the contract date."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "Evaluate the date expression."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The printed date, not a formula."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The anniversary date."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "Net 30 date."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The date of the first day of the term."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The current date."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The duration date."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "Turns over the printed date."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The printed date.",
+     "knowledge": true
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The printed date.",
+     "source_only": true
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The printed date.",
+     "null_threshold": 0.5
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": "The printed date.",
+     "source_only": null
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "The printed date."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "instructions": "The printed date."
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": [
+      "printed",
+      "date"
+     ]
+    },
+    "expected": false
+   },
+   {
+    "spec": {
+     "type": "date",
+     "instructions": 42
+    },
+    "expected": false
+   }
+  ],
+  "annotate": [
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "span": [
+       0,
+       5
+      ],
+      "span_method": "x"
+     },
+     "other": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-12-13"
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "span": [
+       28,
+       38
+      ],
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire",
+      "grounding_method": "printed_date_candidates_source",
+      "source_date_candidates": [
+       {
+        "start": 28,
+        "end": 38,
+        "printed": "2026-11-28",
+        "iso_values": [
+         "2026-11-28"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "span_method": "unique_normalized_printed_date_match",
+      "printed_value": "2026-11-28"
+     },
+     "other": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-12-13"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-12-13"
+     }
+    },
+    "names": [
+     "when",
+     "absent"
+    ],
+    "expected": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-12-13",
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       44,
+       54
+      ],
+      "source_date_candidates": [
+       {
+        "start": 44,
+        "end": 54,
+        "printed": "2026-12-13",
+        "iso_values": [
+         "2026-12-13"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "span_method": "unique_normalized_printed_date_match",
+      "printed_value": "2026-12-13"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2020-01-01",
+      "raw": "\"2020-01-01\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": false,
+      "complete": true,
+      "value": null,
+      "raw": "\"2020-01-01\"",
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire",
+      "span": null,
+      "failure_reason": "not_a_printed_date_candidate"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": 42
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": false,
+      "complete": true,
+      "value": null,
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire",
+      "span": null,
+      "failure_reason": "not_a_printed_date_candidate"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "predictions": {
+     "when": {
+      "valid": false,
+      "complete": true,
+      "value": "2026-11-28"
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": false,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": false,
+      "value": "2026-11-28"
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": true,
+      "complete": false,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": null
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": null,
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": ""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": false,
+      "complete": true,
+      "value": null,
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire",
+      "span": null,
+      "failure_reason": "not_a_printed_date_candidate"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "predictions": {
+     "when": {
+      "valid": 1,
+      "complete": 1,
+      "value": "2026-11-28"
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": 1,
+      "complete": 1,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "source_date_candidates": [
+       {
+        "start": 28,
+        "end": 38,
+        "printed": "2026-11-28",
+        "iso_values": [
+         "2026-11-28"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "span_method": "unique_normalized_printed_date_match",
+      "printed_value": "2026-11-28"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "span_method": "x"
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "source_date_candidates": [
+       {
+        "start": 28,
+        "end": 38,
+        "printed": "2026-11-28",
+        "iso_values": [
+         "2026-11-28"
+        ],
+        "notation": "year_first"
+       }
+      ],
+      "span_method": "unique_normalized_printed_date_match",
+      "printed_value": "2026-11-28"
+     }
+    }
+   },
+   {
+    "state": "Signed 3rd February 2026, filed 04/03/2026.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-02-03"
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-02-03",
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       7,
+       24
+      ],
+      "source_date_candidates": [
+       {
+        "start": 7,
+        "end": 24,
+        "printed": "3rd February 2026",
+        "iso_values": [
+         "2026-02-03"
+        ],
+        "notation": "named_month"
+       }
+      ],
+      "span_method": "unique_normalized_printed_date_match",
+      "printed_value": "3rd February 2026"
+     }
+    }
+   },
+   {
+    "state": "Signed 3rd February 2026, filed 04/03/2026.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-04-03"
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": false,
+      "complete": true,
+      "value": null,
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire",
+      "span": null,
+      "failure_reason": "not_a_printed_date_candidate"
+     }
+    }
+   },
+   {
+    "state": "No dates in this note.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28"
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": false,
+      "complete": true,
+      "value": null,
+      "date_decoder": "source-date-candidates-v1",
+      "score_representation": "native_json_iso_date_wire",
+      "span": null,
+      "failure_reason": "not_a_printed_date_candidate"
+     }
+    }
+   },
+   {
+    "state": "Issued 2026-11-28 and reissued 2026-11-28.",
+    "predictions": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "raw": "\"2026-11-28\"",
+      "grounding_method": "printed_date_candidates_source",
+      "date_decoder": "source-date-candidates-v1",
+      "span": null
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "raw": "\"2026-11-28\"",
+      "grounding_method": "printed_date_candidates_source",
+      "date_decoder": "source-date-candidates-v1",
+      "span": null,
+      "score_representation": "native_json_iso_date_wire",
+      "source_date_candidates": [
+       {
+        "start": 7,
+        "end": 17,
+        "printed": "2026-11-28",
+        "iso_values": [
+         "2026-11-28"
+        ],
+        "notation": "year_first"
+       },
+       {
+        "start": 31,
+        "end": 41,
+        "printed": "2026-11-28",
+        "iso_values": [
+         "2026-11-28"
+        ],
+        "notation": "year_first"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "predictions": {},
+    "names": [
+     "when"
+    ],
+    "expected": {}
+   }
+  ],
+  "merge": [
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "number",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     },
+     "due": {
+      "value": "2026-01-05",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     },
+     "due": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-12-13",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       44,
+       54
+      ],
+      "raw": "\"2026-12-13\""
+     }
+    },
+    "names": [
+     "when",
+     "due"
+    ],
+    "expected": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     },
+     "due": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-12-13",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       44,
+       54
+      ],
+      "raw": "\"2026-12-13\""
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {},
+    "names": [
+     "when",
+     "ghost"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Signed 3rd February 2026, filed 04/03/2026.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-02-03",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       9,
+       19
+      ],
+      "raw": "\"2026-02-03\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "text"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "text"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-13",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-13",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": 42,
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": 42,
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": "2026-12-01"
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": "2026-12-01"
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": 1,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2020-01-01",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       0,
+       5
+      ],
+      "raw": "\"2020-01-01\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": 42,
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "42"
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "other-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "guess",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       0,
+       5
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": 2026
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "2026-11-28"
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-12-13\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Invoice NW-2026-0917 issued 2026-11-28, due 2026-12-13.",
+    "original": {
+     "when": {
+      "value": "2026-11-28",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       28,
+       38
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-11-28",
+      "type": "date"
+     }
+    }
+   },
+   {
+    "state": "Issued 2026-11-28 and reissued 2026-11-28.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": null,
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": null,
+      "raw": "\"2026-11-28\""
+     }
+    }
+   },
+   {
+    "state": "Issued 2026-11-28 and reissued 2026-11-28.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "raw": "\"2026-11-28\""
+     }
+    }
+   },
+   {
+    "state": "No dates in this note.",
+    "original": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    },
+    "alternatives": {
+     "when": {
+      "type": "date",
+      "valid": true,
+      "complete": true,
+      "value": "2026-11-28",
+      "date_decoder": "source-date-candidates-v1",
+      "grounding_method": "printed_date_candidates_source",
+      "span": [
+       0,
+       5
+      ],
+      "raw": "\"2026-11-28\""
+     }
+    },
+    "names": [
+     "when"
+    ],
+    "expected": {
+     "when": {
+      "value": "2026-12-01",
+      "type": "date"
+     }
+    }
+   }
+  ]
+ }
+}

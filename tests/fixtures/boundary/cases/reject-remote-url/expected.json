@@ -1,0 +1,14 @@
+{
+  "fixture": "boundary/cases/reject-remote-url",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "invalid_image",
+    "error_message": "image must be an embedded base64 data URI"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py",
+    "clairic_runtime/api.py"
+  ],
+  "note": "Remote media URLs are not accepted (README); a bare URL string is not a data URI."
+}

@@ -1,0 +1,11 @@
+{
+  "state": "text",
+  "images": [
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAYUlEQVR4nO3PQQ0AIBDAMMC/ztOBCB4Nyapg2zOzfnZ0wKsGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAtPrgMygI2QtgAAAABJRU5ErkJggg=="
+  ],
+  "fields": {
+    "when": {
+      "type": "date"
+    }
+  }
+}

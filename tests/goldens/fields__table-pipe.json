@@ -1,0 +1,120 @@
+{
+ "fixture": "fields/table-pipe",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "counted": {
+    "type": "date",
+    "p_null": 0.008394417352974415,
+    "guess": "2026-12-10",
+    "confidence": 0.9543778057532369,
+    "value": "2026-12-10"
+   },
+   "rows": {
+    "type": "list",
+    "value": [
+     {
+      "sku": "A-101",
+      "name": "steel bolt m8",
+      "qty": 1200,
+      "unit_price": 0.35,
+      "amount": 420.0
+     },
+     {
+      "sku": "A-102",
+      "name": "steel nut m8",
+      "qty": 2400,
+      "unit_price": 0.22,
+      "amount": 528.0
+     },
+     {
+      "sku": "B-201",
+      "name": "copper pipe 1m",
+      "qty": 85,
+      "unit_price": 14.9,
+      "amount": 1266.5
+     },
+     {
+      "sku": "B-202",
+      "name": "pvc elbow",
+      "qty": 310,
+      "unit_price": 1.15,
+      "amount": 356.5
+     }
+    ],
+    "confidences": [
+     0.9839451418943399,
+     0.9662310253184835,
+     0.9970083530748877,
+     0.996992195077642
+    ],
+    "confidence": 0.9450230893480162,
+    "valid": true,
+    "complete": true,
+    "p_null": 8.764114488649052e-08,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     8.764114488649052e-08,
+     1.0124395323947216e-05,
+     3.118848573030337e-05,
+     1.669982139399132e-05
+    ],
+    "log_probability": -0.05654591861437552,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "total": {
+    "type": "compute",
+    "p_null": 0.006250031758099794,
+    "guess": 2571,
+    "confidence": 0.6018474241999979,
+    "value": 2571
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 178,
+   "image_tokens": 0,
+   "schema_tokens": 2928,
+   "input_tokens": 4708,
+   "output_tokens": 201,
+   "passes": 50
+  }
+ },
+ "error": null,
+ "wall_seconds": 8.94,
+ "usage": {
+  "state_tokens": 178,
+  "image_tokens": 0,
+  "schema_tokens": 2928,
+  "input_tokens": 4708,
+  "output_tokens": 201,
+  "passes": 50
+ },
+ "shim": {
+  "native": 1,
+  "fallback": 12648,
+  "fallback_shapes": {
+   "(4096, 8192)": 1632,
+   "(4096, 4096)": 2856,
+   "(4096, 32)": 2448,
+   "(4096, 12288)": 3264,
+   "(12288, 4096)": 1632,
+   "(4096, 1024)": 816
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "ed61e6133e324c7071d395c9543f23a58120f7605897395666a9e0bc1545866a",
+  "expanded_request_sha256": "fc72ea2359e639918ff644fb8c08e6417e4206bfe6a9ffab6d678b2e91bf8e59"
+ }
+}

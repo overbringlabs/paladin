@@ -1,0 +1,42 @@
+{
+  "state": "Stock table, warehouse 4, counted 2026-12-10.\n| sku | name | qty | unit_price | amount |\n| A-101 | steel bolt m8 | 1200 | 0.35 | 420.00 |\n| A-102 | steel nut m8 | 2400 | 0.22 | 528.00 |\n| B-201 | copper pipe 1m | 85 | 14.90 | 1266.50 |\n| B-202 | pvc elbow | 310 | 1.15 | 356.50 |\nAmounts total 2571.00.\n",
+  "fields": {
+    "counted": {
+      "type": "date",
+      "instructions": "The count date."
+    },
+    "rows": {
+      "type": "list",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "text"
+          },
+          "name": {
+            "type": "text"
+          },
+          "qty": {
+            "type": "number",
+            "integer": true
+          },
+          "unit_price": {
+            "type": "number",
+            "decimals": 2
+          },
+          "amount": {
+            "type": "number",
+            "decimals": 2
+          }
+        }
+      },
+      "max_items": 8,
+      "instructions": "Every row of the stock table, in printed order."
+    },
+    "total": {
+      "type": "compute",
+      "decimals": 2,
+      "instructions": "The sum of the amount column."
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-bad-base64",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\nimages.0\n  image base64 is malformed [type=invalid_image, input_value={'content_type': 'image/p...'base64': 'not!!base64'}, input_type=dict]"
+   }
+  ]
+ },
+ "wall_seconds": 0.02,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "invalid_image",
+  "error_message": "image base64 is malformed"
+ },
+ "hashes": {
+  "request_file_sha256": "bf33ae56321bf03a34814f38780a9f9e1f1cae681d2e41bffebda7323d8b9aca",
+  "expanded_request_sha256": "16be8f0b02c3671496ef1eb4a8327fcb346075e9d2eab7a3252baae6eb9b4e93"
+ }
+}

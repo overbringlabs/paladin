@@ -1,0 +1,30 @@
+{
+  "fixture": "fields/receipt-text",
+  "doc_style": "receipt-text",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "merchant": "Daily Crumb Bakery",
+    "date": "2026-12-01",
+    "time": "08:45:00",
+    "subtotal": 15.55,
+    "vat": 1.09,
+    "total": 16.64,
+    "paid_card": true,
+    "payment_method": "card",
+    "items": [
+      "Sourdough loaf",
+      "Butter croissant",
+      "Orange juice"
+    ],
+    "oven_hours": 26
+  },
+  "basis": "Values verbatim in the state; times are answered as HH:MM:SS (clair_schema.format_time).",
+  "contract_sources": [
+    "HF Cloudflare/clairic-flash README.md (input format)",
+    "clairic_runtime/clair_schema.py",
+    "clairic_runtime/contracts.py"
+  ]
+}

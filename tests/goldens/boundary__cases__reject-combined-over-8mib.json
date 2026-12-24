@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-combined-over-8mib",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\n  images exceed the aggregate decoded byte limit [type=images_too_large, input_value={'state': 'text', 'images...hen': {'type': 'date'}}}, input_type=dict]"
+   }
+  ]
+ },
+ "wall_seconds": 0.21,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "images_too_large",
+  "error_message": "images exceed the aggregate decoded byte limit"
+ },
+ "hashes": {
+  "request_file_sha256": "34766b58f281803a0e85c4c646ba6c54a81220539460f9f0000883c1cd7fc3d7",
+  "expanded_request_sha256": "a0ea0ea102da7acbd6b06936643ab6d033b19d02eaad73c7bf7ad21eb4f165f9"
+ }
+}

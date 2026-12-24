@@ -1,0 +1,13 @@
+{
+  "fixture": "seed-pr33729/case-invalid",
+  "source": "llama.cpp PR #33729 tests/test-server-component.cpp, test_extraction_request invalid list",
+  "expect": {"request": "reject"},
+  "cases": "cases.json",
+  "n_cases": 18,
+  "http_status": 400,
+  "note": "The PR test asserts each body throws std::invalid_argument. Bodies 3, 13 and 16 are PR-era restrictions (head-only port, no images); the reference runtime and paladin G3/G5 reject them for different reasons, noted per body. The remaining 15 are contract rejections in both runtimes.",
+  "contract_sources": [
+    "llama.cpp PR #33729 tests/test-server-component.cpp",
+    "HF Cloudflare/clairic-flash clairic_runtime/{api,embedded,contracts,clair_schema,backend}.py"
+  ]
+}

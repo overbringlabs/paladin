@@ -1,0 +1,30 @@
+{
+  "fixture": "receipts/case-07-payments",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "merchant": "Wheelwright Cycles",
+    "date": "2026-12-04",
+    "total": 50.0,
+    "payments": [
+      40.0,
+      10.0
+    ],
+    "change": 0.0,
+    "items": [
+      "Service call, basic",
+      "Brake pads, pair"
+    ]
+  },
+  "basis": "ground_truth entries are the render parameters of image.* : generators/gen_receipts.py drew exactly these strings and numbers. The oracle (deferred) compares paladin and reference outputs to these.",
+  "image": {
+    "file": "image.png",
+    "format": "image/png",
+    "width": 760,
+    "height": 552,
+    "bytes": 30879
+  },
+  "note": "payments is source_only (reference: contracts.py allows source_only on number lists; PR #33729 rejected source_only outright - paladin follows the reference). source_only answers copy printed literals, so the list is deterministic."
+}

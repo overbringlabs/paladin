@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-data-uri-gif",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "invalid_image",
+    "error_message": "image must be an embedded base64 data URI"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py"
+  ],
+  "note": "The strict data-URI regex admits only image/png, image/jpeg, image/webp."
+}

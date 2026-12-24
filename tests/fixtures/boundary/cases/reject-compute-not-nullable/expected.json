@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-compute-not-nullable",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "field total: a compute field is nullable"
+  },
+  "contract_sources": [
+    "llama.cpp PR #33729 tools/server/server-extraction.cpp"
+  ],
+  "note": "PR #33729: compute fields must stay nullable."
+}

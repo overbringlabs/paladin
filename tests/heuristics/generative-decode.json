@@ -1,0 +1,1470 @@
+{
+ "meta": {
+  "module": "generative_decode",
+  "reference": "/tmp/clairic-ref/clairic_runtime/native.py",
+  "reference_sha256": {
+   "native.py": "c652acdf043397533b2044e154ee8810811507d0875e5893214fef5d81fc98e4",
+   "backend.py": "48df6bed44c5fb31334ca1b1375d9a21015023658c78090cdf7de7373d0d6977",
+   "source_sums.py": "176792d91570d4a058562efbf44a5d29d57c9c2f5706c15331e04273b4b4a127",
+   "ar.py": "67e1562c186b96f4cdd7e022eef07fd7391180cf9d70378c8babceeb3cc765c7",
+   "__init__.py": "bfd671e97cfb610bea6b961889b93f6bf40c656fdbe715793e4731ed760eba4a",
+   "image_rows.py": "257f94e246b1d7377ff17bfdaa5ada6f24f684aac14519fbf5d7065600bcddd6",
+   "text_ar.py": "2c279e607a3b69dbfce4dc5c9c7162c60f3fba7d057198580e0681c9fd419963"
+  },
+  "constants": {
+   "max_output_tokens_ordinary": 256,
+   "inventory_output_tokens": 2048,
+   "ar_max_output_tokens_receipt": 8
+  },
+  "error_strings": {
+   "grammar_dispatch": {
+    "value": "Extraction continuations require a JSON schema, regex, or grammar",
+    "line": 306
+   },
+   "consistency": {
+    "value": "Generated tokens differ from constrained confidence scores",
+    "line": 421
+   },
+   "deterministic_decoding": {
+    "value": "Clairic extraction uses deterministic decoding",
+    "line": 346
+   },
+   "null_omission": {
+    "value": "Transformers omitted a valid null-token log probability",
+    "line": 349
+   },
+   "exclusion_omission": {
+    "value": "Transformers omitted a valid row-exclusion log probability",
+    "line": 335
+   }
+  },
+  "p_null_shape": {
+   "formula": "exp(min(0.0, score))",
+   "samples": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     -0.1,
+     0.9048374180359595
+    ],
+    [
+     -1e-06,
+     0.9999990000005
+    ],
+    [
+     -5.0,
+     0.006737946999085467
+    ],
+    [
+     "-inf",
+     0.0
+    ]
+   ],
+   "guards": {
+    "omit_threshold": 1e-06,
+    "reject_when": "score is None or math.isnan(score) or score > omit_threshold",
+    "null_error": "Transformers omitted a valid null-token log probability",
+    "excluded_error": "Transformers omitted a valid row-exclusion log probability"
+   },
+   "score_ids_shape": "one (logprob, token_id) entry per score_ids element, in score_ids order (backend.py:964-966: null [+ false])"
+  },
+  "caps": {
+   "accepted": [
+    256,
+    2048,
+    8
+   ],
+   "rejected": [
+    0,
+    7,
+    255,
+    257,
+    1024,
+    -1,
+    2049
+   ],
+   "citations": [
+    "__init__.py:4 MAX_OUTPUT_TOKENS (ordinary)",
+    "image_rows.py:11 INVENTORY_OUTPUT_TOKENS (inventory)",
+    "backend.py:1220 \"_ar_max_output_tokens\": 8 (receipt selector)"
+   ]
+  },
+  "note": "xgrammar compile parity is not replayed (needs the HF tokenizer + model stack); GBNM compiles the same emitted strings in the C++ battery and the model-backed smoke.",
+  "fuzz_seed": 20261216,
+  "python": "3.10.13",
+  "torch": "2.14.1+cu130",
+  "generated": "2026-12-16",
+  "generator": "tests/heuristics/gen_generative_decode.py",
+  "consumer": "tests/test-generative-decode.cpp"
+ },
+ "sections": {
+  "grammar_ebnf": [
+   {
+    "name": "single",
+    "ids": [
+     "12345"
+    ],
+    "ebnf": "root ::= \"null\" | \"[\" p0 \"]\"\np0 ::= \"\\\"12345\\\"\""
+   },
+   {
+    "name": "multi",
+    "ids": [
+     "12345",
+     "678"
+    ],
+    "ebnf": "root ::= \"null\" | \"[\" p0 \"]\"\np0 ::= \"\\\"12345\\\"\" | \"\\\"12345\\\"\" \",\" p1 | p1\np1 ::= \"\\\"678\\\"\""
+   },
+   {
+    "name": "quote-escape",
+    "ids": [
+     "a\"b"
+    ],
+    "ebnf": "root ::= \"null\" | \"[\" p0 \"]\"\np0 ::= \"\\\"a\\\\\\\"b\\\"\""
+   },
+   {
+    "name": "unicode",
+    "ids": [
+     "Né",
+     "N\"0",
+     "N\\1"
+    ],
+    "ebnf": "root ::= \"null\" | \"[\" p0 \"]\"\np0 ::= \"\\\"N\\\\u00e9\\\"\" | \"\\\"N\\\\u00e9\\\"\" \",\" p1 | p1\np1 ::= \"\\\"N\\\\\\\"0\\\"\" | \"\\\"N\\\\\\\"0\\\"\" \",\" p2 | p2\np2 ::= \"\\\"N\\\\\\\\1\\\"\""
+   },
+   {
+    "name": "many",
+    "ids": [
+     "1000",
+     "1001",
+     "1002",
+     "1003",
+     "1004",
+     "1005",
+     "1006",
+     "1007"
+    ],
+    "ebnf": "root ::= \"null\" | \"[\" p0 \"]\"\np0 ::= \"\\\"1000\\\"\" | \"\\\"1000\\\"\" \",\" p1 | p1\np1 ::= \"\\\"1001\\\"\" | \"\\\"1001\\\"\" \",\" p2 | p2\np2 ::= \"\\\"1002\\\"\" | \"\\\"1002\\\"\" \",\" p3 | p3\np3 ::= \"\\\"1003\\\"\" | \"\\\"1003\\\"\" \",\" p4 | p4\np4 ::= \"\\\"1004\\\"\" | \"\\\"1004\\\"\" \",\" p5 | p5\np5 ::= \"\\\"1005\\\"\" | \"\\\"1005\\\"\" \",\" p6 | p6\np6 ::= \"\\\"1006\\\"\" | \"\\\"1006\\\"\" \",\" p7 | p7\np7 ::= \"\\\"1007\\\"\""
+   }
+  ],
+  "grammar_json_schema": [
+   {
+    "name": "boolean-nullable",
+    "spec": {
+     "type": "boolean",
+     "nullable": true
+    },
+    "json_schema_text": "{\"type\": [\"boolean\", \"null\"]}",
+    "json_schema_object": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "name": "boolean-required",
+    "spec": {
+     "type": "boolean",
+     "nullable": false
+    },
+    "json_schema_text": "{\"type\": \"boolean\"}",
+    "json_schema_object": {
+     "type": "boolean"
+    }
+   },
+   {
+    "name": "number",
+    "spec": {
+     "type": "number",
+     "instructions": "The total amount"
+    },
+    "json_schema_text": "{\"type\": [\"number\", \"null\"]}",
+    "json_schema_object": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "name": "text",
+    "spec": {
+     "type": "text",
+     "instructions": "The party name"
+    },
+    "json_schema_text": "{\"type\": [\"string\", \"null\"]}",
+    "json_schema_object": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "name": "object",
+    "spec": {
+     "type": "object",
+     "instructions": "The receipt header",
+     "properties": {
+      "merchant": {
+       "type": "text",
+       "instructions": "The merchant"
+      },
+      "total": {
+       "type": "number",
+       "instructions": "The total"
+      }
+     }
+    },
+    "json_schema_text": "{\"type\": [\"object\", \"null\"], \"properties\": {\"merchant\": {\"type\": [\"string\", \"null\"]}, \"total\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"merchant\", \"total\"], \"additionalProperties\": false}",
+    "json_schema_object": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "merchant": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "total": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "merchant",
+      "total"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "name": "enum",
+    "spec": {
+     "type": "text",
+     "enum": [
+      "red",
+      "amber",
+      "green"
+     ],
+     "nullable": true
+    },
+    "json_schema_text": "{\"type\": [\"string\", \"null\"], \"enum\": [\"red\", \"amber\", \"green\"]}",
+    "json_schema_object": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "red",
+      "amber",
+      "green"
+     ]
+    }
+   }
+  ],
+  "grammar_dispatch": [
+   {
+    "name": "ebnf-only",
+    "parameters": {
+     "ebnf": "root ::= \"null\" | \"[\" p0 \"]\"\np0 ::= \"\\\"12345\\\"\""
+    },
+    "expect": "ebnf-verbatim",
+    "gbnf": "root ::= \"null\" | \"[\" p0 \"]\"\np0 ::= \"\\\"12345\\\"\""
+   },
+   {
+    "name": "json-schema-string",
+    "parameters": {
+     "json_schema": "{\"type\": [\"boolean\", \"null\"]}"
+    },
+    "expect": "converts",
+    "contains": "true"
+   },
+   {
+    "name": "json-schema-object",
+    "parameters": {
+     "json_schema": {
+      "type": "boolean"
+     }
+    },
+    "expect": "converts",
+    "contains": "true"
+   },
+   {
+    "name": "precedence-both",
+    "parameters": {
+     "ebnf": "root ::= \"verbatim\"\n",
+     "json_schema": {
+      "type": "boolean"
+     }
+    },
+    "expect": "converts",
+    "contains": "true"
+   },
+   {
+    "name": "missing",
+    "parameters": {},
+    "expect": "error",
+    "error": "Extraction continuations require a JSON schema, regex, or grammar"
+   },
+   {
+    "name": "regex-only",
+    "parameters": {
+     "regex": "^a$"
+    },
+    "expect": "error",
+    "error": "Extraction continuations require a JSON schema, regex, or grammar"
+   },
+   {
+    "name": "ebnf-empty-string",
+    "parameters": {
+     "ebnf": ""
+    },
+    "expect": "error",
+    "error": "Extraction continuations require a JSON schema, regex, or grammar"
+   },
+   {
+    "name": "null-values",
+    "parameters": {
+     "ebnf": null,
+     "json_schema": null
+    },
+    "expect": "error",
+    "error": "Extraction continuations require a JSON schema, regex, or grammar"
+   },
+   {
+    "name": "unknown-key",
+    "parameters": {
+     "other": "x"
+    },
+    "expect": "error",
+    "error": "Extraction continuations require a JSON schema, regex, or grammar"
+   }
+  ],
+  "step_oracle": [
+   {
+    "name": "basic-masked-argmax",
+    "n_logits": 5,
+    "rows": [
+     [
+      1.0,
+      5.0,
+      2.0,
+      3.0,
+      -1.0
+     ]
+    ],
+    "allowed": [
+     0,
+     2,
+     3
+    ],
+    "score_ids": [
+     0,
+     3
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      -0.40760594606399536,
+      3
+     ]
+    ],
+    "expected_first": [
+     [
+      -2.4076058864593506,
+      0
+     ],
+     [
+      -0.40760594606399536,
+      3
+     ]
+    ]
+   },
+   {
+    "name": "tie-first-index",
+    "n_logits": 5,
+    "rows": [
+     [
+      3.0,
+      9.0,
+      0.1,
+      3.0,
+      -2.0
+     ]
+    ],
+    "allowed": [
+     0,
+     2,
+     3
+    ],
+    "score_ids": [
+     0,
+     3
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      -0.7202871441841125,
+      0
+     ]
+    ],
+    "expected_first": [
+     [
+      -0.7202871441841125,
+      0
+     ],
+     [
+      -0.7202871441841125,
+      3
+     ]
+    ]
+   },
+   {
+    "name": "multi-step-first-only",
+    "n_logits": 5,
+    "rows": [
+     [
+      1.0,
+      5.0,
+      2.0,
+      3.0,
+      -1.0
+     ],
+     [
+      3.0,
+      9.0,
+      0.1,
+      3.0,
+      -2.0
+     ]
+    ],
+    "allowed": [
+     0,
+     2,
+     3
+    ],
+    "score_ids": [
+     0,
+     3
+    ],
+    "n_steps": 2,
+    "expected_chosen": [
+     [
+      -0.40760594606399536,
+      3
+     ],
+     [
+      -0.7202871441841125,
+      0
+     ]
+    ],
+    "expected_first": [
+     [
+      -2.4076058864593506,
+      0
+     ],
+     [
+      -0.40760594606399536,
+      3
+     ]
+    ]
+   },
+   {
+    "name": "score-id-rejected",
+    "n_logits": 5,
+    "rows": [
+     [
+      1.0,
+      5.0,
+      2.0,
+      3.0,
+      -1.0
+     ]
+    ],
+    "allowed": [
+     0,
+     2,
+     3
+    ],
+    "score_ids": [
+     1,
+     3
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      -0.40760594606399536,
+      3
+     ]
+    ],
+    "expected_first": [
+     [
+      "-inf",
+      1
+     ],
+     [
+      -0.40760594606399536,
+      3
+     ]
+    ]
+   },
+   {
+    "name": "duplicate-score-ids",
+    "n_logits": 4,
+    "rows": [
+     [
+      1.0,
+      5.0,
+      2.0,
+      3.0
+     ]
+    ],
+    "allowed": [
+     0,
+     2,
+     3
+    ],
+    "score_ids": [
+     2,
+     2,
+     0
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      -0.40760594606399536,
+      3
+     ]
+    ],
+    "expected_first": [
+     [
+      -1.4076058864593506,
+      2
+     ],
+     [
+      -1.4076058864593506,
+      2
+     ],
+     [
+      -2.4076058864593506,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "single-allowed",
+    "n_logits": 4,
+    "rows": [
+     [
+      0.5,
+      0.25,
+      7.0,
+      0.125
+     ]
+    ],
+    "allowed": [
+     2
+    ],
+    "score_ids": [
+     0,
+     2
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      0.0,
+      2
+     ]
+    ],
+    "expected_first": [
+     [
+      "-inf",
+      0
+     ],
+     [
+      0.0,
+      2
+     ]
+    ]
+   },
+   {
+    "name": "negative-logits",
+    "n_logits": 4,
+    "rows": [
+     [
+      -1.0,
+      -5.0,
+      -2.0,
+      -3.0
+     ]
+    ],
+    "allowed": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "score_ids": [
+     3
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      -0.4197167456150055,
+      0
+     ]
+    ],
+    "expected_first": [
+     [
+      -2.4197168350219727,
+      3
+     ]
+    ]
+   },
+   {
+    "name": "raw-negative-inf",
+    "n_logits": 4,
+    "rows": [
+     [
+      "-inf",
+      2.0,
+      "-inf",
+      1.0
+     ]
+    ],
+    "allowed": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "score_ids": [
+     1
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      -0.31326165795326233,
+      1
+     ]
+    ],
+    "expected_first": [
+     [
+      -0.31326165795326233,
+      1
+     ]
+    ]
+   },
+   {
+    "name": "all-masked-deadend",
+    "n_logits": 3,
+    "rows": [
+     [
+      1.0,
+      2.0,
+      3.0
+     ]
+    ],
+    "allowed": [],
+    "score_ids": [
+     0,
+     1,
+     2
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      "nan",
+      0
+     ]
+    ],
+    "expected_first": [
+     [
+      "nan",
+      0
+     ],
+     [
+      "nan",
+      1
+     ],
+     [
+      "nan",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "fuzz-0",
+    "n_logits": 5,
+    "rows": [
+     [
+      0.0,
+      0.0,
+      "-inf",
+      "-inf",
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      "-inf",
+      0.0,
+      0.0
+     ]
+    ],
+    "allowed": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "score_ids": [
+     3,
+     1
+    ],
+    "n_steps": 2,
+    "expected_chosen": [
+     [
+      -0.6931471824645996,
+      0
+     ],
+     [
+      -1.0986123085021973,
+      0
+     ]
+    ],
+    "expected_first": [
+     [
+      "-inf",
+      3
+     ],
+     [
+      -0.6931471824645996,
+      1
+     ]
+    ]
+   },
+   {
+    "name": "fuzz-1",
+    "n_logits": 12,
+    "rows": [
+     [
+      0.0,
+      "-inf",
+      -5.353970190042688,
+      0.0,
+      0.0,
+      "-inf",
+      -4.781151351660048,
+      -5.462129691250073,
+      0.0,
+      0.0,
+      5.063256237568497,
+      "-inf"
+     ],
+     [
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      0.0,
+      0.8476353591988115,
+      0.0,
+      -3.7988940145811534,
+      -2.4856469531952285,
+      0.0,
+      0.0,
+      "-inf"
+     ],
+     [
+      0.0,
+      1.8340424994647222,
+      2.929337455705813,
+      "-inf",
+      0.0,
+      "-inf",
+      -5.200119383237144,
+      "-inf",
+      "-inf",
+      5.8259194598417015,
+      -3.2797270787146364,
+      5.428152511923646
+     ]
+    ],
+    "allowed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     10,
+     11
+    ],
+    "score_ids": [
+     9
+    ],
+    "n_steps": 3,
+    "expected_chosen": [
+     [
+      -0.025092123076319695,
+      10
+     ],
+     [
+      -1.4123682975769043,
+      3
+     ],
+     [
+      -0.11211308091878891,
+      11
+     ]
+    ],
+    "expected_first": [
+     [
+      "-inf",
+      9
+     ]
+    ]
+   },
+   {
+    "name": "fuzz-2",
+    "n_logits": 6,
+    "rows": [
+     [
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      "-inf",
+      0.0,
+      0.0,
+      2.9672775585919933,
+      2.6532829506275473,
+      0.0
+     ],
+     [
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      "-inf",
+      0.0
+     ]
+    ],
+    "allowed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "score_ids": [
+     5
+    ],
+    "n_steps": 3,
+    "expected_chosen": [
+     [
+      -1.3862943649291992,
+      0
+     ],
+     [
+      -0.633849561214447,
+      3
+     ],
+     [
+      -0.6931471824645996,
+      2
+     ]
+    ],
+    "expected_first": [
+     [
+      -1.3862943649291992,
+      5
+     ]
+    ]
+   },
+   {
+    "name": "fuzz-3",
+    "n_logits": 10,
+    "rows": [
+     [
+      4.824620467876155,
+      "-inf",
+      "-inf",
+      0.0,
+      -0.007711247950410893,
+      0.0,
+      -5.4744023330996185,
+      "-inf",
+      -5.708909328029826,
+      5.284570573069315
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      "-inf",
+      "-inf",
+      0.0,
+      "-inf",
+      0.0,
+      "-inf",
+      5.881860744110407
+     ],
+     [
+      -3.1675401251053605,
+      "-inf",
+      0.0,
+      4.457224231635561,
+      0.0,
+      -3.4168374708672538,
+      0.0,
+      0.0,
+      "-inf",
+      "-inf"
+     ]
+    ],
+    "allowed": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "score_ids": [
+     5
+    ],
+    "n_steps": 3,
+    "expected_chosen": [
+     [
+      -0.023801786825060844,
+      0
+     ],
+     [
+      -1.3862943649291992,
+      0
+     ],
+     [
+      -0.03503144904971123,
+      3
+     ]
+    ],
+    "expected_first": [
+     [
+      -4.848422050476074,
+      5
+     ]
+    ]
+   },
+   {
+    "name": "fuzz-4",
+    "n_logits": 7,
+    "rows": [
+     [
+      "-inf",
+      -1.7108984805998517,
+      0.0,
+      -2.398517205125595,
+      -5.329826753360509,
+      "-inf",
+      "-inf"
+     ]
+    ],
+    "allowed": [
+     4
+    ],
+    "score_ids": [
+     3,
+     6
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      0.0,
+      4
+     ]
+    ],
+    "expected_first": [
+     [
+      "-inf",
+      3
+     ],
+     [
+      "-inf",
+      6
+     ]
+    ]
+   },
+   {
+    "name": "fuzz-5",
+    "n_logits": 8,
+    "rows": [
+     [
+      -0.47973824897726125,
+      0.0,
+      1.972729531373214,
+      4.830196337244802,
+      -3.12020492908056,
+      "-inf",
+      -3.289996237513676,
+      -2.991179961399811
+     ]
+    ],
+    "allowed": [
+     1,
+     6
+    ],
+    "score_ids": [
+     1
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      -0.03657681494951248,
+      1
+     ]
+    ],
+    "expected_first": [
+     [
+      -0.03657681494951248,
+      1
+     ]
+    ]
+   },
+   {
+    "name": "fuzz-6",
+    "n_logits": 11,
+    "rows": [
+     [
+      "-inf",
+      "-inf",
+      2.5166170609838865,
+      1.456047849760031,
+      "-inf",
+      "-inf",
+      3.112686901963876,
+      0.0,
+      0.0,
+      4.735345312403124,
+      "-inf"
+     ]
+    ],
+    "allowed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "score_ids": [
+     8,
+     3,
+     0
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      -0.30846524238586426,
+      9
+     ]
+    ],
+    "expected_first": [
+     [
+      -5.043810844421387,
+      8
+     ],
+     [
+      -3.5877625942230225,
+      3
+     ],
+     [
+      "-inf",
+      0
+     ]
+    ]
+   },
+   {
+    "name": "fuzz-7",
+    "n_logits": 12,
+    "rows": [
+     [
+      0.0,
+      1.8394310465013248,
+      0.0,
+      4.157106518340903,
+      0.08582403452553677,
+      5.4799445269248,
+      0.0,
+      0.0,
+      "-inf",
+      0.0,
+      0.0,
+      -0.9941556035426462
+     ]
+    ],
+    "allowed": [
+     3,
+     5,
+     7,
+     9,
+     10
+    ],
+    "score_ids": [
+     11,
+     0
+    ],
+    "n_steps": 1,
+    "expected_chosen": [
+     [
+      -0.2459900975227356,
+      5
+     ]
+    ],
+    "expected_first": [
+     [
+      "-inf",
+      11
+     ],
+     [
+      "-inf",
+      0
+     ]
+    ]
+   },
+   {
+    "name": "fuzz-8",
+    "n_logits": 11,
+    "rows": [
+     [
+      "-inf",
+      "-inf",
+      1.7335618561788344,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.747017612707467,
+      "-inf",
+      0.0,
+      0.0
+     ],
+     [
+      1.4313634822244907,
+      0.0,
+      "-inf",
+      "-inf",
+      "-inf",
+      0.0,
+      3.632415064330184,
+      -3.4229766331931613,
+      3.2282934611163245,
+      "-inf",
+      0.0
+     ]
+    ],
+    "allowed": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "score_ids": [
+     7,
+     6,
+     9
+    ],
+    "n_steps": 2,
+    "expected_chosen": [
+     [
+      -0.03346605598926544,
+      7
+     ],
+     [
+      -0.6197530627250671,
+      6
+     ]
+    ],
+    "expected_first": [
+     [
+      -0.03346605598926544,
+      7
+     ],
+     [
+      -5.780483245849609,
+      6
+     ],
+     [
+      -5.780483245849609,
+      9
+     ]
+    ]
+   },
+   {
+    "name": "fuzz-9",
+    "n_logits": 4,
+    "rows": [
+     [
+      0.0,
+      "-inf",
+      "-inf",
+      0.0
+     ],
+     [
+      "-inf",
+      0.0,
+      0.2701849300540724,
+      2.5327764499215846
+     ]
+    ],
+    "allowed": [
+     0,
+     2,
+     3
+    ],
+    "score_ids": [
+     2,
+     0
+    ],
+    "n_steps": 2,
+    "expected_chosen": [
+     [
+      -0.6931471824645996,
+      0
+     ],
+     [
+      -0.09901280701160431,
+      3
+     ]
+    ],
+    "expected_first": [
+     [
+      "-inf",
+      2
+     ],
+     [
+      -0.6931471824645996,
+      0
+     ]
+    ]
+   }
+  ],
+  "accounting": [
+   {
+    "name": "stop-mid-stream",
+    "stream": [
+     5,
+     9,
+     31,
+     7
+    ],
+    "stop_token_ids": [
+     31
+    ],
+    "cap": 256,
+    "n_logits": 40,
+    "expected": {
+     "output_ids": [
+      5,
+      9,
+      31
+     ],
+     "completion_tokens": 3,
+     "finish_reason": {
+      "type": "stop",
+      "matched": 31
+     },
+     "text_ids": [
+      5,
+      9
+     ]
+    }
+   },
+   {
+    "name": "stop-final-step",
+    "stream": [
+     5,
+     31
+    ],
+    "stop_token_ids": [
+     31
+    ],
+    "cap": 256,
+    "n_logits": 40,
+    "expected": {
+     "output_ids": [
+      5,
+      31
+     ],
+     "completion_tokens": 2,
+     "finish_reason": {
+      "type": "stop",
+      "matched": 31
+     },
+     "text_ids": [
+      5
+     ]
+    }
+   },
+   {
+    "name": "stop-first-token",
+    "stream": [
+     31,
+     5
+    ],
+    "stop_token_ids": [
+     31
+    ],
+    "cap": 256,
+    "n_logits": 40,
+    "expected": {
+     "output_ids": [
+      31
+     ],
+     "completion_tokens": 1,
+     "finish_reason": {
+      "type": "stop",
+      "matched": 31
+     },
+     "text_ids": []
+    }
+   },
+   {
+    "name": "cap-reached-length",
+    "stream": [
+     5,
+     9,
+     7,
+     3,
+     11
+    ],
+    "stop_token_ids": [
+     31
+    ],
+    "cap": 3,
+    "n_logits": 40,
+    "expected": {
+     "output_ids": [
+      5,
+      9,
+      7
+     ],
+     "completion_tokens": 3,
+     "finish_reason": {
+      "type": "length"
+     },
+     "text_ids": [
+      5,
+      9,
+      7
+     ]
+    }
+   },
+   {
+    "name": "cap-equals-stream",
+    "stream": [
+     5,
+     9
+    ],
+    "stop_token_ids": [
+     31
+    ],
+    "cap": 2,
+    "n_logits": 40,
+    "expected": {
+     "output_ids": [
+      5,
+      9
+     ],
+     "completion_tokens": 2,
+     "finish_reason": {
+      "type": "length"
+     },
+     "text_ids": [
+      5,
+      9
+     ]
+    }
+   },
+   {
+    "name": "empty-stop-set-runs-to-cap",
+    "stream": [
+     5,
+     9
+    ],
+    "stop_token_ids": [],
+    "cap": 2,
+    "n_logits": 40,
+    "expected": {
+     "output_ids": [
+      5,
+      9
+     ],
+     "completion_tokens": 2,
+     "finish_reason": {
+      "type": "length"
+     },
+     "text_ids": [
+      5,
+      9
+     ]
+    }
+   },
+   {
+    "name": "longer-than-cap-ignored",
+    "stream": [
+     5,
+     9,
+     31
+    ],
+    "stop_token_ids": [
+     31
+    ],
+    "cap": 2,
+    "n_logits": 40,
+    "expected": {
+     "output_ids": [
+      5,
+      9
+     ],
+     "completion_tokens": 2,
+     "finish_reason": {
+      "type": "length"
+     },
+     "text_ids": [
+      5,
+      9
+     ]
+    }
+   }
+  ]
+ }
+}

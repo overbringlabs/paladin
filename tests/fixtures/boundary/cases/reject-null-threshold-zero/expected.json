@@ -1,0 +1,12 @@
+{
+  "fixture": "boundary/cases/reject-null-threshold-zero",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "field when needs null_threshold in (0, 1]"
+  },
+  "contract_sources": [
+    "clairic_runtime/clair_schema.py"
+  ]
+}

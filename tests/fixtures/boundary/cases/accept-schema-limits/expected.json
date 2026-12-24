@@ -1,0 +1,12 @@
+{
+  "fixture": "boundary/cases/accept-schema-limits",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "contract_sources": [
+    "clairic_runtime/clair_schema.py",
+    "clairic_runtime/contracts.py"
+  ],
+  "note": "Boundary-valid specs: decimals == MAX_DECIMALS (6), horizon == MAX_FORECAST_HORIZON (64), max_items == MAX_LIST_ITEMS (32), max_items 0, null_threshold == 1.0 (limit is 0 < t <= 1), log scale with min > 0, date estimate with ISO bounds."
+}

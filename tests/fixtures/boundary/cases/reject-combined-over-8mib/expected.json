@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-combined-over-8mib",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "images_too_large",
+    "error_message": "images exceed the aggregate decoded byte limit"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py"
+  ],
+  "note": "Each image is exactly 4 MiB (per-image check passes) but three of them sum to 12 MiB > MAX_IMAGES_BYTES (8 MiB)."
+}

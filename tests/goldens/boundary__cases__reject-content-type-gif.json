@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-content-type-gif",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\nimages.0\n  image content type is not supported [type=invalid_image, input_value={'content_type': 'image/g...2QtgAAAABJRU5ErkJggg=='}, input_type=dict]"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "invalid_image",
+  "error_message": "image content type is not supported"
+ },
+ "hashes": {
+  "request_file_sha256": "bab64ea34389cc389d0d0cea5df90f2e9a5540e125b8a2220111200cfe78891a",
+  "expanded_request_sha256": "4811b991d1df91a627e4b266f3d8546e18395a2ab2d681e29aec02f6a4a20f78"
+ }
+}

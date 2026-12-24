@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-documents-5",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\ndocuments\n  Tuple should have at most 4 items after validation, not 5 [type=too_long, input_value=[{'content_type': 'applic...yZWYKNDIxCiUlRU9GCg=='}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_long"
+   }
+  ]
+ },
+ "wall_seconds": 0.02,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "validation_error",
+  "error_message": "List should have at most 4 items, not 5"
+ },
+ "hashes": {
+  "request_file_sha256": "dcacfa557d25625f6c09f90218c07d7df18bea481f0ac72c22f554cd43c9c330",
+  "expanded_request_sha256": "19abfae56108ab5f48ff1eb25bfb90899abcbea6a365dbf6480f602028943352"
+ }
+}

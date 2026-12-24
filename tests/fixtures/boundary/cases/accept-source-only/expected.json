@@ -1,0 +1,21 @@
+{
+  "fixture": "boundary/cases/accept-source-only",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "contract_sources": [
+    "clairic_runtime/contracts.py"
+  ],
+  "ground_truth": {
+    "amount": 404.6,
+    "issued": "2026-11-28",
+    "issued_time": "14:05:00",
+    "payments": [
+      200.0,
+      204.6
+    ]
+  },
+  "basis": "source_only selects literal printed values (README: 'source_only: true selects literal printed numbers, dates, times, datetimes, or number/date lists'), so every expected value is verbatim in the state.",
+  "note": "contracts.py allows source_only on number, date, time, datetime and number/date lists."
+}

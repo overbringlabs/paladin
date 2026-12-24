@@ -1,0 +1,13 @@
+{
+  "state": "text",
+  "fields": {
+    "row": {
+      "type": "object",
+      "properties": {
+        "when": {
+          "type": "date"
+        }
+      }
+    }
+  }
+}

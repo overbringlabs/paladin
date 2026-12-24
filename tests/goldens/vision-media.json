@@ -1,0 +1,1557 @@
+{
+ "provenance": {
+  "generator": "tests/heuristics/gen_vision_media.py",
+  "generator_sha256": "c549c51776de38151f6fc1bbfbf96891e44cc4023961b5c62b2fa4d11ec315a0",
+  "generated_utc": "2026-12-16T09:07:04+00:00",
+  "oracle": {
+   "python": "3.13.5",
+   "pillow": "13.0.0",
+   "pillow_max_image_pixels": 89478485,
+   "pypdfium2": "5.15.2",
+   "numpy": "2.5.5"
+  },
+  "reference_sha256": {
+   "documents.py": "58c9437b67292bbc5742970e8ca8ebd172acfacbfb1baac09bbaeb27a650adfa",
+   "embedded.py": "096f097e861d17b873f018d71ee026a504b447eb8d4e377dd666e891e38b4b0e",
+   "api.py": "b57355c1280d254f639bdb051a536da8dc42c871bb695178223ec11e8590f304",
+   "media_cache.py": "80b830c262c2dd654f9624a4354a6edeb5f5d04372b8882576269cf4b3a4e367",
+   "image_identifier.py": "6a5792266ce93e88007f4eb0e6f3bcba6ee99d713cc1a8cc6d7fe5294cd5b905",
+   "backend.py": "48df6bed44c5fb31334ca1b1375d9a21015023658c78090cdf7de7373d0d6977"
+  },
+  "note": "validators are called DIRECTLY (parse_document / parse_image classmethods, embedded helpers) so the recorded messages are the reference's own ValueError/EmbeddedImageError strings, not pydantic-wrapped text. expect.base64 is pinned by sha256+length of the canonical re-encode string. Paths relative to paladin/tests/."
+ },
+ "b64": [
+  {
+   "input": "",
+   "valid": true,
+   "decoded_b64": ""
+  },
+  {
+   "input": "AAAA",
+   "valid": true,
+   "decoded_b64": "AAAA"
+  },
+  {
+   "input": "AA==",
+   "valid": true,
+   "decoded_b64": "AA=="
+  },
+  {
+   "input": "AAA=",
+   "valid": true,
+   "decoded_b64": "AAA="
+  },
+  {
+   "input": "QUJD",
+   "valid": true,
+   "decoded_b64": "QUJD"
+  },
+  {
+   "input": "RQ==",
+   "valid": true,
+   "decoded_b64": "RQ=="
+  },
+  {
+   "input": "AB==",
+   "valid": true,
+   "decoded_b64": "AA=="
+  },
+  {
+   "input": "aGk=",
+   "valid": true,
+   "decoded_b64": "aGk="
+  },
+  {
+   "input": "+/+/",
+   "valid": true,
+   "decoded_b64": "+/+/"
+  },
+  {
+   "input": "////0AAA",
+   "valid": true,
+   "decoded_b64": "////0AAA"
+  },
+  {
+   "input": "Mg==",
+   "valid": true,
+   "decoded_b64": "Mg=="
+  },
+  {
+   "input": "=",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "==",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "RFG=",
+   "valid": true,
+   "decoded_b64": "RFE="
+  },
+  {
+   "input": "QR==",
+   "valid": true,
+   "decoded_b64": "QQ=="
+  },
+  {
+   "input": "ABCD=",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AAECAwQF",
+   "valid": true,
+   "decoded_b64": "AAECAwQF"
+  },
+  {
+   "input": "///8",
+   "valid": true,
+   "decoded_b64": "///8"
+  },
+  {
+   "input": "AAAv",
+   "valid": true,
+   "decoded_b64": "AAAv"
+  },
+  {
+   "input": "qw==",
+   "valid": true,
+   "decoded_b64": "qw=="
+  },
+  {
+   "input": "7L8=",
+   "valid": true,
+   "decoded_b64": "7L8="
+  },
+  {
+   "input": "//w=",
+   "valid": true,
+   "decoded_b64": "//w="
+  },
+  {
+   "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "valid": true,
+   "decoded_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  {
+   "input": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB",
+   "valid": true,
+   "decoded_b64": "ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB"
+  },
+  {
+   "input": "A",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "QQ",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AA",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AA=",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AAA",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AAAAA",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AA=A",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "A=AA",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "A===",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "====",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AA==AA",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AB=CD=",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "QQ===",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "A A",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AA\nAA",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AA-AA",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "-AAA",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "_AAA",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AA_",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "h\u00e9llo",
+   "valid": false,
+   "exc": "ValueError"
+  },
+  {
+   "input": "0AAA=extra",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AA====",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "Q",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "Q=",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "QU=",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "QUJD=",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "QUJDRE=",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "ABC=",
+   "valid": true,
+   "decoded_b64": "ABA="
+  },
+  {
+   "input": "!!!!",
+   "valid": false,
+   "exc": "Error"
+  },
+  {
+   "input": "\u00ff\u00fe",
+   "valid": false,
+   "exc": "ValueError"
+  }
+ ],
+ "b64_encode": [
+  {
+   "data_b64": "",
+   "encoded": ""
+  },
+  {
+   "data_b64": "AA==",
+   "encoded": "AA=="
+  },
+  {
+   "data_b64": "/w==",
+   "encoded": "/w=="
+  },
+  {
+   "data_b64": "QQ==",
+   "encoded": "QQ=="
+  },
+  {
+   "data_b64": "QUI=",
+   "encoded": "QUI="
+  },
+  {
+   "data_b64": "QUJD",
+   "encoded": "QUJD"
+  },
+  {
+   "data_b64": "QUJDRA==",
+   "encoded": "QUJDRA=="
+  },
+  {
+   "data_b64": "AAAA",
+   "encoded": "AAAA"
+  },
+  {
+   "data_b64": "////",
+   "encoded": "////"
+  },
+  {
+   "data_b64": "+/+/",
+   "encoded": "+/+/"
+  },
+  {
+   "data_b64": "AAECAwQFBgcICQoLDA==",
+   "encoded": "AAECAwQFBgcICQoLDA=="
+  },
+  {
+   "data_b64": "56V4hs2VjomOViMty/wNDOf19ey/yK78DHuNYLKUSpEFeBlST4YsNSwzaUtcvqukjzxD5IZ5tm0nclgYhNGE/B5l/vhF29se+1yweVkzlUoUDwckKhB95wHAW65kA7AHh1pqGQ==",
+   "encoded": "56V4hs2VjomOViMty/wNDOf19ey/yK78DHuNYLKUSpEFeBlST4YsNSwzaUtcvqukjzxD5IZ5tm0nclgYhNGE/B5l/vhF29se+1yweVkzlUoUDwckKhB95wHAW65kA7AHh1pqGQ=="
+  }
+ ],
+ "document": [
+  {
+   "case": "uri-valid",
+   "input": {
+    "kind": "uri",
+    "prefix": "data:application/pdf;base64,",
+    "b64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL1BhZ2UvUGFyZW50IDIgMCBSL01lZGlhQm94WzAgMCAyMDAgMTAwXS9Db250ZW50cyA0IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8L0xlbmd0aCAxNTY+PgpzdHJlYW0KcSAzMDAgMCAwIDQwIDgwIDQwMCByZSBmIFEKcSAxMjAgMCAwIDQwIDgwIDMwMCByZSBmIFEKcSA0MCAwIDAgNDAgMjUwIDMwMCByZSBmIFEKcSA0IDAgMCA0IDMyMCA0MzAgcmUgZiBRCnEgNCAwIDAgNCAzNDAgNDMwIHJlIGYgUQpxIDQgMCAwIDQgMzYwIDQzMCByZSBmIFEKCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjAgMDAwMDAgbiAKMDAwMDAwMDExMSAwMDAwMCBuIAowMDAwMDAwMTkxIDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSA1L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKMzk2CiUlRU9GCg=="
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "application/pdf",
+    "base64_sha256": "575c48bc45289a2737af32ba5237ea0eb28067a653d91392c54e6bc59ef6d3fb",
+    "base64_len": 744
+   }
+  },
+  {
+   "case": "uri-mixedcase",
+   "input": {
+    "kind": "str",
+    "value": "DaTa:Application/PDF;Base64,JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL1BhZ2UvUGFyZW50IDIgMCBSL01lZGlhQm94WzAgMCAyMDAgMTAwXS9Db250ZW50cyA0IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8L0xlbmd0aCAxNTY+PgpzdHJlYW0KcSAzMDAgMCAwIDQwIDgwIDQwMCByZSBmIFEKcSAxMjAgMCAwIDQwIDgwIDMwMCByZSBmIFEKcSA0MCAwIDAgNDAgMjUwIDMwMCByZSBmIFEKcSA0IDAgMCA0IDMyMCA0MzAgcmUgZiBRCnEgNCAwIDAgNCAzNDAgNDMwIHJlIGYgUQpxIDQgMCAwIDQgMzYwIDQzMCByZSBmIFEKCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjAgMDAwMDAgbiAKMDAwMDAwMDExMSAwMDAwMCBuIAowMDAwMDAwMTkxIDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSA1L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKMzk2CiUlRU9GCg=="
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "application/pdf",
+    "base64_sha256": "575c48bc45289a2737af32ba5237ea0eb28067a653d91392c54e6bc59ef6d3fb",
+    "base64_len": 744
+   }
+  },
+  {
+   "case": "uri-not-pdf-uri",
+   "input": {
+    "kind": "str",
+    "value": "data:application/json;base64,JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL1BhZ2UvUGFyZW50IDIgMCBSL01lZGlhQm94WzAgMCAyMDAgMTAwXS9Db250ZW50cyA0IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8L0xlbmd0aCAxNTY+PgpzdHJlYW0KcSAzMDAgMCAwIDQwIDgwIDQwMCByZSBmIFEKcSAxMjAgMCAwIDQwIDgwIDMwMCByZSBmIFEKcSA0MCAwIDAgNDAgMjUwIDMwMCByZSBmIFEKcSA0IDAgMCA0IDMyMCA0MzAgcmUgZiBRCnEgNCAwIDAgNCAzNDAgNDMwIHJlIGYgUQpxIDQgMCAwIDQgMzYwIDQzMCByZSBmIFEKCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjAgMDAwMDAgbiAKMDAwMDAwMDExMSAwMDAwMCBuIAowMDAwMDAwMTkxIDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSA1L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKMzk2CiUlRU9GCg=="
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document must be an embedded PDF data URI",
+    "code": null
+   }
+  },
+  {
+   "case": "uri-plain-str",
+   "input": {
+    "kind": "str",
+    "value": "hello"
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document must be an embedded PDF data URI",
+    "code": null
+   }
+  },
+  {
+   "case": "uri-bad-charset",
+   "input": {
+    "kind": "str",
+    "value": "data:application/pdf;base64,AA-A"
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document must be an embedded PDF data URI",
+    "code": null
+   }
+  },
+  {
+   "case": "uri-not-pdf-magic",
+   "input": {
+    "kind": "str",
+    "value": "data:application/pdf;base64,Tk9UUERGLTEuNAo="
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document must be a PDF within the decoded byte limit",
+    "code": null
+   }
+  },
+  {
+   "case": "dict-valid",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/doc-synth1.pdf"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "application/pdf",
+    "base64_sha256": "575c48bc45289a2737af32ba5237ea0eb28067a653d91392c54e6bc59ef6d3fb",
+    "base64_len": 744
+   }
+  },
+  {
+   "case": "dict-ctype-uppercase",
+   "input": {
+    "kind": "dict",
+    "content_type": "application/PDF",
+    "base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL1BhZ2UvUGFyZW50IDIgMCBSL01lZGlhQm94WzAgMCAyMDAgMTAwXS9Db250ZW50cyA0IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8L0xlbmd0aCAxNTY+PgpzdHJlYW0KcSAzMDAgMCAwIDQwIDgwIDQwMCByZSBmIFEKcSAxMjAgMCAwIDQwIDgwIDMwMCByZSBmIFEKcSA0MCAwIDAgNDAgMjUwIDMwMCByZSBmIFEKcSA0IDAgMCA0IDMyMCA0MzAgcmUgZiBRCnEgNCAwIDAgNCAzNDAgNDMwIHJlIGYgUQpxIDQgMCAwIDQgMzYwIDQzMCByZSBmIFEKCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjAgMDAwMDAgbiAKMDAwMDAwMDExMSAwMDAwMCBuIAowMDAwMDAwMTkxIDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSA1L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKMzk2CiUlRU9GCg=="
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document content type must be application/pdf",
+    "code": null
+   }
+  },
+  {
+   "case": "dict-extra-field",
+   "input": {
+    "kind": "dict",
+    "content_type": "application/pdf",
+    "base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL1BhZ2UvUGFyZW50IDIgMCBSL01lZGlhQm94WzAgMCAyMDAgMTAwXS9Db250ZW50cyA0IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8L0xlbmd0aCAxNTY+PgpzdHJlYW0KcSAzMDAgMCAwIDQwIDgwIDQwMCByZSBmIFEKcSAxMjAgMCAwIDQwIDgwIDMwMCByZSBmIFEKcSA0MCAwIDAgNDAgMjUwIDMwMCByZSBmIFEKcSA0IDAgMCA0IDMyMCA0MzAgcmUgZiBRCnEgNCAwIDAgNCAzNDAgNDMwIHJlIGYgUQpxIDQgMCAwIDQgMzYwIDQzMCByZSBmIFEKCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjAgMDAwMDAgbiAKMDAwMDAwMDExMSAwMDAwMCBuIAowMDAwMDAwMTkxIDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSA1L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKMzk2CiUlRU9GCg==",
+    "foo": 1
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document object must contain content_type and base64",
+    "code": null
+   }
+  },
+  {
+   "case": "dict-missing-field",
+   "input": {
+    "kind": "dict",
+    "content_type": "application/pdf"
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document object must contain content_type and base64",
+    "code": null
+   }
+  },
+  {
+   "case": "dict-base64-int",
+   "input": {
+    "kind": "dict",
+    "content_type": "application/pdf",
+    "base64": 123
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document content type must be application/pdf",
+    "code": null
+   }
+  },
+  {
+   "case": "dict-bad-b64",
+   "input": {
+    "kind": "dict",
+    "content_type": "application/pdf",
+    "base64": "AA-A"
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document base64 is malformed",
+    "code": null
+   }
+  },
+  {
+   "case": "dict-empty-b64",
+   "input": {
+    "kind": "dict",
+    "content_type": "application/pdf",
+    "base64": ""
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document must be a PDF within the decoded byte limit",
+    "code": null
+   }
+  },
+  {
+   "case": "dict-not-dict",
+   "input": {
+    "kind": "literal",
+    "value_repr": "int(123)"
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document object must contain content_type and base64",
+    "code": null
+   }
+  },
+  {
+   "case": "dict-over-4mib",
+   "input": {
+    "kind": "fixture",
+    "name": "pdf-over-4mib.pdf"
+   },
+   "expect": {
+    "raised": "ValueError",
+    "message": "document must be a PDF within the decoded byte limit",
+    "code": null
+   }
+  },
+  {
+   "case": "dict-exact-4mib",
+   "input": {
+    "kind": "literal-pad",
+    "fixture": "pdf-1p.pdf",
+    "pad_to": 4194304
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "application/pdf",
+    "base64_sha256": "211ccd3d39a00861505dbd66fd4308ba7834f44750c8ec380d01984862080d49",
+    "base64_len": 5592408
+   }
+  },
+  {
+   "case": "uri-noncanonical-0",
+   "input": {
+    "kind": "uri",
+    "prefix": "data:application/pdf;base64,",
+    "b64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL1BhZ2UvUGFyZW50IDIgMCBSL01lZGlhQm94WzAgMCAyMDAgMTAwXS9Db250ZW50cyA0IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8L0xlbmd0aCAxNTY+PgpzdHJlYW0KcSAzMDAgMCAwIDQwIDgwIDQwMCByZSBmIFEKcSAxMjAgMCAwIDQwIDgwIDMwMCByZSBmIFEKcSA0MCAwIDAgNDAgMjUwIDMwMCByZSBmIFEKcSA0IDAgMCA0IDMyMCA0MzAgcmUgZiBRCnEgNCAwIDAgNCAzNDAgNDMwIHJlIGYgUQpxIDQgMCAwIDQgMzYwIDQzMCByZSBmIFEKCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjAgMDAwMDAgbiAKMDAwMDAwMDExMSAwMDAwMCBuIAowMDAwMDAwMTkxIDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSA1L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKMzk2CiUlRU9GCh=="
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "application/pdf",
+    "base64_sha256": "575c48bc45289a2737af32ba5237ea0eb28067a653d91392c54e6bc59ef6d3fb",
+    "base64_len": 744
+   }
+  },
+  {
+   "case": "uri-noncanonical-1",
+   "input": {
+    "kind": "uri",
+    "prefix": "data:application/pdf;base64,",
+    "b64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL1BhZ2UvUGFyZW50IDIgMCBSL01lZGlhQm94WzAgMCAyMDAgMTAwXS9Db250ZW50cyA0IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8L0xlbmd0aCAxNTY+PgpzdHJlYW0KcSAzMDAgMCAwIDQwIDgwIDQwMCByZSBmIFEKcSAxMjAgMCAwIDQwIDgwIDMwMCByZSBmIFEKcSA0MCAwIDAgNDAgMjUwIDMwMCByZSBmIFEKcSA0IDAgMCA0IDMyMCA0MzAgcmUgZiBRCnEgNCAwIDAgNCAzNDAgNDMwIHJlIGYgUQpxIDQgMCAwIDQgMzYwIDQzMCByZSBmIFEKCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDUKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjAgMDAwMDAgbiAKMDAwMDAwMDExMSAwMDAwMCBuIAowMDAwMDAwMTkxIDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSA1L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKMzk2CiUlRU9GCi=="
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "application/pdf",
+    "base64_sha256": "575c48bc45289a2737af32ba5237ea0eb28067a653d91392c54e6bc59ef6d3fb",
+    "base64_len": 744
+   }
+  }
+ ],
+ "image": [
+  {
+   "case": "dict-png-valid",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-rgb.png",
+    "ctype": "image/png"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/png",
+    "rotation_in_result": false,
+    "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+    "base64_len": 1648,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "dict-png-ctype-uppercase",
+   "input": {
+    "kind": "dict",
+    "content_type": "IMAGE/PNG",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/png",
+    "rotation_in_result": false,
+    "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+    "base64_len": 1648,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "dict-jpg-normalizes",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-jpeg.jpg",
+    "ctype": "image/jpg"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/jpeg",
+    "rotation_in_result": false,
+    "base64_sha256": "14ae9894ec9f70000428b2008d82c46d750638c3edee2a37137c86e90a2310db",
+    "base64_len": 1820,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "dict-jpeg-explicit",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/jpeg",
+    "base64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAYACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwB0UtvqF1o91Y3s4uteWS+kudR2wR3bfM8V1AjrM2/zZIImdoy2+NVQxqTE1XS4hoLHVjbQ6VLp6rfrcS2slvDNbpcPbIkqzEqcuA7Rq6jMciyYG0Gje6Yj3GiHTdT0jRwbQ3+j3m9pruKX7HgSjyogoXy7azBMZRIvteRvVTI2Nq3hy78PWlrdWmhaldXZ3wTaNqeb28ZoJYriFIrjyzIqqGA2uYSI0bO4qGrVVlGrzubj7TdN6tcrbSirWSUHFOSuuW0rOStpg6sqlKTpTVpO6jFJt8sr3clo9eZ8r7Ru4po9C060uNdST7NFYajeWs628m4M8u/zhHAgmnQSQvGltOFkUpH5xRUVkhIfjptGkm8Q/wBoW+n2EUsUy3MOkatoz29skgiuES4CIgVGUqQYniPm7INkfIZbuuWE+qiy1I6noNxHviSCewsZIoo7llkjE4ljSJYZAItmZo2j+STGx1EVWNXtbe10HWtZt7KzTWNUuYzd3uo3yXdw++Qx7oY4o8SRkBt8SjHl3EjIXaLNeaqkqOGlGhLlTjH3JJau0X7t3dpxclzKLd0ko9VP1bnqe+3zNqMrJKUE5pRlGUrXV21eSs1UcknzQS1tK1DWVvtXhTULW30W4t4VvZcq9uLmRVny7NiF2ijkQktG+N6OI1RCq5n9k6Fa3diXVbhLG0tFjiS7hedNtnAPNjSaIhHZLWLzNjRl1KiNiWRJCivUw+IrfWHhoT5VJw1SV7yjC71T1XR9G217zbOOtP2M6WJgkpctWXo6UZTT0/m+Gd73ily8r1IdE1SW6v8AQRpV/ocej38cLWM2tKrbVjM5dVgKoEIbzS8ab16mMLlvKbpOhaxNq0Sa5qsY07VrcQ2+peJrM29hBG8R8seQ8scafLcRgDkqApEW0SlSitsHho0sR7Ff8vVJN2V7KXRpKybSk1s5XbWrTWGqzjlsK0nzScndvVvlrKKbvu3Zyd73lKV9HZf/2Q=="
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/jpeg",
+    "rotation_in_result": false,
+    "base64_sha256": "14ae9894ec9f70000428b2008d82c46d750638c3edee2a37137c86e90a2310db",
+    "base64_len": 1820,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "uri-png",
+   "input": {
+    "kind": "uri",
+    "path": "img-png-rgb.png",
+    "prefix": "data:image/png;base64,"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/png",
+    "rotation_in_result": false,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "uri-jpeg-mixedcase",
+   "input": {
+    "kind": "uri",
+    "path": "img-jpeg.jpg",
+    "prefix": "data:IMAGE/JPEG;BASE64,"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/jpeg",
+    "rotation_in_result": false,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "uri-webp",
+   "input": {
+    "kind": "uri",
+    "path": "img-webp-lossy.webp",
+    "prefix": "data:image/webp;base64,"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/webp",
+    "rotation_in_result": false,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "noncanonical-image-jpeg",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/jpeg",
+    "base64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAYACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwB0UtvqF1o91Y3s4uteWS+kudR2wR3bfM8V1AjrM2/zZIImdoy2+NVQxqTE1XS4hoLHVjbQ6VLp6rfrcS2slvDNbpcPbIkqzEqcuA7Rq6jMciyYG0Gje6Yj3GiHTdT0jRwbQ3+j3m9pruKX7HgSjyogoXy7azBMZRIvteRvVTI2Nq3hy78PWlrdWmhaldXZ3wTaNqeb28ZoJYriFIrjyzIqqGA2uYSI0bO4qGrVVlGrzubj7TdN6tcrbSirWSUHFOSuuW0rOStpg6sqlKTpTVpO6jFJt8sr3clo9eZ8r7Ru4po9C060uNdST7NFYajeWs628m4M8u/zhHAgmnQSQvGltOFkUpH5xRUVkhIfjptGkm8Q/wBoW+n2EUsUy3MOkatoz29skgiuES4CIgVGUqQYniPm7INkfIZbuuWE+qiy1I6noNxHviSCewsZIoo7llkjE4ljSJYZAItmZo2j+STGx1EVWNXtbe10HWtZt7KzTWNUuYzd3uo3yXdw++Qx7oY4o8SRkBt8SjHl3EjIXaLNeaqkqOGlGhLlTjH3JJau0X7t3dpxclzKLd0ko9VP1bnqe+3zNqMrJKUE5pRlGUrXV21eSs1UcknzQS1tK1DWVvtXhTULW30W4t4VvZcq9uLmRVny7NiF2ijkQktG+N6OI1RCq5n9k6Fa3diXVbhLG0tFjiS7hedNtnAPNjSaIhHZLWLzNjRl1KiNiWRJCivUw+IrfWHhoT5VJw1SV7yjC71T1XR9G217zbOOtP2M6WJgkpctWXo6UZTT0/m+Gd73ily8r1IdE1SW6v8AQRpV/ocej38cLWM2tKrbVjM5dVgKoEIbzS8ab16mMLlvKbpOhaxNq0Sa5qsY07VrcQ2+peJrM29hBG8R8seQ8scafLcRgDkqApEW0SlSitsHho0sR7Ff8vVJN2V7KXRpKybSk1s5XbWrTWGqzjlsK0nzScndvVvlrKKbvu3Zyd73lKV9HZf/2R=="
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/jpeg",
+    "rotation_in_result": false,
+    "base64_sha256": "14ae9894ec9f70000428b2008d82c46d750638c3edee2a37137c86e90a2310db",
+    "base64_len": 1820,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "uri-not-image",
+   "input": {
+    "kind": "str",
+    "value": "data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image must be an embedded base64 data URI",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "uri-bad-charset",
+   "input": {
+    "kind": "str",
+    "value": "data:image/png;base64,AA-A"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image must be an embedded base64 data URI",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "plain-str",
+   "input": {
+    "kind": "str",
+    "value": "hello"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image must be an embedded base64 data URI",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "dict-extra-field",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC",
+    "foo": 1
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image object has invalid fields",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "dict-missing-base64",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image object has invalid fields",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "dict-ctype-int",
+   "input": {
+    "kind": "dict",
+    "content_type": 5,
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image fields must be strings",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "dict-base64-int",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png",
+    "base64": 7
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image fields must be strings",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "ctype-unsupported-gif",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/gif",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image content type is not supported",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "ctype-unsupported-bare",
+   "input": {
+    "kind": "dict",
+    "content_type": "png",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image content type is not supported",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "b64-malformed",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png",
+    "base64": "AA-A"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image base64 is malformed",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "b64-empty",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png",
+    "base64": ""
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image payload is empty",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "oversized-fixture",
+   "input": {
+    "kind": "fixture",
+    "name": "pdf-over-4mib.pdf",
+    "ctype": "image/png"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image exceeds the decoded byte limit",
+    "code": "image_too_large"
+   }
+  },
+  {
+   "case": "garbage-payload",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-garbage.bin",
+    "ctype": "image/png"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image payload is invalid",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "truncated-png",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-rgb-trunc.png",
+    "sha256": "0148a3a375d926e9775a361d97f4203b7deb306dcc02f270a081e97d640c98c0",
+    "ctype": "image/png"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image payload is invalid",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "truncated-jpeg",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-jpeg-trunc.jpg",
+    "sha256": "45ae705277879f7f01d778f7c95a065bb0c06ab9936cf24307f375211fee13d1",
+    "ctype": "image/jpeg"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image payload is invalid",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "bad-webp",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-webp-bad.webp",
+    "sha256": "a75f8aba85236b185c204012931aadb76b5afc001730ae6c7c88eec391dd878a",
+    "ctype": "image/webp"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image payload is invalid",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "type-mismatch-png-decl-jpeg-bytes",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-jpeg.jpg",
+    "ctype": "image/png"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image payload does not match its content type",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "type-mismatch-jpeg-decl-png-bytes",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-rgb.png",
+    "ctype": "image/jpeg"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image payload does not match its content type",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "type-mismatch-webp-decl-png-bytes",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-rgb.png",
+    "ctype": "image/webp"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image payload does not match its content type",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "dims-over-16m",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-4001x4000.png",
+    "ctype": "image/png"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image dimensions are too large",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "bomb-over-2x",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-bomb.png",
+    "ctype": "image/png"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "image payload is invalid",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "webp-lossless-valid",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-webp-lossless.webp",
+    "ctype": "image/webp"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/webp",
+    "rotation_in_result": false,
+    "base64_sha256": "ebd4d712fec6605afdb858751daec454e03a58edb137ebea426a8b4b1f3de99d",
+    "base64_len": 1648,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "webp-animated-valid",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-webp-anim.webp",
+    "ctype": "image/webp"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/webp",
+    "rotation_in_result": false,
+    "base64_sha256": "c560b6758bdb281324dbdd63d33d31cde91cb28a7927bb4858875e65528c64a1",
+    "base64_len": 328,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "png-p-trns-valid",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-p-trns.png",
+    "ctype": "image/png"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/png",
+    "rotation_in_result": false,
+    "base64_sha256": "c8c28d4d31aebad5bf6aef9f7d9e183163b08b1f09e7497d27bda3cef7c91c02",
+    "base64_len": 1352,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "png-rgba-valid",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-rgba.png",
+    "ctype": "image/png"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/png",
+    "rotation_in_result": false,
+    "base64_sha256": "b41fd8a603ed9f827969c7b7c4963dc53c0a933813db7f098a565548f4019448",
+    "base64_len": 1968,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "rotation-0",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-rgb.png",
+    "rotation": 0,
+    "ctype": "image/png"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/png",
+    "rotation_in_result": true,
+    "rotation": 0,
+    "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+    "base64_len": 1648,
+    "model_fields_set": [
+     "base64",
+     "content_type",
+     "rotation"
+    ],
+    "model_rotation": 0
+   }
+  },
+  {
+   "case": "rotation-90",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-rgb.png",
+    "rotation": 90,
+    "ctype": "image/png"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/png",
+    "rotation_in_result": true,
+    "rotation": 90,
+    "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+    "base64_len": 1648,
+    "model_fields_set": [
+     "base64",
+     "content_type",
+     "rotation"
+    ],
+    "model_rotation": 90
+   }
+  },
+  {
+   "case": "rotation-180",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-rgb.png",
+    "rotation": 180,
+    "ctype": "image/png"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/png",
+    "rotation_in_result": true,
+    "rotation": 180,
+    "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+    "base64_len": 1648,
+    "model_fields_set": [
+     "base64",
+     "content_type",
+     "rotation"
+    ],
+    "model_rotation": 180
+   }
+  },
+  {
+   "case": "rotation-270",
+   "input": {
+    "kind": "file",
+    "path": "fixtures/vision/inputs/img-png-rgb.png",
+    "rotation": 270,
+    "ctype": "image/png"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/png",
+    "rotation_in_result": true,
+    "rotation": 270,
+    "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+    "base64_len": 1648,
+    "model_fields_set": [
+     "base64",
+     "content_type",
+     "rotation"
+    ],
+    "model_rotation": 270
+   }
+  },
+  {
+   "case": "rotation-bad-int-45",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC",
+    "rotation_raw": 45
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "rotation must be 0, 90, 180 or 270 clockwise degrees",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "rotation-bad-int--90",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC",
+    "rotation_raw": -90
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "rotation must be 0, 90, 180 or 270 clockwise degrees",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "rotation-bad-str-90",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC",
+    "rotation_raw": "90"
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "rotation must be 0, 90, 180 or 270 clockwise degrees",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "rotation-bad-bool-true",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC",
+    "rotation_raw": true
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "rotation must be 0, 90, 180 or 270 clockwise degrees",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "rotation-bad-float-1-5",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC",
+    "rotation_raw": 1.5
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "rotation must be 0, 90, 180 or 270 clockwise degrees",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "rotation-bad-none",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC",
+    "rotation_raw": null
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "rotation must be 0, 90, 180 or 270 clockwise degrees",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "rotation-bad-float-90-0",
+   "input": {
+    "kind": "dict",
+    "content_type": "image/png",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAAEm0lEQVR4nAGQBG/7ARcQAsqSh7HPrgvYKuhaJwww+iIBrMqluteF4fivtsqUU1mHtR6WMwnpqvv5IfCv1jOEBDkZVLQ18gHzNTEzK7gR3TBotxNbmgSvDkTLN/CN4hDWFAkFvG9D9yKW5+wGNyTHonjKHbna2zpRHlTMmOUc1bqeU5ytBH4RRc8EzsEpBFyf2TgOxrZCvRx/XAueitIA7gQIIOJks4aX9eGzffmVbtnDQyZ/ErFmLXgs2xmSaRLmDQukhi2r8N35dp93nflLxkybOxympu4EIIOpld5NZ8fn/Bqn2KU1AFmMU3TbMUlAuyKOQc/3Xj/+UQ4xHrsJzlvGcHwGPkrUjbg0qtHa8c5lATaqymQtRJHYyUfNRbhL1DeuNrpzponTdpHzLGw7tgDtDnzLqazntE3b81tbYqnXpMcARTDm0MNGBHsKLJKzg0gJGarhHlWx+i5GGiIFqcO0EQoKWRBMMRU4ORJToF76MT9DgdCE1IkEIEe6ajs7NL4MPdTb7e8u1Md1OCdyuHHyJ90DSGSmqZMkF5HJj+cxo9mZJKCr1OyJ2eh99S1K8Pu13wQHDSyqxQA2Xvm27CvyAkE+YEPLiemMPhDYjr63X7zh1xCeWhYlfQGvuOfHvCWp07QaQnyKEFP1INbQ7NuCjtHGKOyR+r+U2wdNCDfmrLekA4EKR08FGwLtugwyeLIc0deGOx6chx9Rc6gE/M6vaTokrmxO8UCbpkLYh/MyAGt0yG8W8Hk1/sdBMnmybssZ/DocirCrIyaz8LxUv+gejd4ENiPyAx9zpwV/y+PV9kvjcTF/iq++PlL9C1Wje0Hzf2gSpc7D7FE+S/4Kk+fAsfZyAxH8BcNtSmUI6+g2WxbSUh8Qo1k17JtdBMdWnrYM1/XUzYCRa/y8awHL02hixHVJjSZVqtsTUXqRI6hl4RaLTfosA946gBYz23M6+c5NTBRjMAV302jZtGZZ0dgPVdydMQCyc0cdBd30pg+Xg3axKCrigOMILaGgCQsaALl89+8ajd7dVWLeuzblGloeykeQ4IwQ3yNfb30bBKPoXx+LK3/wqVbjuPAMer0Bx52l3t6AgOZoGDM8PbmZtBHXFnJeuLxuUf1k0vxSImkoQujZo1f1r3ptV/+dwthlpxleosObEc9K9OH1fiVA+wyZuTNg5V2SAI9g+nRNFSmSI/AKGkOY3VwejcrXzR61k80tnOTmk9ikXWXsm/wX4ExD72psfGDvTI7u8aeYFh8wG/f5zmC+fvUdiQ5F+T7ucAL2XSVLEdJDflPWwb0gOpwigI7YgNyB8BOHzijBUxk/QBbshJj8UVwH1wtPkz6yeH1ENRq0IQhZe2wA9bj9aj343CCZvuveu+UA7+NCcMEVyzOtcrs/TRDuAqV6Yeid6yiN0HfnZbHQmpgq/spfPIz1ZFWYA2tOUz7k/HI73y0J/T3P0T0TN8LmzttJ5SP5nYfpAcpt/UkdtxjmK1f2uRGFJneoDo924b+Q5g0kDBUOPHbbDPpAfj4ZnsvKl7tsLlRDFxsPOVQg9TzMWB8R8sj7KxiE5eUrsTM4HMF6PQzFKNSLAAAAAElFTkSuQmCC",
+    "rotation_raw": 90.0
+   },
+   "expect": {
+    "raised": "PydanticCustomError",
+    "message": "rotation must be 0, 90, 180 or 270 clockwise degrees",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "rotation-with-uri-string",
+   "input": {
+    "kind": "uri",
+    "path": "img-png-rgb.png",
+    "prefix": "data:image/png;base64,"
+   },
+   "expect": {
+    "ok": true,
+    "content_type": "image/png",
+    "rotation_in_result": false,
+    "model_fields_set": [
+     "base64",
+     "content_type"
+    ],
+    "model_rotation": 0
+   }
+  }
+ ],
+ "counts": [
+  {
+   "case": "count-0",
+   "input": [],
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "case": "count-1",
+   "input": [
+    0
+   ],
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "case": "count-4",
+   "input": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "case": "count-5",
+   "input": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "expect": {
+    "raised": "EmbeddedImageError",
+    "message": "request exceeds the image count limit",
+    "code": "too_many_images"
+   }
+  },
+  {
+   "case": "count-6",
+   "input": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "expect": {
+    "raised": "EmbeddedImageError",
+    "message": "request exceeds the image count limit",
+    "code": "too_many_images"
+   }
+  },
+  {
+   "case": "count-tuple-5",
+   "input": "tuple(5)",
+   "expect": {
+    "raised": "EmbeddedImageError",
+    "message": "request exceeds the image count limit",
+    "code": "too_many_images"
+   }
+  },
+  {
+   "case": "count-str",
+   "input": "str",
+   "expect": {
+    "raised": "EmbeddedImageError",
+    "message": "images must be an array",
+    "code": "invalid_image"
+   }
+  },
+  {
+   "case": "total-0",
+   "input": [],
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "case": "total-8mib",
+   "input": [
+    4194304,
+    4194304
+   ],
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "case": "total-8mib-plus-1",
+   "input": [
+    4194304,
+    4194304,
+    1
+   ],
+   "expect": {
+    "raised": "EmbeddedImageError",
+    "message": "images exceed the aggregate decoded byte limit",
+    "code": "images_too_large"
+   }
+  },
+  {
+   "case": "total-over",
+   "input": [
+    8388609
+   ],
+   "expect": {
+    "raised": "EmbeddedImageError",
+    "message": "images exceed the aggregate decoded byte limit",
+    "code": "images_too_large"
+   }
+  },
+  {
+   "case": "total-4mib",
+   "input": [
+    4194304
+   ],
+   "expect": {
+    "ok": true
+   }
+  }
+ ],
+ "cache_key": [
+  {
+   "case": "empty",
+   "entries": [],
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "case": "doc",
+   "entries": [
+    {
+     "kind": "doc-synth1"
+    }
+   ],
+   "key": "87b8fb82d0c89b83153ae4f47cb1c028ecd906b43438e5f7ba7a9aabfbd609ef"
+  },
+  {
+   "case": "img",
+   "entries": [
+    {
+     "kind": "img",
+     "content_type": "image/png",
+     "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+     "rotation": null,
+     "rotation_set": false
+    }
+   ],
+   "key": "ad93da07ceca59c5c3350aa48fb8fa7d8746d50ec3d37380a1e9ff12e1c3875e"
+  },
+  {
+   "case": "img-rot90",
+   "entries": [
+    {
+     "kind": "img",
+     "content_type": "image/png",
+     "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+     "rotation": 90,
+     "rotation_set": true
+    }
+   ],
+   "key": "cf76bfca8da8d9d38d2a8ec74bf1d3aa954c8aea7a1a6efe2a69ecd4b94c65dc"
+  },
+  {
+   "case": "img-rot0-explicit",
+   "entries": [
+    {
+     "kind": "img",
+     "content_type": "image/png",
+     "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+     "rotation": 0,
+     "rotation_set": true
+    }
+   ],
+   "key": "98b5cf0c7315250bf49e6ae1e2d326d8931550e970b3f7f9b60ce1f15e331b0c"
+  },
+  {
+   "case": "doc-img",
+   "entries": [
+    {
+     "kind": "doc-synth1"
+    },
+    {
+     "kind": "img",
+     "content_type": "image/png",
+     "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+     "rotation": null,
+     "rotation_set": false
+    }
+   ],
+   "key": "5b41c9c4bb05b4b339edd72add50ec36eb02d7c84aa54cb30732fd52aa365508"
+  },
+  {
+   "case": "img90-doc",
+   "entries": [
+    {
+     "kind": "img",
+     "content_type": "image/png",
+     "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+     "rotation": 90,
+     "rotation_set": true
+    },
+    {
+     "kind": "doc-synth1"
+    }
+   ],
+   "key": "5c5f269e8ff28686ef3f6f6bc89706263d9d7cf9423f60361c16082646dfe382"
+  },
+  {
+   "case": "duck-minimal",
+   "entries": [
+    {
+     "kind": "duck",
+     "content_type": null,
+     "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+     "rotation": null,
+     "rotation_set": null
+    }
+   ],
+   "key": "99658f1abc806ba2690881b0a899749d15dd3f687cda1e2c68d89975060443e1"
+  },
+  {
+   "case": "duck-full",
+   "entries": [
+    {
+     "kind": "duck",
+     "content_type": "image/png",
+     "base64_sha256": "752c1bd76f486df2fc115bcee4534712e472a22de324212cab69554fd32aaaf2",
+     "rotation": 270,
+     "rotation_set": true
+    }
+   ],
+   "key": "95ca475510ea32f5c5086e5f25f1760f5b4ba51694af303627537e45d3f2478c"
+  }
+ ],
+ "view": {
+  "VIEW_ID": "identifier-content-band-v2",
+  "suffix_default": ":default",
+  "suffix_identifier": ":identifier:",
+  "suffix_view": ":view:",
+  "source": "backend.py:533-543",
+  "source_pin": true,
+  "composition": "source_key + (':identifier:' + VIEW_ID if identifier_view else ':default') + (':view:' + image_view_key if image_view_key is not None else '')"
+ },
+ "cache_key_defaults": {
+  "max_bytes": 134217728,
+  "max_entries": 8,
+  "namespace_note": "uuid4().hex per instance \u2014 not part of key()"
+ }
+}

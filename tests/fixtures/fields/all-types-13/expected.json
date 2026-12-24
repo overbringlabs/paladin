@@ -1,0 +1,35 @@
+{
+  "fixture": "fields/all-types-13",
+  "doc_style": "all-types-13",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "manager": "Dana Whitfield",
+    "output": 12450,
+    "week_end": "2026-12-13",
+    "inspection": "2026-12-12T15:40:00",
+    "shift_start": "06:00:00",
+    "downtime": 200,
+    "passed_lines": [
+      "2026-12-08",
+      "2026-12-10",
+      "2026-12-12"
+    ],
+    "overtime": true,
+    "quality": "A",
+    "margin": 77150.0,
+    "plant": {
+      "name": "Rivertown",
+      "manager": "Dana Whitfield"
+    }
+  },
+  "basis": "One field per paladin field type: 3h20m = 200 minutes; 268400-191250 = 77150.00.",
+  "contract_sources": [
+    "clairic_runtime/clair_schema.py",
+    "clairic_runtime/contracts.py",
+    "HF Cloudflare/clairic-flash README.md (input format)"
+  ],
+  "note": "scrap (estimate) and output_forecast (forecast -> 2 estimate steps) stay with the oracle."
+}

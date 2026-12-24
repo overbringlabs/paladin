@@ -1,0 +1,46 @@
+{
+  "state": "Invoice from Northwind Supply. Issued 2026-09-02.\nBill to: Acme Retail GmbH, 12 Market Street, Berlin.\nInvoice number: NW-2026-0917. Terms: net 30.\nItems:\n- Wireless keyboard, 3 at 45.00 each, 135.00\n- USB-C hub, 2 at 60.00 each, 120.00\n- Laptop stand, 1 at 85.00, 85.00\nSubtotal: 340.00 EUR\nVAT 19%: 64.60 EUR\nTotal due: 404.60 EUR\nDue date: 2026-10-02.\n",
+  "fields": {
+    "vendor": {
+      "type": "text",
+      "instructions": "The invoice vendor."
+    },
+    "invoice_number": {
+      "type": "text",
+      "instructions": "The printed invoice number."
+    },
+    "issued": {
+      "type": "date",
+      "instructions": "The issue date."
+    },
+    "due": {
+      "type": "date",
+      "instructions": "The due date."
+    },
+    "subtotal": {
+      "type": "number",
+      "decimals": 2,
+      "instructions": "The printed subtotal."
+    },
+    "total": {
+      "type": "number",
+      "decimals": 2,
+      "instructions": "The printed total due."
+    },
+    "terms": {
+      "type": "enum",
+      "enum": [
+        "net 15",
+        "net 30",
+        "net 60"
+      ],
+      "instructions": "The payment terms."
+    },
+    "items": {
+      "type": "list",
+      "items": "text",
+      "max_items": 5,
+      "instructions": "The purchased item names, in order."
+    }
+  }
+}

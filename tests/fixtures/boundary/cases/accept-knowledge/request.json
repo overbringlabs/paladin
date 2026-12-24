@@ -1,0 +1,22 @@
+{
+  "state": "A short note about European capitals.",
+  "fields": {
+    "capital": {
+      "type": "text",
+      "knowledge": true,
+      "instructions": "The capital of France."
+    },
+    "population": {
+      "type": "number",
+      "knowledge": true,
+      "instructions": "The population of Paris, in millions."
+    },
+    "neighbors": {
+      "type": "list",
+      "items": "text",
+      "knowledge": true,
+      "max_items": 5,
+      "instructions": "Countries sharing a land border with France."
+    }
+  }
+}

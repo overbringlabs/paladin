@@ -1,0 +1,55 @@
+{
+ "fixture": "boundary/cases/accept-rotation-flags",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "when": {
+    "type": "date",
+    "p_null": 0.9568321704864502,
+    "guess": "2010-03-04",
+    "confidence": 0.004253858310140396,
+    "value": null
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 1,
+   "image_tokens": 256,
+   "schema_tokens": 200,
+   "input_tokens": 457,
+   "output_tokens": 0,
+   "passes": 1
+  }
+ },
+ "error": null,
+ "wall_seconds": 0.33,
+ "usage": {
+  "state_tokens": 1,
+  "image_tokens": 256,
+  "schema_tokens": 200,
+  "input_tokens": 457,
+  "output_tokens": 0,
+  "passes": 1
+ },
+ "shim": {
+  "native": 110,
+  "fallback": 248,
+  "fallback_shapes": {
+   "(4096, 8192)": 32,
+   "(4096, 4096)": 56,
+   "(4096, 32)": 48,
+   "(4096, 12288)": 64,
+   "(12288, 4096)": 32,
+   "(4096, 1024)": 16
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "a4a996346c5ac1bfbec726701dda25bfda622a9e04b07ec329dd824d5b00f562",
+  "expanded_request_sha256": "4c36970e35f3eae2a30fbb7be329ca7c698937f6126de6ec8fa24e2b73d3df49"
+ }
+}

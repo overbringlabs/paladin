@@ -1,0 +1,63 @@
+{
+ "fixture": "boundary/cases/accept-pdf-plus-images-4",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "first_line": {
+    "type": "text",
+    "value": "Fixture PDF page 1 of 2",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 11,
+    "raw": "\"Fixture PDF page 1 of 2\"",
+    "span": null,
+    "p_null": 0.033007136457629274,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.7551213129939481,
+    "log_probability": -0.2808768631784915,
+    "confidence_method": "ar_sequence_probability"
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 5,
+   "image_tokens": 3120,
+   "schema_tokens": 148,
+   "input_tokens": 3273,
+   "output_tokens": 11,
+   "passes": 11
+  }
+ },
+ "error": null,
+ "wall_seconds": 3.46,
+ "usage": {
+  "state_tokens": 5,
+  "image_tokens": 3120,
+  "schema_tokens": 148,
+  "input_tokens": 3273,
+  "output_tokens": 11,
+  "passes": 11
+ },
+ "shim": {
+  "native": 110,
+  "fallback": 2728,
+  "fallback_shapes": {
+   "(4096, 8192)": 352,
+   "(4096, 4096)": 616,
+   "(4096, 32)": 528,
+   "(4096, 12288)": 704,
+   "(12288, 4096)": 352,
+   "(4096, 1024)": 176
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "ff36292e0d0d9ab294ee6a329ccc040b8c5232fd168936b39302b744a2734ac9",
+  "expanded_request_sha256": "6af2291c18f601348333dda0aea8ed30dfef0c4f6ab35812b7d6695f15276b82"
+ }
+}

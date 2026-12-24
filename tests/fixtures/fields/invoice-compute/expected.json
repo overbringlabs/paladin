@@ -1,0 +1,23 @@
+{
+  "fixture": "fields/invoice-compute",
+  "doc_style": "invoice-compute",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "goods_total": 1055.5,
+    "discount": 105.55,
+    "goods_after_discount": 949.95,
+    "shipping": 18.4,
+    "vat": 183.99,
+    "grand_total": 1152.34,
+    "issued": "2026-11-03"
+  },
+  "basis": "Arithmetic from the state: 480.00+453.00+122.50 = 1055.50; 10% = 105.55; 1055.50-105.55 = 949.95; 949.95+18.40 = 968.35; 19% = 183.9865 -> 183.99 half-up; 968.35+183.99 = 1152.34.",
+  "contract_sources": [
+    "clairic_runtime/clair_schema.py",
+    "llama.cpp PR #33729 (compute selects the typed numeric head)"
+  ],
+  "note": "compute fields are worked out from the state; the arithmetic chain is deterministic."
+}
