@@ -64,15 +64,20 @@ const char * pdf_page_gate_message() {
 
 #ifdef MTMD_NO_PDFIUM
 
+// No vendored PDFium on this platform: report the platform gap honestly.
+// Deliberately NOT error::PDF_OPEN — that string is the reference's genuine
+// open-failure message and the goldens pin it (documents.json render_replay);
+// reusing it here would blame the user's PDF for a missing build feature.
+
 bool pdf_page_count(const std::string &, int & count, std::string & error) {
     count = 0;
-    error = error::PDF_OPEN;
+    error = error::PDF_NO_PLATFORM;
     return false;
 }
 
 bool render_document_pages(const std::string &, int, std::vector<rgb_bitmap> & pages, std::string & error) {
     pages.clear();
-    error = error::PDF_OPEN;
+    error = error::PDF_NO_PLATFORM;
     return false;
 }
 

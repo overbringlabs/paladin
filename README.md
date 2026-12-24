@@ -29,14 +29,17 @@ ctest --test-dir build          # 67 tests; run serial — the definitive gate
 
 The build produces `build/bin/paladin` (server + CLI) and `build/bin/llama-quantize`.
 
-**PDF support** comes from `vendor/pdfium/libpdfium.so`, a prebuilt shared library
-copied verbatim from the pinned `pypdfium2_raw` wheel so the renderer matches the
-reference runtime byte for byte. Its sha256 is enforced at configure time. It is the
-one binary the `.gitignore` `*.so` rule deliberately does not ignore: if it is
-missing, `vendor/pdfium/CMakeLists.txt` self-gates off, `mtmd` compiles with
-`MTMD_NO_PDFIUM`, and document requests answer the reference "unsupported" error
-instead of extracting — the build and the suite stay green either way, so check
-that the file is present if PDFs return nothing.
+**PDF support** comes from vendored PDFium shared libraries — `vendor/pdfium/libpdfium.so`
+(linux-x64) and `vendor/pdfium/libpdfium-aarch64.so` (linux-arm64), both copied verbatim
+from the same `pypdfium2` 5.15.2 release (PDFIUM_INFO 159.0.8149.0) the reference runtime
+uses, so the renderer matches it byte for byte. Both files are git-tracked — the
+`.gitignore` `*.so` rule deliberately does not ignore them — so a normal clone builds
+with PDF support and no wheel is needed. Each file's sha256 is enforced at configure
+time, and on the supported platforms a missing file is a hard configure error: without
+it `mtmd` would compile with `MTMD_NO_PDFIUM` and document requests would fail while
+the build and the suite stay green. Other platforms (macOS, etc.) keep the
+`MTMD_NO_PDFIUM` path by design and answer document requests with an explicit
+"PDF support is not available on this platform" message.
 
 ## Model artifacts
 

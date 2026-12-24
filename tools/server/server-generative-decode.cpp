@@ -445,6 +445,19 @@ std::vector<decode_result> generative_decode_batch(
     if (requests.empty()) {
         return results;
     }
+    // The serial path's empty-prompt short-circuit (native.py:327-328) runs
+    // before any ctx dereference; the batch path must honor the same entry
+    // ordering. A null ctx is only reachable with an all-empty batch (the
+    // production seams always pass a live context), so fill the results and
+    // return instead of dereferencing null.
+    const bool all_empty = std::all_of(requests.begin(), requests.end(),
+            [](const decode_request & r) { return r.prompt_tokens.empty(); });
+    if (ctx == nullptr) {
+        if (!all_empty) {
+            throw std::runtime_error("generative_decode_batch: null context");
+        }
+        return results;
+    }
     const llama_model * model = llama_get_model(ctx);
     const llama_vocab * vocab = llama_model_get_vocab(model);
     const int n_vocab = llama_vocab_n_tokens(vocab);

@@ -52,6 +52,9 @@ inline constexpr const char * DOCUMENT_CTYPE     = "document content type must b
 inline constexpr const char * DOCUMENT_B64       = "document base64 is malformed";
 inline constexpr const char * DOCUMENT_PDF       = "document must be a PDF within the decoded byte limit";
 inline constexpr const char * PDF_OPEN           = "PDF cannot be opened or rendered; encrypted PDFs are unsupported";
+// Platform without a vendored PDFium (MTMD_NO_PDFIUM): distinct from PDF_OPEN,
+// which is the reference's genuine open-failure message (goldens pin it).
+inline constexpr const char * PDF_NO_PLATFORM    = "PDF support is not available on this platform (no vendored PDFium; linux-x64 and linux-arm64 ship one)";
 inline constexpr const char * PDF_PAGE_DIMS      = "PDF page has invalid dimensions";
 // documents.py render() page gate: f"PDF pages and images together must not exceed {MAX_IMAGES}"
 inline constexpr const char * PDF_PAGE_GATE_MESSAGE = "PDF pages and images together must not exceed 4";

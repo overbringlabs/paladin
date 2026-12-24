@@ -18,10 +18,12 @@
 *.metallib
 *.o
 *.so
-# vendor/pdfium/libpdfium.so is the exception: the oracle-exact PDFium binary is
-# tracked on purpose (sha256-gated in vendor/pdfium/CMakeLists.txt). Without it
+# vendor/pdfium/libpdfium*.so are the exceptions: the oracle-exact PDFium
+# binaries are tracked on purpose (sha256-gated in vendor/pdfium/CMakeLists.txt;
+# x64 + aarch64 twins from the same pypdfium2 5.15.2 release). Without them
 # the build silently compiles MTMD_NO_PDFIUM and serves no PDFs. See /README.md.
 !vendor/pdfium/libpdfium.so
+!vendor/pdfium/libpdfium-aarch64.so
 *.swp
 *.tmp
 *.DS_Store
