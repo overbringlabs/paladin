@@ -1,11 +1,11 @@
 cmake_minimum_required(VERSION 3.14...3.28) # for add_link_options and implicit target directories.
-project("paladin" VERSION 1.0.0 LANGUAGES C CXX)
+project("paladin" VERSION 1.0.1 LANGUAGES C CXX)
 include(CheckIncludeFileCXX)
 
 ### paladin version
 set(LLAMA_VERSION_MAJOR 1)
 set(LLAMA_VERSION_MINOR 0)
-set(LLAMA_VERSION_PATCH 0)
+set(LLAMA_VERSION_PATCH 1)
 set(LLAMA_VERSION_BASE "${LLAMA_VERSION_MAJOR}.${LLAMA_VERSION_MINOR}.${LLAMA_VERSION_PATCH}")
 
 # whether this is a development/nightly build

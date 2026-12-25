@@ -458,7 +458,7 @@ seams.decode = [ctx, mem, media, slot_id = slot->id](
     return server_generative_decode::generative_decode(ctx, with_media);
 };
 
-// Parallel-AR decode over a batch of text tasks: fields decode on distinct
+// Parallel-AR decode over a batch of tasks (text and/or media): fields decode on distinct
 // sequences of the slot context in lockstep, with the CPU-bound per-step
 // vocab work running concurrently across fields. Reuses the slot's
 // sequences (no extra contexts -- the GPU is saturated with the slot
@@ -466,23 +466,21 @@ seams.decode = [ctx, mem, media, slot_id = slot->id](
 // field keeps its own grammar sampler, so per-task grammars stay isolated.
 // Output-identical to serial `decode` (greedy + deterministic).
 //
-// Only set when the chain carries NO media surface: batched decode has no
-// media injection (the image rows live on the slot's KV), so a request
-// with images must ride the serial seam, which injects them. The AR loop
-// additionally gates on every request.media == nullptr.
-if (media == nullptr) {
-    seams.decode_parallel = [ctx](
-            const std::vector<server_generative_decode::decode_request> & reqs) {
-        for (const server_generative_decode::decode_request & r : reqs) {
-            if (r.media != nullptr) {
-                throw std::runtime_error(
-                    "decode_parallel: media requests are not supported "
-                    "(the caller must route them through serial decode)");
-            }
+// Media tasks ride the same batch: generative_decode_batch injects each
+// field's encoded image rows at pad runs during prefill (per-field media
+// surfaces on distinct sequences - the shared-KV constraint that forced
+// media onto the serial seam is gone). The AR loop gates only on
+// requests.size() > 1; a single task still rides the serial seam.
+seams.decode_parallel = [ctx, media](
+        const std::vector<server_generative_decode::decode_request> & reqs) {
+    std::vector<server_generative_decode::decode_request> with_media = reqs;
+    for (auto & req : with_media) {
+        if (req.media == nullptr) {
+            req.media = media; // chain-shared surface (null for text chains)
         }
-        return server_generative_decode::generative_decode_batch(ctx, reqs);
-    };
-}
+    }
+    return server_generative_decode::generative_decode_batch(ctx, with_media);
+};
 
 // S3c: the per-task view media binding - the view
 // chains' rasters (the plan's task_view_* surface),

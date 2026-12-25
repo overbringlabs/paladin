@@ -265,14 +265,15 @@ struct chain_seams {
     std::function<server_generative_decode::decode_result(
             const server_generative_decode::decode_request &)> decode;
 
-    // Parallel AR decode over a batch of text tasks (media == nullptr):
-    // each request decodes on its own context from a pool, so per-task
-    // grammars stay isolated (the constraint the serial seam carries) and
-    // the CPU-bound per-step vocab work (~248k logits/step) parallelizes
-    // across fields. Output-identical to serial `decode` (greedy,
-    // deterministic, order-independent). The caller guarantees every
-    // request.media == nullptr; a null/empty seam means "no parallel
-    // decode available" (fall back to serial `decode`).
+    // Parallel AR decode over a batch of tasks (text and/or media):
+    // each request decodes on its own sequence of the slot context, so
+    // per-task grammars stay isolated (the constraint the serial seam
+    // carries) and the CPU-bound per-step vocab work (~248k logits/step)
+    // parallelizes across fields. Media requests inject their encoded
+    // image rows at pad runs during prefill. Output-identical to serial
+    // `decode` (greedy, deterministic, order-independent). A null/empty
+    // seam means "no parallel decode available" (fall back to serial
+    // `decode`).
     std::function<std::vector<server_generative_decode::decode_result>(
             const std::vector<server_generative_decode::decode_request> &)>
             decode_parallel;

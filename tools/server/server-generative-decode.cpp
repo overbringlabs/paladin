@@ -429,8 +429,8 @@ decode_result generative_decode(llama_context * ctx, const decode_request & requ
 
 std::vector<decode_result> generative_decode_batch(
         llama_context * ctx, const std::vector<decode_request> & requests) {
-    // Batched AR decode over text tasks (media == nullptr): fields decode
-    // on distinct sequences of ONE context in lockstep (one multi-seq
+    // Batched AR decode over a batch of tasks (text and/or media): fields
+    // decode on distinct sequences of ONE context in lockstep (one multi-seq
     // forward per step), and the per-step ~248k-vocab CPU work (grammar
     // apply + mask + argmax) -- the dominant cost of an extraction
     // request, ~76% of wall -- runs concurrently across fields instead of
@@ -439,8 +439,12 @@ std::vector<decode_result> generative_decode_batch(
     // the slot's sequences in waves of n_seq_max. Each field keeps its own
     // grammar sampler, so per-task grammars stay isolated (the constraint
     // the serial seam carries). Greedy + deterministic => output-identical
-    // to the serial path. Media requests are rejected by the caller (the
-    // injection is per-task on the slot's KV).
+    // to the serial path. Media requests inject their encoded image rows
+    // at pad runs during prefill (the same injection contract as the
+    // serial path; per-field media surfaces ride distinct sequences).
+    // Every field's prompt is still prefilled independently (each prompt
+    // carries its own field instruction text - there is no common prefix
+    // to share); the win is lockstep decode overlapping per-step vocab work.
     std::vector<decode_result> results(requests.size());
     if (requests.empty()) {
         return results;
@@ -480,9 +484,65 @@ std::vector<decode_result> generative_decode_batch(
     };
 
     const size_t n = requests.size();
-    for (size_t wstart = 0; wstart < n; wstart += n_seq_max) {
-        const size_t wcnt = std::min<size_t>(n_seq_max, n - wstart);
+    // Wave packing by KV occupancy (the unified cache is ONE pool of
+    // llama_n_ctx cells shared by all sequences): a wave's fields hold
+    // their prefilled K/V for the whole lockstep decode, so the sum of
+    // batch entries (a pad run expands to image.n_tokens rows - one KV
+    // cell per row) plus one decode reserve per field (its max_steps)
+    // must fit the pool. Fixed n_seq_max waves overflow on media chains
+    // (four image fields pack ~7796 entries into one 8192 ubatch and
+    // leave no decode headroom); text fields pack densely. The per-seq
+    // admission gate keeps every single prompt within
+    // llama_n_ctx_seq, so a lone field always fits its own wave.
+    const size_t kv_pool = std::max<size_t>(llama_n_ctx(ctx), 1);
+    auto expanded_len = [&](const decode_request & r) -> size_t {
+        size_t len = 0;
+        const server_media_decode::media_prompt * media = r.media;
+        size_t image_index = 0;
+        for (size_t ti = 0; ti < r.prompt_tokens.size(); ) {
+            if (media != nullptr && media->images != nullptr
+                    && r.prompt_tokens[ti] == media->pad_token) {
+                size_t run = 1;
+                while (ti + run < r.prompt_tokens.size()
+                        && r.prompt_tokens[ti + run] == media->pad_token) {
+                    ++run;
+                }
+                if (image_index < media->images->size()) {
+                    // one KV cell per embedding row (n_tokens), not per
+                    // position-cursor advance (n_pos, pin 4)
+                    len += static_cast<size_t>((*media->images)[image_index].n_tokens);
+                } else {
+                    len += run; // the prefill drift check fires first
+                }
+                ti += run;
+                ++image_index;
+            } else {
+                ++len;
+                ++ti;
+            }
+        }
+        return len;
+    };
+    for (size_t wstart = 0; wstart < n; ) {
+        size_t wcnt = 1;
+        size_t occupancy = expanded_len(requests[wstart])
+            + static_cast<size_t>(cap_for_max_new_tokens(requests[wstart].max_new_tokens));
+        while (wcnt < n_seq_max && wstart + wcnt < n) {
+            const size_t next = expanded_len(requests[wstart + wcnt])
+                + static_cast<size_t>(cap_for_max_new_tokens(requests[wstart + wcnt].max_new_tokens));
+            if (occupancy + next > kv_pool) {
+                break;
+            }
+            occupancy += next;
+            ++wcnt;
+        }
         std::vector<field_state> fs(wcnt);
+        // Entry hygiene: the serial seam always decoded on slot_id only, so
+        // a previous chain can leave seqs 1..n_seq_max-1 dirty. Clear every
+        // field seq before prefill (finalize clears them again after decode).
+        for (size_t k = 0; k < wcnt; ++k) {
+            llama_memory_seq_rm(llama_get_memory(ctx), static_cast<llama_seq_id>(k), -1, -1);
+        }
         for (size_t k = 0; k < wcnt; ++k) {
             const size_t i = wstart + k;
             field_state & f = fs[k];
@@ -504,7 +564,7 @@ std::vector<decode_result> generative_decode_batch(
             }
             f.score_ids = r.score_ids;
             f.capture = r.capture_logprobs;
-            if (r.prompt_tokens.empty() || r.media != nullptr) {
+            if (r.prompt_tokens.empty()) {
                 f.done = true; // empty result (native.py:327-328)
             }
         }
@@ -540,8 +600,49 @@ std::vector<decode_result> generative_decode_batch(
             for (size_t fi = 0; fi < wcnt; ) {
                 field_state & f = fs[fi];
                 if (f.done) { ++fi; continue; }
-                const std::vector<llama_token> & prompt = requests[f.req].prompt_tokens;
-                for (size_t ti = 0; ti < prompt.size(); ++ti) {
+                const decode_request & req = requests[f.req];
+                const std::vector<llama_token> & prompt = req.prompt_tokens;
+                const server_media_decode::media_prompt * media = req.media;
+                size_t image_index = 0; // per-field: each prompt's pad runs map to its own media surface
+                for (size_t ti = 0; ti < prompt.size(); ) {
+                    if (media != nullptr && media->images != nullptr
+                            && prompt[ti] == media->pad_token) {
+                        size_t run = 1;
+                        while (ti + run < prompt.size() && prompt[ti + run] == media->pad_token) {
+                            ++run;
+                        }
+                        if (image_index >= media->images->size()) {
+                            throw std::runtime_error("generative_decode_batch: the prompt carries more pad runs than the chain encoded images");
+                        }
+                        const server_media_decode::encoded_image & image =
+                                (*media->images)[image_index];
+                        if (run != image.n_tokens) {
+                            throw std::runtime_error("generative_decode_batch: pad-run length "
+                                    + std::to_string(run) + " != encoded image tokens "
+                                    + std::to_string(image.n_tokens)
+                                    + " (template/processor drift)");
+                        }
+                        for (size_t row = 0; row < image.n_tokens; ++row) {
+                            int32_t ridx = server_media_decode::add_image_row(
+                                    batch.get(), f.seq, image, f.pos, row);
+                            if (ridx == -1) {
+                                flush_and_read();
+                                ridx = server_media_decode::add_image_row(
+                                        batch.get(), f.seq, image, f.pos, row);
+                                if (ridx == -1) {
+                                    throw std::runtime_error("generative_decode_batch: image row failed (batch capacity)");
+                                }
+                            }
+                            if (ridx < 0) {
+                                throw std::runtime_error("generative_decode_batch: the batch rejected an image embedding row");
+                            }
+                            ++added; // the flush gate counts embedding rows like tokens
+                        }
+                        f.pos += image.n_pos; // pin 4: cursor advances by n_pos
+                        ti += run;
+                        ++image_index;
+                        continue;
+                    }
                     const bool last = (ti + 1 == prompt.size());
                     int32_t idx = llama_batch_ext_add_token(batch.get(), f.seq, prompt[ti]);
                     if (idx == -1) {
@@ -552,17 +653,18 @@ std::vector<decode_result> generative_decode_batch(
                         throw std::runtime_error("generative_decode_batch: prefill capacity");
                     }
                     if (!llama_batch_ext_set_pos(batch.get(), idx, &f.pos)) {
-                        throw std::runtime_error("generative_decode_batch: set_pos failed");
+                        throw std::runtime_error("generative_decode_batch: prefill set_pos failed");
                     }
                     if (last) {
                         if (!llama_batch_ext_set_output_logits(batch.get(), idx, true)) {
-                            throw std::runtime_error("generative_decode_batch: set logits failed");
+                            throw std::runtime_error("generative_decode_batch: prefill set logits failed");
                         }
                         f.logits_slot = idx;
                         pending.push_back(fi);
                     }
                     ++added;
                     ++f.pos;
+                    ++ti;
                 }
                 ++fi;
             }
@@ -693,6 +795,7 @@ std::vector<decode_result> generative_decode_batch(
         for (field_state & f : fs) {
             llama_memory_seq_rm(llama_get_memory(ctx), f.seq, -1, -1);
         }
+        wstart += wcnt;
     }
     return results;
 }

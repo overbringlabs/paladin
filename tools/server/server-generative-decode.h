@@ -240,9 +240,10 @@ struct decode_result {
 // prompt returns the empty result (native.py:327-328).
 decode_result generative_decode(llama_context * ctx, const decode_request & request);
 
-// Batched decode over text tasks (media == nullptr): fields decode on
+// Batched decode over tasks (text and/or media): fields decode on
 // distinct sequences of one context in lockstep; the per-step ~248k-vocab
-// CPU work runs concurrently across fields. Greedy + deterministic, so
+// CPU work runs concurrently across fields. Media requests inject their
+// encoded image rows at pad runs during prefill. Greedy + deterministic, so
 // parity-exact against the serial path. (The serial seam's note about
 // per-task grammars precluding batching is resolved by per-field grammar
 // sampler instances.)

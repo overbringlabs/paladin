@@ -147,7 +147,9 @@ curl -s http://127.0.0.1:18941/v1/extraction \
 ```
 
 A request carries a document `state` (free text), a `fields` schema (per-field `type` +
-`instructions`), and optional base64 `images` / `documents`:
+`instructions`), and optional base64 `images` / `documents`. (`-d @request.json` is curl:
+save the JSON below as `request.json` and post the file — extraction bodies are long,
+inlining them on the command line is impractical.):
 
 ```json
 {
@@ -217,7 +219,10 @@ each pinned by a boundary fixture in
 ≤ 4 MiB each, ≤ 8 MiB combined, ≤ 4 documents (PDF only, ≤ 4 pages), PNG/JPEG/WebP only
 (GIF rejected), pixel budget enforced.
 
-Endpoints: `POST /v1/extraction`, `GET /v1/models`, `GET /v1/health`, `GET /health`.
+Endpoints: `POST /v1/extraction`, `GET /v1/models`, `GET /v1/health`, `GET /health`, and
+`POST /v1/systemone` — an alias for the same extraction handler, so fleet routers that send
+Jev-like decision-model traffic to `/v1/systemone` (the mainline llama-server convention) hit
+paladin without a translation layer. The wire protocol is the reference extraction API either way.
 
 ### Request bounds
 

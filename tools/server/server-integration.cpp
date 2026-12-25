@@ -2934,16 +2934,14 @@ chain_result run_chain(const chain_plan & plan, const chain_seams & seams) {
         requests.push_back(std::move(request));
     }
 
-    // --- decode: the all-text case runs on a context pool in parallel
-    // (per-field contexts isolate the per-task grammars; the CPU-bound
+    // --- decode: a batch of tasks runs on a context pool in parallel
+    // (per-field sequences isolate the per-task grammars; the CPU-bound
     // per-step vocab work overlaps across fields). Media tasks ride the
-    // slot context, where their image rows live, so they stay serial.
+    // same batch - the batch prefill injects each field's encoded image
+    // rows at pad runs on its own sequence. A single task still rides the
+    // serial seam.
     std::vector<server_generative_decode::decode_result> decoded_all;
-    const bool all_text = std::all_of(requests.begin(), requests.end(),
-        [](const server_generative_decode::decode_request & r) {
-            return r.media == nullptr;
-        });
-    if (seams.decode_parallel && all_text && requests.size() > 1) {
+    if (seams.decode_parallel && requests.size() > 1) {
         if (now_ms() >= deadline_ms) {
             throw std::runtime_error(
                 "the request deadline elapsed during pass-1");
