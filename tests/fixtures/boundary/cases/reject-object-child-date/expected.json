@@ -1,0 +1,12 @@
+{
+  "fixture": "boundary/cases/reject-object-child-date",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "field row: row properties must be text, number, boolean or enum"
+  },
+  "contract_sources": [
+    "clairic_runtime/contracts.py"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "boundary/cases/accept-knowledge",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "contract_sources": [
+    "clairic_runtime/contracts.py"
+  ],
+  "ground_truth": {
+    "capital": "Paris"
+  },
+  "basis": "Universal geographic knowledge; population and neighbor list stay with the oracle.",
+  "note": "knowledge: true permits knowledge answers for text, numbers, and supported list children (README)."
+}

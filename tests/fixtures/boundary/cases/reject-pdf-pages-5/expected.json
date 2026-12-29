@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-pdf-pages-5",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "PDF pages and images together must not exceed 4"
+  },
+  "contract_sources": [
+    "clairic_runtime/documents.py"
+  ],
+  "note": "3 + 2 rendered pages > MAX_IMAGES; enforced at request encoding (documents.render), paladin must answer 400."
+}

@@ -1,0 +1,34 @@
+{
+ "fixture": "boundary/cases/reject-unknown-key",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ClairRequestError",
+    "message": "field amount: unknown options ['decimal']"
+   },
+   {
+    "type": "ValueError",
+    "message": "field amount: unknown options ['decimal']"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "validation_error",
+  "error_message": "field amount has unknown key 'decimal'; did you mean 'decimals'?"
+ },
+ "hashes": {
+  "request_file_sha256": "f4512974d07e78bf139d21e98e641de85f825e0a60f71778a9f3f44bc9153939",
+  "expanded_request_sha256": "b6819aae59ce1a32c1be2d1721090a0a1f776a4e8049f799f2a80d4ffe2c6343"
+ }
+}

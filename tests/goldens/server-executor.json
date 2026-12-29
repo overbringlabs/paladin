@@ -1,0 +1,4391 @@
+{
+ "sections": {
+  "usage": {
+   "count": 9,
+   "cases": [
+    {
+     "name": "head_only",
+     "seed": {
+      "state_tokens": 601,
+      "pass1": [],
+      "has_typed_item": true,
+      "typed_item_length": 1201,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "expected": {
+      "state_tokens": 601,
+      "image_tokens": 0,
+      "schema_tokens": 600,
+      "input_tokens": 1201,
+      "output_tokens": 0,
+      "passes": 1
+     }
+    },
+    {
+     "name": "empty",
+     "seed": {
+      "state_tokens": 0,
+      "pass1": [],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "expected": {
+      "state_tokens": 0,
+      "image_tokens": 0,
+      "schema_tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "passes": 1
+     }
+    },
+    {
+     "name": "folded_retries",
+     "seed": {
+      "state_tokens": 0,
+      "pass1": [
+       {
+        "name": "a",
+        "input_length": 10,
+        "tokens": 3,
+        "retry_input_tokens": 4
+       },
+       {
+        "name": "b",
+        "input_length": 20,
+        "tokens": 5,
+        "retry_input_tokens": 6
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "expected": {
+      "state_tokens": 0,
+      "image_tokens": 0,
+      "schema_tokens": 40,
+      "input_tokens": 40,
+      "output_tokens": 8,
+      "passes": 5
+     }
+    },
+    {
+     "name": "fallback_asymmetry",
+     "seed": {
+      "state_tokens": 0,
+      "pass1": [
+       {
+        "name": "a",
+        "input_length": 8,
+        "tokens": 2,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [
+       {
+        "raw_tokens": 5,
+        "merged_tokens": 12,
+        "retry_input_tokens": 30,
+        "attempt_retry_input_tokens": 10
+       }
+      ],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "expected": {
+      "state_tokens": 0,
+      "image_tokens": 0,
+      "schema_tokens": 28,
+      "input_tokens": 28,
+      "output_tokens": 7,
+      "passes": 12
+     }
+    },
+    {
+     "name": "date_receipt",
+     "seed": {
+      "state_tokens": 0,
+      "pass1": [
+       {
+        "name": "a",
+        "input_length": 5,
+        "tokens": 6,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [
+       {
+        "name": "d",
+        "input_length": 12,
+        "tokens": 4,
+        "retry_input_tokens": 0
+       }
+      ],
+      "receipt": [
+       {
+        "name": "r",
+        "input_length": 9,
+        "tokens": 3,
+        "retry_input_tokens": 0
+       }
+      ],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "expected": {
+      "state_tokens": 0,
+      "image_tokens": 0,
+      "schema_tokens": 26,
+      "input_tokens": 26,
+      "output_tokens": 13,
+      "passes": 6
+     }
+    },
+    {
+     "name": "unexecuted",
+     "seed": {
+      "state_tokens": 0,
+      "pass1": [
+       {
+        "name": "a",
+        "input_length": 10,
+        "tokens": 1,
+        "retry_input_tokens": 0
+       },
+       {
+        "name": "b",
+        "input_length": 20,
+        "tokens": 2,
+        "retry_input_tokens": 0
+       },
+       {
+        "name": "c",
+        "input_length": 30,
+        "tokens": 3,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 1,
+      "unexecuted_input_sum": 20,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "expected": {
+      "state_tokens": 0,
+      "image_tokens": 0,
+      "schema_tokens": 40,
+      "input_tokens": 40,
+      "output_tokens": 6,
+      "passes": 3
+     }
+    },
+    {
+     "name": "media_first_task",
+     "seed": {
+      "state_tokens": 7,
+      "pass1": [
+       {
+        "name": "a",
+        "input_length": 100,
+        "tokens": 2,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": true,
+      "image_tokens_first_task": 128,
+      "image_tokens_typed_item": 64
+     },
+     "expected": {
+      "state_tokens": 7,
+      "image_tokens": 128,
+      "schema_tokens": 0,
+      "input_tokens": 100,
+      "output_tokens": 2,
+      "passes": 2
+     }
+    },
+    {
+     "name": "media_typed_item",
+     "seed": {
+      "state_tokens": 7,
+      "pass1": [],
+      "has_typed_item": true,
+      "typed_item_length": 50,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": true,
+      "image_tokens_first_task": 128,
+      "image_tokens_typed_item": 64
+     },
+     "expected": {
+      "state_tokens": 7,
+      "image_tokens": 64,
+      "schema_tokens": 0,
+      "input_tokens": 50,
+      "output_tokens": 0,
+      "passes": 1
+     }
+    },
+    {
+     "name": "schema_clamp",
+     "seed": {
+      "state_tokens": 10,
+      "pass1": [],
+      "has_typed_item": true,
+      "typed_item_length": 5,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "expected": {
+      "state_tokens": 10,
+      "image_tokens": 0,
+      "schema_tokens": 0,
+      "input_tokens": 5,
+      "output_tokens": 0,
+      "passes": 1
+     }
+    }
+   ]
+  },
+  "caps": {
+   "count": 11,
+   "cases": [
+    {
+     "max_new_tokens": 256,
+     "expected": 256
+    },
+    {
+     "max_new_tokens": 2048,
+     "expected": 2048
+    },
+    {
+     "max_new_tokens": 8,
+     "expected": 8
+    },
+    {
+     "max_new_tokens": 0,
+     "throw": true
+    },
+    {
+     "max_new_tokens": 1,
+     "throw": true
+    },
+    {
+     "max_new_tokens": -1,
+     "throw": true
+    },
+    {
+     "max_new_tokens": 255,
+     "throw": true
+    },
+    {
+     "max_new_tokens": 257,
+     "throw": true
+    },
+    {
+     "max_new_tokens": 2047,
+     "throw": true
+    },
+    {
+     "max_new_tokens": 2049,
+     "throw": true
+    },
+    {
+     "max_new_tokens": 9,
+     "throw": true
+    }
+   ]
+  },
+  "admission": {
+   "count": 9,
+   "cases": [
+    {
+     "prompt_tokens": 100,
+     "n_ubatch": 2048,
+     "span_count": 4,
+     "max_pool_spans": 8,
+     "expected": true
+    },
+    {
+     "prompt_tokens": 2048,
+     "n_ubatch": 2048,
+     "span_count": 8,
+     "max_pool_spans": 8,
+     "expected": true
+    },
+    {
+     "prompt_tokens": 2049,
+     "n_ubatch": 2048,
+     "span_count": 1,
+     "max_pool_spans": 8,
+     "expected": false
+    },
+    {
+     "prompt_tokens": 10,
+     "n_ubatch": 2048,
+     "span_count": 9,
+     "max_pool_spans": 8,
+     "expected": false
+    },
+    {
+     "deadline_ms": 600000,
+     "now_ms": 0,
+     "stage_timeout_s": 600,
+     "expected": 600000
+    },
+    {
+     "deadline_ms": 600000,
+     "now_ms": 599000,
+     "stage_timeout_s": 600,
+     "expected": 1000
+    },
+    {
+     "deadline_ms": 600000,
+     "now_ms": 600000,
+     "stage_timeout_s": 600,
+     "expected": 0
+    },
+    {
+     "deadline_ms": 600000,
+     "now_ms": 700000,
+     "stage_timeout_s": 600,
+     "expected": 0
+    },
+    {
+     "deadline_ms": 600000,
+     "now_ms": 0,
+     "stage_timeout_s": 8,
+     "expected": 8000
+    }
+   ]
+  },
+  "gating_plan": {
+   "count": 6,
+   "cases": [
+    {
+     "name": "ungated",
+     "record": {
+      "fields": {
+       "items": {
+        "type": "list",
+        "items": "date"
+       },
+       "items.item1": {
+        "type": "date",
+        "nullable": true
+       },
+       "items.item2": {
+        "type": "date",
+        "nullable": true
+       },
+       "items.item3": {
+        "type": "date",
+        "nullable": true
+       }
+      },
+      "_meta": {
+       "extraction_contract": {
+        "fields": {
+         "items": {
+          "query_fields": [
+           "items.item1",
+           "items.item2",
+           "items.item3"
+          ]
+         },
+         "items.item1": {
+          "parent": "items",
+          "index": 1
+         },
+         "items.item2": {
+          "parent": "items",
+          "index": 2
+         },
+         "items.item3": {
+          "parent": "items",
+          "index": 3
+         }
+        }
+       }
+      }
+     },
+     "tasks": [
+      [
+       "items.item1",
+       [
+        11
+       ],
+       null
+      ],
+      [
+       "items.item2",
+       [
+        12
+       ],
+       null
+      ],
+      [
+       "items.item3",
+       [
+        13
+       ],
+       null
+      ]
+     ],
+     "expected": {
+      "gated": false,
+      "groups": [],
+      "cohorts": [],
+      "tails": [],
+      "first_batch": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "name": "ordinary_group",
+     "record": {
+      "fields": {
+       "items": {
+        "type": "list",
+        "items": "date"
+       },
+       "items.item1": {
+        "type": "date",
+        "nullable": true
+       },
+       "items.item2": {
+        "type": "date",
+        "nullable": true
+       },
+       "items.item3": {
+        "type": "date",
+        "nullable": true
+       }
+      },
+      "_first_item_list_gating": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {
+         "items": {
+          "query_fields": [
+           "items.item1",
+           "items.item2",
+           "items.item3"
+          ]
+         },
+         "items.item1": {
+          "parent": "items",
+          "index": 1
+         },
+         "items.item2": {
+          "parent": "items",
+          "index": 2
+         },
+         "items.item3": {
+          "parent": "items",
+          "index": 3
+         }
+        }
+       }
+      }
+     },
+     "tasks": [
+      [
+       "items.item1",
+       [
+        11
+       ],
+       null
+      ],
+      [
+       "items.item2",
+       [
+        12
+       ],
+       null
+      ],
+      [
+       "items.item3",
+       [
+        13
+       ],
+       null
+      ]
+     ],
+     "expected": {
+      "gated": true,
+      "groups": [
+       {
+        "parent": "items",
+        "indices": [
+         0,
+         1,
+         2
+        ]
+       }
+      ],
+      "cohorts": [],
+      "tails": [
+       1,
+       2
+      ],
+      "first_batch": [
+       0
+      ]
+     }
+    },
+    {
+     "name": "cohort_9",
+     "record": {
+      "fields": {
+       "rows_parent": {
+        "_image_row_inventory": true,
+        "items": {
+         "properties": {
+          "name": {
+           "type": "text"
+          }
+         },
+         "type": "object"
+        },
+        "type": "list",
+        "nullable": true
+       },
+       "rows_parent.item1": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item2": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item3": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item4": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item5": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item6": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item7": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item8": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item9": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       }
+      },
+      "_first_item_list_gating": true,
+      "_ar_tasks": [
+       [
+        "rows_parent",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item1",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item2",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item3",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item4",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item5",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item6",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item7",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item8",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item9",
+        [
+         1
+        ],
+        null
+       ]
+      ],
+      "_meta": {
+       "extraction_contract": {
+        "fields": {
+         "rows_parent": {
+          "image_row_fields": [
+           "rows_parent.item1",
+           "rows_parent.item2",
+           "rows_parent.item3",
+           "rows_parent.item4",
+           "rows_parent.item5",
+           "rows_parent.item6",
+           "rows_parent.item7",
+           "rows_parent.item8",
+           "rows_parent.item9"
+          ]
+         },
+         "rows_parent.item1": {
+          "parent": "rows_parent",
+          "index": 1
+         },
+         "rows_parent.item2": {
+          "parent": "rows_parent",
+          "index": 2
+         },
+         "rows_parent.item3": {
+          "parent": "rows_parent",
+          "index": 3
+         },
+         "rows_parent.item4": {
+          "parent": "rows_parent",
+          "index": 4
+         },
+         "rows_parent.item5": {
+          "parent": "rows_parent",
+          "index": 5
+         },
+         "rows_parent.item6": {
+          "parent": "rows_parent",
+          "index": 6
+         },
+         "rows_parent.item7": {
+          "parent": "rows_parent",
+          "index": 7
+         },
+         "rows_parent.item8": {
+          "parent": "rows_parent",
+          "index": 8
+         },
+         "rows_parent.item9": {
+          "parent": "rows_parent",
+          "index": 9
+         }
+        }
+       }
+      }
+     },
+     "tasks": [
+      [
+       "rows_parent",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item1",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item2",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item3",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item4",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item5",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item6",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item7",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item8",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item9",
+       [
+        1
+       ],
+       null
+      ]
+     ],
+     "expected": {
+      "gated": true,
+      "groups": [],
+      "cohorts": [
+       {
+        "parent": "rows_parent",
+        "inventory": 0,
+        "proposals": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9
+        ],
+        "text_keys": [
+         "name"
+        ]
+       }
+      ],
+      "tails": [
+       9
+      ],
+      "first_batch": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "name": "nested_recovery",
+     "record": {
+      "fields": {
+       "items": {
+        "type": "list",
+        "items": "date"
+       },
+       "items.item1": {
+        "type": "date",
+        "nullable": true
+       },
+       "items.item2": {
+        "type": "date",
+        "nullable": true
+       },
+       "items.item3": {
+        "type": "date",
+        "nullable": true
+       }
+      },
+      "_first_item_list_gating": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {
+         "items": {
+          "query_fields": [
+           "items.item1",
+           "items.item2",
+           "items.item3"
+          ]
+         },
+         "items.item1": {
+          "parent": "items",
+          "index": 1
+         },
+         "items.item2": {
+          "parent": "items",
+          "index": 2
+         },
+         "items.item3": {
+          "parent": "items",
+          "index": 3
+         }
+        }
+       }
+      },
+      "_null_recovery": true
+     },
+     "tasks": [
+      [
+       "items.item1",
+       [
+        11
+       ],
+       null
+      ],
+      [
+       "items.item2",
+       [
+        12
+       ],
+       null
+      ],
+      [
+       "items.item3",
+       [
+        13
+       ],
+       null
+      ]
+     ],
+     "expected": {
+      "gated": false,
+      "groups": [],
+      "cohorts": [],
+      "tails": [],
+      "first_batch": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "name": "gated_but_plain",
+     "record": {
+      "fields": {
+       "items": {
+        "type": "list",
+        "items": "date"
+       },
+       "items.item1": {
+        "type": "date",
+        "nullable": false
+       },
+       "items.item2": {
+        "type": "date",
+        "nullable": true
+       },
+       "items.item3": {
+        "type": "date",
+        "nullable": true
+       }
+      },
+      "_first_item_list_gating": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {
+         "items": {
+          "query_fields": [
+           "items.item1",
+           "items.item2",
+           "items.item3"
+          ]
+         },
+         "items.item1": {
+          "parent": "items",
+          "index": 1
+         },
+         "items.item2": {
+          "parent": "items",
+          "index": 2
+         },
+         "items.item3": {
+          "parent": "items",
+          "index": 3
+         }
+        }
+       }
+      }
+     },
+     "tasks": [
+      [
+       "items.item1",
+       [
+        11
+       ],
+       null
+      ],
+      [
+       "items.item2",
+       [
+        12
+       ],
+       null
+      ],
+      [
+       "items.item3",
+       [
+        13
+       ],
+       null
+      ]
+     ],
+     "expected": {
+      "gated": true,
+      "groups": [],
+      "cohorts": [],
+      "tails": [],
+      "first_batch": [
+       0,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "name": "mixed",
+     "record": {
+      "fields": {
+       "items": {
+        "type": "list",
+        "items": "date"
+       },
+       "items.item1": {
+        "type": "date",
+        "nullable": true
+       },
+       "items.item2": {
+        "type": "date",
+        "nullable": true
+       },
+       "items.item3": {
+        "type": "date",
+        "nullable": true
+       },
+       "rows_parent": {
+        "_image_row_inventory": true,
+        "items": {
+         "properties": {
+          "name": {
+           "type": "text"
+          }
+         },
+         "type": "object"
+        },
+        "type": "list",
+        "nullable": true
+       },
+       "rows_parent.item1": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item2": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item3": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item4": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item5": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item6": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item7": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item8": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "rows_parent.item9": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       }
+      },
+      "_first_item_list_gating": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {
+         "items": {
+          "query_fields": [
+           "items.item1",
+           "items.item2",
+           "items.item3"
+          ]
+         },
+         "items.item1": {
+          "parent": "items",
+          "index": 1
+         },
+         "items.item2": {
+          "parent": "items",
+          "index": 2
+         },
+         "items.item3": {
+          "parent": "items",
+          "index": 3
+         },
+         "rows_parent": {
+          "image_row_fields": [
+           "rows_parent.item1",
+           "rows_parent.item2",
+           "rows_parent.item3",
+           "rows_parent.item4",
+           "rows_parent.item5",
+           "rows_parent.item6",
+           "rows_parent.item7",
+           "rows_parent.item8",
+           "rows_parent.item9"
+          ]
+         },
+         "rows_parent.item1": {
+          "parent": "rows_parent",
+          "index": 1
+         },
+         "rows_parent.item2": {
+          "parent": "rows_parent",
+          "index": 2
+         },
+         "rows_parent.item3": {
+          "parent": "rows_parent",
+          "index": 3
+         },
+         "rows_parent.item4": {
+          "parent": "rows_parent",
+          "index": 4
+         },
+         "rows_parent.item5": {
+          "parent": "rows_parent",
+          "index": 5
+         },
+         "rows_parent.item6": {
+          "parent": "rows_parent",
+          "index": 6
+         },
+         "rows_parent.item7": {
+          "parent": "rows_parent",
+          "index": 7
+         },
+         "rows_parent.item8": {
+          "parent": "rows_parent",
+          "index": 8
+         },
+         "rows_parent.item9": {
+          "parent": "rows_parent",
+          "index": 9
+         }
+        }
+       }
+      },
+      "_ar_tasks": [
+       [
+        "items.item1",
+        [
+         11
+        ],
+        null
+       ],
+       [
+        "items.item2",
+        [
+         12
+        ],
+        null
+       ],
+       [
+        "items.item3",
+        [
+         13
+        ],
+        null
+       ],
+       [
+        "rows_parent",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item1",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item2",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item3",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item4",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item5",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item6",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item7",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item8",
+        [
+         1
+        ],
+        null
+       ],
+       [
+        "rows_parent.item9",
+        [
+         1
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      [
+       "items.item1",
+       [
+        11
+       ],
+       null
+      ],
+      [
+       "items.item2",
+       [
+        12
+       ],
+       null
+      ],
+      [
+       "items.item3",
+       [
+        13
+       ],
+       null
+      ],
+      [
+       "rows_parent",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item1",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item2",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item3",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item4",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item5",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item6",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item7",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item8",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item9",
+       [
+        1
+       ],
+       null
+      ]
+     ],
+     "expected": {
+      "gated": true,
+      "groups": [
+       {
+        "parent": "items",
+        "indices": [
+         0,
+         1,
+         2
+        ]
+       }
+      ],
+      "cohorts": [
+       {
+        "parent": "rows_parent",
+        "inventory": 3,
+        "proposals": [
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12
+        ],
+        "text_keys": [
+         "name"
+        ]
+       }
+      ],
+      "tails": [
+       1,
+       2,
+       12
+      ],
+      "first_batch": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     }
+    }
+   ]
+  },
+  "gating_apply": {
+   "count": 5,
+   "cases": [
+    {
+     "name": "group_continues",
+     "plan": {
+      "gated": true,
+      "groups": [
+       {
+        "parent": "items",
+        "indices": [
+         0,
+         1,
+         2
+        ]
+       }
+      ],
+      "cohorts": [],
+      "tails": [
+       1,
+       2
+      ],
+      "first_batch": [
+       0
+      ]
+     },
+     "tasks": [
+      [
+       "items.item1",
+       [
+        11
+       ],
+       null
+      ],
+      [
+       "items.item2",
+       [
+        12
+       ],
+       null
+      ],
+      [
+       "items.item3",
+       [
+        13
+       ],
+       null
+      ]
+     ],
+     "head_null": [
+      false
+     ],
+     "cohort_proofs": [],
+     "expected": {
+      "omitted": [],
+      "continued": [
+       1,
+       2
+      ],
+      "unexecuted": {},
+      "proofs": [],
+      "omitted_results": []
+     }
+    },
+    {
+     "name": "group_null_omits",
+     "plan": {
+      "gated": true,
+      "groups": [
+       {
+        "parent": "items",
+        "indices": [
+         0,
+         1,
+         2
+        ]
+       }
+      ],
+      "cohorts": [],
+      "tails": [
+       1,
+       2
+      ],
+      "first_batch": [
+       0
+      ]
+     },
+     "tasks": [
+      [
+       "items.item1",
+       [
+        11
+       ],
+       null
+      ],
+      [
+       "items.item2",
+       [
+        12
+       ],
+       null
+      ],
+      [
+       "items.item3",
+       [
+        13
+       ],
+       null
+      ]
+     ],
+     "head_null": [
+      true
+     ],
+     "cohort_proofs": [],
+     "expected": {
+      "omitted": [
+       1,
+       2
+      ],
+      "continued": [],
+      "unexecuted": {
+       "items.item2": 1,
+       "items.item3": 1
+      },
+      "proofs": [],
+      "omitted_results": [
+       {
+        "_clair_unused_row_proposal": true,
+        "_first_item_unexecuted": true,
+        "meta_info": {
+         "completion_tokens": 0
+        }
+       },
+       {
+        "_clair_unused_row_proposal": true,
+        "_first_item_unexecuted": true,
+        "meta_info": {
+         "completion_tokens": 0
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "cohort_proof_omits",
+     "plan": {
+      "gated": true,
+      "groups": [],
+      "cohorts": [
+       {
+        "parent": "rows_parent",
+        "inventory": 0,
+        "proposals": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9
+        ],
+        "text_keys": [
+         "name"
+        ]
+       }
+      ],
+      "tails": [
+       9
+      ],
+      "first_batch": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     "tasks": [
+      [
+       "rows_parent",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item1",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item2",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item3",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item4",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item5",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item6",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item7",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item8",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item9",
+       [
+        1
+       ],
+       null
+      ]
+     ],
+     "head_null": [],
+     "cohort_proofs": [
+      {
+       "selected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     ],
+     "expected": {
+      "omitted": [
+       9
+      ],
+      "continued": [],
+      "unexecuted": {
+       "rows_parent.item9": 1
+      },
+      "proofs": [
+       {
+        "parent": "rows_parent",
+        "proof": {
+         "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+         ]
+        },
+        "fallback": false
+       }
+      ],
+      "omitted_results": [
+       {
+        "_clair_unused_row_proposal": true,
+        "_row_cohort_unexecuted": true,
+        "meta_info": {
+         "completion_tokens": 0
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "cohort_proof_null_continues",
+     "plan": {
+      "gated": true,
+      "groups": [],
+      "cohorts": [
+       {
+        "parent": "rows_parent",
+        "inventory": 0,
+        "proposals": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9
+        ],
+        "text_keys": [
+         "name"
+        ]
+       }
+      ],
+      "tails": [
+       9
+      ],
+      "first_batch": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     "tasks": [
+      [
+       "rows_parent",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item1",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item2",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item3",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item4",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item5",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item6",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item7",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item8",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item9",
+       [
+        1
+       ],
+       null
+      ]
+     ],
+     "head_null": [],
+     "cohort_proofs": [
+      null
+     ],
+     "expected": {
+      "omitted": [],
+      "continued": [
+       9
+      ],
+      "unexecuted": {},
+      "proofs": [
+       {
+        "parent": "rows_parent",
+        "proof": null,
+        "fallback": true
+       }
+      ],
+      "omitted_results": []
+     }
+    },
+    {
+     "name": "mismatch_throws",
+     "plan": {
+      "gated": true,
+      "groups": [],
+      "cohorts": [
+       {
+        "parent": "rows_parent",
+        "inventory": 0,
+        "proposals": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9
+        ],
+        "text_keys": [
+         "name"
+        ]
+       }
+      ],
+      "tails": [
+       9
+      ],
+      "first_batch": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     "tasks": [
+      [
+       "rows_parent",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item1",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item2",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item3",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item4",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item5",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item6",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item7",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item8",
+       [
+        1
+       ],
+       null
+      ],
+      [
+       "rows_parent.item9",
+       [
+        1
+       ],
+       null
+      ]
+     ],
+     "head_null": [],
+     "cohort_proofs": [],
+     "throw": true
+    }
+   ]
+  },
+  "dag": {
+   "count": 14,
+   "cases": [
+    {
+     "name": "no_stages",
+     "record": {
+      "fields": {
+       "a": {
+        "type": "number"
+       }
+      }
+     },
+     "predictions": {
+      "a": {
+       "value": 1.0,
+       "valid": true,
+       "complete": true,
+       "tokens": 3
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       }
+      ],
+      "predictions": {
+       "a": {
+        "value": 1.0,
+        "valid": true,
+        "complete": true,
+        "tokens": 3
+       }
+      },
+      "usage": {
+       "state_tokens": 7,
+       "image_tokens": 0,
+       "schema_tokens": 5,
+       "input_tokens": 12,
+       "output_tokens": 3,
+       "passes": 3
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 7,
+      "pass1": [
+       {
+        "name": "a",
+        "input_length": 12,
+        "tokens": 3,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     }
+    },
+    {
+     "name": "null_recovery_fires",
+     "record": {
+      "fields": {
+       "a": {
+        "type": "number"
+       }
+      },
+      "_ar_tasks": [
+       [
+        "a",
+        [
+         100,
+         101,
+         102,
+         103,
+         104
+        ],
+        null
+       ]
+      ]
+     },
+     "predictions": {
+      "a": {
+       "value": null,
+       "valid": true,
+       "complete": true,
+       "tokens": 4,
+       "p_null": 0.6
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": true,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       }
+      ],
+      "predictions": {
+       "a": {
+        "value": 42.0,
+        "valid": true,
+        "complete": true,
+        "grounding_method": "literal_source",
+        "null_recovered": true,
+        "tokens": 10,
+        "retry_input_tokens": 5
+       }
+      },
+      "usage": {
+       "state_tokens": 7,
+       "image_tokens": 0,
+       "schema_tokens": 10,
+       "input_tokens": 17,
+       "output_tokens": 10,
+       "passes": 10
+      },
+      "repair_checks": {
+       "null_recovery": {
+        "_null_recovery": true,
+        "_ar_prefix": null,
+        "_null_recovery_fields": [
+         {
+          "name": "a",
+          "instruction": "recovery"
+         }
+        ]
+       }
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 7,
+      "pass1": [
+       {
+        "name": "a",
+        "input_length": 12,
+        "tokens": 4,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "null_recovery": {
+       "answers": {
+        "a": {
+         "tokens": 6,
+         "retry_task_len": 5,
+         "prediction": {
+          "value": 42.0,
+          "valid": true,
+          "complete": true,
+          "grounding_method": "literal_source"
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "null_recovery_excluded_printed",
+     "record": {
+      "fields": {
+       "a": {
+        "type": "number"
+       }
+      },
+      "_meta": {
+       "printed_numbers": {
+        "a": [
+         1
+        ]
+       }
+      }
+     },
+     "predictions": {
+      "a": {
+       "value": null,
+       "valid": true,
+       "complete": true,
+       "tokens": 4
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       }
+      ],
+      "predictions": {
+       "a": {
+        "value": null,
+        "valid": true,
+        "complete": true,
+        "tokens": 4
+       }
+      },
+      "usage": {
+       "state_tokens": 7,
+       "image_tokens": 0,
+       "schema_tokens": 5,
+       "input_tokens": 12,
+       "output_tokens": 4,
+       "passes": 4
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 7,
+      "pass1": [
+       {
+        "name": "a",
+        "input_length": 12,
+        "tokens": 4,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "null_recovery": {
+       "throw": "must not run"
+      }
+     }
+    },
+    {
+     "name": "null_recovery_depth",
+     "record": {
+      "fields": {
+       "a": {
+        "type": "number"
+       }
+      },
+      "_null_recovery": true
+     },
+     "predictions": {
+      "a": {
+       "value": null,
+       "valid": true,
+       "complete": true,
+       "tokens": 4
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       }
+      ],
+      "predictions": {
+       "a": {
+        "value": null,
+        "valid": true,
+        "complete": true,
+        "tokens": 4
+       }
+      },
+      "usage": {
+       "state_tokens": 7,
+       "image_tokens": 0,
+       "schema_tokens": 5,
+       "input_tokens": 12,
+       "output_tokens": 4,
+       "passes": 4
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 7,
+      "pass1": [
+       {
+        "name": "a",
+        "input_length": 12,
+        "tokens": 4,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "null_recovery": {
+       "throw": "must not run"
+      }
+     }
+    },
+    {
+     "name": "null_recovery_propagates",
+     "record": {
+      "fields": {
+       "a": {
+        "type": "number"
+       }
+      }
+     },
+     "predictions": {
+      "a": {
+       "value": null,
+       "valid": true,
+       "complete": true,
+       "tokens": 4
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "throw": "null-recovery boom",
+      "trace": null,
+      "predictions": null,
+      "usage": null
+     },
+     "pass1_seed": {
+      "state_tokens": 7,
+      "pass1": [],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "null_recovery": {
+       "throw": "null-recovery boom"
+      }
+     }
+    },
+    {
+     "name": "row_omission_fires",
+     "record": {
+      "fields": {
+       "rows_parent": {
+        "_image_row_inventory": true,
+        "items": {
+         "properties": {
+          "name": {
+           "type": "text"
+          }
+         }
+        }
+       },
+       "child_0": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       },
+       "child_1": {
+        "type": "object",
+        "_image_row_proposal": true,
+        "properties": {
+         "name": {
+          "type": "text"
+         }
+        }
+       }
+      },
+      "_ar_tasks": [
+       [
+        "child_0",
+        [
+         "child_0-id-0",
+         "child_0-id-1"
+        ],
+        "media-0"
+       ],
+       [
+        "child_1",
+        [
+         "child_1-id-0",
+         "child_1-id-1"
+        ],
+        "media-0"
+       ]
+      ],
+      "_meta": {
+       "extraction_contract": {
+        "fields": {
+         "rows_parent": {
+          "image_row_fields": [
+           "child_0",
+           "child_1"
+          ]
+         },
+         "child_0": {
+          "parent": "rows_parent",
+          "index": 1
+         },
+         "child_1": {
+          "parent": "rows_parent",
+          "index": 2
+         }
+        }
+       }
+      },
+      "_ar_constraints": {
+       "child_0": {
+        "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"name\": {\"type\": [\"string\", \"null\"]}}, \"required\": [\"name\"], \"additionalProperties\": false}"
+       },
+       "child_1": {
+        "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"name\": {\"type\": [\"string\", \"null\"]}}, \"required\": [\"name\"], \"additionalProperties\": false}"
+       }
+      }
+     },
+     "predictions": {
+      "rows_parent": {
+       "valid": true,
+       "complete": true,
+       "value": [
+        {
+         "label": "ALPHA"
+        },
+        {
+         "label": "BETA"
+        }
+       ],
+       "tokens": 100
+      },
+      "child_0": {
+       "valid": true,
+       "complete": true,
+       "value": {
+        "name": "alpha inc"
+       },
+       "tokens": 50,
+       "retry_input_tokens": 3
+      },
+      "child_1": {
+       "valid": true,
+       "complete": true,
+       "value": {
+        "name": null
+       },
+       "tokens": 50,
+       "retry_input_tokens": 3
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": true,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       }
+      ],
+      "predictions": {
+       "rows_parent": {
+        "valid": true,
+        "complete": true,
+        "value": [
+         {
+          "label": "ALPHA"
+         },
+         {
+          "label": "BETA"
+         }
+        ],
+        "tokens": 100
+       },
+       "child_0": {
+        "valid": true,
+        "complete": true,
+        "value": {
+         "name": "alpha inc"
+        },
+        "tokens": 50,
+        "retry_input_tokens": 3
+       },
+       "child_1": {
+        "valid": true,
+        "complete": true,
+        "value": {
+         "name": "beta inc"
+        },
+        "tokens": 80,
+        "retry_input_tokens": 5,
+        "image_row_omission_recovered": true
+       }
+      },
+      "usage": {
+       "state_tokens": 11,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 14,
+       "output_tokens": 230,
+       "passes": 100
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 11,
+      "pass1": [
+       {
+        "name": "rows_parent",
+        "input_length": 2,
+        "tokens": 100,
+        "retry_input_tokens": 0
+       },
+       {
+        "name": "child_0",
+        "input_length": 2,
+        "tokens": 50,
+        "retry_input_tokens": 3
+       },
+       {
+        "name": "child_1",
+        "input_length": 2,
+        "tokens": 50,
+        "retry_input_tokens": 3
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "row_omission": {
+       "answers": {
+        "child_1": {
+         "tokens": 30,
+         "retry_task_len": 2,
+         "prediction": {
+          "valid": true,
+          "complete": true,
+          "value": {
+           "name": "beta inc"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "identifier_fallback_fires",
+     "record": {
+      "fields": {
+       "shop": {
+        "type": "text"
+       }
+      },
+      "_identifier_spelling_fallback": {
+       "fields": {
+        "shop": {
+         "type": "text"
+        }
+       },
+       "_ar_tasks": [
+        [
+         "shop",
+         [
+          100,
+          101,
+          102
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     "predictions": {
+      "shop": {
+       "value": "zzz",
+       "valid": true,
+       "complete": true,
+       "failure_reason": "invalid_identifier_spelling",
+       "tokens": 2
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": true,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       }
+      ],
+      "predictions": {
+       "shop": {
+        "value": "ZZZ",
+        "valid": true,
+        "complete": true,
+        "identifier_spelling_fallback": true,
+        "identifier_spelling_attempt": {
+         "value": "zzz",
+         "valid": true,
+         "complete": true,
+         "failure_reason": "invalid_identifier_spelling",
+         "tokens": 2
+        },
+        "score_representation": "native_json_scalar_fallback",
+        "tokens": 7,
+        "retry_input_tokens": 3
+       }
+      },
+      "usage": {
+       "state_tokens": 9,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 11,
+       "output_tokens": 7,
+       "passes": 7
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 9,
+      "pass1": [
+       {
+        "name": "shop",
+        "input_length": 8,
+        "tokens": 2,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "identifier_fallback": {
+       "answers": {
+        "shop": {
+         "tokens": 5,
+         "retry_task_len": 0,
+         "prediction": {
+          "value": "ZZZ",
+          "valid": true,
+          "complete": true
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "date_supplement_swallow",
+     "record": {
+      "fields": {
+       "invoice_date": {
+        "type": "date"
+       }
+      },
+      "_date_supplement": {
+       "source_text": "The invoice is dated March 14th, 2025 and shipped April 2nd, 2025.",
+       "names": [
+        "invoice_date"
+       ],
+       "dated": {
+        "_ar_tasks": [
+         [
+          "invoice_date",
+          [
+           100,
+           101,
+           102,
+           103
+          ],
+          null
+         ]
+        ]
+       },
+       "date_eos": 248046
+      }
+     },
+     "predictions": {
+      "invoice_date": {
+       "value": "1999-01-01",
+       "valid": true,
+       "complete": true,
+       "tokens": 3
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": true,
+        "swallowed": true,
+        "error": "date boom",
+        "budget_ms": 600000
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       }
+      ],
+      "predictions": {
+       "invoice_date": {
+        "value": "1999-01-01",
+        "valid": true,
+        "complete": true,
+        "tokens": 3
+       }
+      },
+      "usage": {
+       "state_tokens": 13,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 10,
+       "output_tokens": 3,
+       "passes": 3
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 13,
+      "pass1": [
+       {
+        "name": "invoice_date",
+        "input_length": 10,
+        "tokens": 3,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "date_supplement": {
+       "throw": "date boom"
+      }
+     }
+    },
+    {
+     "name": "date_supplement_unavailable",
+     "record": {
+      "fields": {
+       "invoice_date": {
+        "type": "date"
+       }
+      },
+      "_date_supplement": {
+       "source_text": "The invoice is dated March 14th, 2025 and shipped April 2nd, 2025.",
+       "names": [
+        "invoice_date"
+       ],
+       "dated": {
+        "_ar_tasks": [
+         [
+          "invoice_date",
+          [
+           100,
+           101,
+           102,
+           103
+          ],
+          null
+         ]
+        ]
+       },
+       "date_eos": 248046
+      }
+     },
+     "predictions": {
+      "invoice_date": {
+       "value": "1999-01-01",
+       "valid": true,
+       "complete": true,
+       "tokens": 3
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": true,
+        "swallowed": true,
+        "error": "date-supplement runner is not available",
+        "budget_ms": 600000
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       }
+      ],
+      "predictions": {
+       "invoice_date": {
+        "value": "1999-01-01",
+        "valid": true,
+        "complete": true,
+        "tokens": 3
+       }
+      },
+      "usage": {
+       "state_tokens": 13,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 10,
+       "output_tokens": 3,
+       "passes": 3
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 13,
+      "pass1": [
+       {
+        "name": "invoice_date",
+        "input_length": 10,
+        "tokens": 3,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     }
+    },
+    {
+     "name": "date_supplement_supported",
+     "record": {
+      "fields": {
+       "invoice_date": {
+        "type": "date"
+       }
+      },
+      "_date_supplement": {
+       "source_text": "The invoice is dated March 14th, 2025 and shipped April 2nd, 2025.",
+       "names": [
+        "invoice_date"
+       ],
+       "dated": {
+        "_ar_tasks": [
+         [
+          "invoice_date",
+          [
+           100,
+           101,
+           102,
+           103
+          ],
+          null
+         ]
+        ]
+       },
+       "date_eos": 248046
+      }
+     },
+     "predictions": {
+      "invoice_date": {
+       "value": "2025-03-14",
+       "valid": true,
+       "complete": true,
+       "tokens": 3
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       }
+      ],
+      "predictions": {
+       "invoice_date": {
+        "value": "2025-03-14",
+        "valid": true,
+        "complete": true,
+        "tokens": 3
+       }
+      },
+      "usage": {
+       "state_tokens": 13,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 10,
+       "output_tokens": 3,
+       "passes": 3
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 13,
+      "pass1": [
+       {
+        "name": "invoice_date",
+        "input_length": 10,
+        "tokens": 3,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "date_supplement": {
+       "throw": "must not run"
+      }
+     }
+    },
+    {
+     "name": "receipt_totals_fires",
+     "record": {
+      "fields": {
+       "amount": {
+        "type": "number",
+        "instructions": "Sum of the receipt totals."
+       }
+      },
+      "input": "Subtotal 12.50\nTax 2.00\nTotal 14.50\n\nReceipt 99\nRoom charge 5.00\nTotal 5.00\n",
+      "_receipt_sum_fields": [
+       "amount"
+      ]
+     },
+     "predictions": {
+      "amount": {
+       "value": 99.0,
+       "p_null": 0.5,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "tokens": 10,
+       "valid": true,
+       "complete": true
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": true,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": 600000
+       }
+      ],
+      "predictions": {
+       "amount": {
+        "value": 19.5,
+        "valid": true,
+        "complete": true,
+        "decoder": "source_receipt_block_sum_v1",
+        "span": null,
+        "raw": "19.50",
+        "log_probability": -1.0,
+        "confidence": 0.36787944117144233,
+        "confidence_method": "receipt_block_boolean_joint_sequence_probability",
+        "score_scope": "all_receipt_block_inclusion_decisions",
+        "decision_count": 2,
+        "p_null": 0.5,
+        "p_null_method": "primary_numeric_ar_first_token_null_probability",
+        "source_receipt_operands": [
+         {
+          "span": [
+           30,
+           35
+          ],
+          "printed": "14.50"
+         },
+         {
+          "span": [
+           71,
+           75
+          ],
+          "printed": "5.00"
+         }
+        ],
+        "tokens": 4
+       }
+      },
+      "usage": {
+       "state_tokens": 17,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 26,
+       "output_tokens": 14,
+       "passes": 10
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 17,
+      "pass1": [
+       {
+        "name": "amount",
+        "input_length": 14,
+        "tokens": 10,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "receipt_totals": {
+       "fields": {
+        "amount": {
+         "N2": {
+          "tokens": 2,
+          "task_len": 6,
+          "prediction": {
+           "valid": true,
+           "complete": true,
+           "value": true,
+           "raw": "true",
+           "raw_json": "true",
+           "decoder": "parallel-ar-json-scalar-v1",
+           "tokens": 2,
+           "confidence_method": "ar_sequence_probability",
+           "log_probability": -0.5,
+           "confidence": 0.6065306597126334
+          }
+         },
+         "N5": {
+          "tokens": 2,
+          "task_len": 6,
+          "prediction": {
+           "valid": true,
+           "complete": true,
+           "value": true,
+           "raw": "true",
+           "raw_json": "true",
+           "decoder": "parallel-ar-json-scalar-v1",
+           "tokens": 2,
+           "confidence_method": "ar_sequence_probability",
+           "log_probability": -0.5,
+           "confidence": 0.6065306597126334
+          }
+         }
+        }
+       },
+       "progress": {
+        "tasks": [
+         [
+          "N2",
+          [
+           200,
+           201,
+           202,
+           203,
+           204,
+           205
+          ],
+          null
+         ],
+         [
+          "N5",
+          [
+           200,
+           201,
+           202,
+           203,
+           204,
+           205
+          ],
+          null
+         ]
+        ],
+        "readings": [
+         {
+          "tokens": 2,
+          "value": true,
+          "valid": true,
+          "complete": true
+         },
+         {
+          "tokens": 2,
+          "value": true,
+          "valid": true,
+          "complete": true
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "receipt_partial_progress",
+     "record": {
+      "fields": {
+       "amount": {
+        "type": "number",
+        "instructions": "Sum of the receipt totals."
+       }
+      },
+      "input": "Subtotal 12.50\nTax 2.00\nTotal 14.50\n\nReceipt 99\nRoom charge 5.00\nTotal 5.00\n",
+      "_receipt_sum_fields": [
+       "amount"
+      ]
+     },
+     "predictions": {
+      "amount": {
+       "value": 99.0,
+       "p_null": 0.5,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "tokens": 10,
+       "valid": true,
+       "complete": true
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": true,
+        "swallowed": true,
+        "error": "receipt boom",
+        "budget_ms": 600000
+       }
+      ],
+      "predictions": {
+       "amount": {
+        "value": 99.0,
+        "p_null": 0.5,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 10,
+        "valid": true,
+        "complete": true
+       }
+      },
+      "usage": {
+       "state_tokens": 17,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 20,
+       "output_tokens": 12,
+       "passes": 10
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 17,
+      "pass1": [
+       {
+        "name": "amount",
+        "input_length": 14,
+        "tokens": 10,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "receipt_totals": {
+       "fields": {
+        "amount": {
+         "N2": {
+          "tokens": 2,
+          "task_len": 6,
+          "prediction": {
+           "valid": true,
+           "complete": true,
+           "value": true,
+           "raw": "true",
+           "raw_json": "true",
+           "decoder": "parallel-ar-json-scalar-v1",
+           "tokens": 2,
+           "confidence_method": "ar_sequence_probability",
+           "log_probability": -0.5,
+           "confidence": 0.6065306597126334
+          }
+         },
+         "N5": {
+          "tokens": 2,
+          "task_len": 6,
+          "prediction": {
+           "valid": true,
+           "complete": true,
+           "value": true,
+           "raw": "true",
+           "raw_json": "true",
+           "decoder": "parallel-ar-json-scalar-v1",
+           "tokens": 2,
+           "confidence_method": "ar_sequence_probability",
+           "log_probability": -0.5,
+           "confidence": 0.6065306597126334
+          }
+         }
+        }
+       },
+       "progress": {
+        "tasks": [
+         [
+          "N2",
+          [
+           200,
+           201,
+           202,
+           203,
+           204,
+           205
+          ],
+          null
+         ]
+        ],
+        "readings": [
+         {
+          "tokens": 2,
+          "value": true,
+          "valid": true,
+          "complete": true
+         }
+        ]
+       },
+       "throw": "receipt boom"
+      }
+     }
+    },
+    {
+     "name": "deadline_clamp",
+     "record": {
+      "fields": {
+       "invoice_date": {
+        "type": "date"
+       }
+      },
+      "_date_supplement": {
+       "source_text": "The invoice is dated March 14th, 2025 and shipped April 2nd, 2025.",
+       "names": [
+        "invoice_date"
+       ],
+       "dated": {
+        "_ar_tasks": [
+         [
+          "invoice_date",
+          [
+           100,
+           101,
+           102,
+           103
+          ],
+          null
+         ]
+        ]
+       },
+       "date_eos": 248046
+      }
+     },
+     "predictions": {
+      "invoice_date": {
+       "value": "1999-01-01",
+       "valid": true,
+       "complete": true,
+       "tokens": 3
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      599000
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": true,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": 1000
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       }
+      ],
+      "predictions": {
+       "invoice_date": {
+        "value": "1999-01-01",
+        "valid": true,
+        "complete": true,
+        "tokens": 3
+       }
+      },
+      "usage": {
+       "state_tokens": 13,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 14,
+       "output_tokens": 3,
+       "passes": 3
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 13,
+      "pass1": [
+       {
+        "name": "invoice_date",
+        "input_length": 10,
+        "tokens": 3,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "date_supplement": {
+       "answers": {}
+      }
+     }
+    },
+    {
+     "name": "once_each_order",
+     "record": {
+      "fields": {
+       "invoice_date": {
+        "type": "date"
+       }
+      },
+      "_date_supplement": {
+       "source_text": "The invoice is dated March 14th, 2025 and shipped April 2nd, 2025.",
+       "names": [
+        "invoice_date"
+       ],
+       "dated": {
+        "_ar_tasks": [
+         [
+          "invoice_date",
+          [
+           100,
+           101,
+           102,
+           103
+          ],
+          null
+         ]
+        ]
+       },
+       "date_eos": 248046
+      }
+     },
+     "predictions": {
+      "invoice_date": {
+       "value": "1999-01-01",
+       "valid": true,
+       "complete": true,
+       "tokens": 3
+      }
+     },
+     "start_ms": 0,
+     "clock_ms": [
+      0
+     ],
+     "expected": {
+      "trace": [
+       {
+        "stage": "null_recovery",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "row_omission",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "identifier_fallback",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       },
+       {
+        "stage": "date_supplement",
+        "fired": true,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": 600000
+       },
+       {
+        "stage": "receipt_totals",
+        "fired": false,
+        "swallowed": false,
+        "error": null,
+        "budget_ms": null
+       }
+      ],
+      "predictions": {
+       "invoice_date": {
+        "value": "1999-01-01",
+        "valid": true,
+        "complete": true,
+        "tokens": 3
+       }
+      },
+      "usage": {
+       "state_tokens": 13,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 14,
+       "output_tokens": 3,
+       "passes": 3
+      }
+     },
+     "pass1_seed": {
+      "state_tokens": 13,
+      "pass1": [
+       {
+        "name": "invoice_date",
+        "input_length": 10,
+        "tokens": 3,
+        "retry_input_tokens": 0
+       }
+      ],
+      "has_typed_item": false,
+      "typed_item_length": 0,
+      "fallback": [],
+      "date": [],
+      "receipt": [],
+      "unexecuted_count": 0,
+      "unexecuted_input_sum": 0,
+      "has_media": false,
+      "image_tokens_first_task": 0,
+      "image_tokens_typed_item": 0
+     },
+     "runners": {
+      "date_supplement": {
+       "answers": {}
+      }
+     }
+    }
+   ]
+  },
+  "rejection": {
+   "count": 19,
+   "cases": [
+    {
+     "name": "images_non_array",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": 5
+     },
+     "reject": true,
+     "message": "images must be an array",
+     "source": "embedded.py:128-131 (invalid_image)"
+    },
+    {
+     "name": "images_count_limit",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": [
+       "x",
+       "x",
+       "x",
+       "x",
+       "x"
+      ]
+     },
+     "reject": true,
+     "message": "request exceeds the image count limit",
+     "source": "embedded.py:132-135 (too_many_images)"
+    },
+    {
+     "name": "images_bad_uri",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": [
+       "x"
+      ]
+     },
+     "reject": true,
+     "message": "image must be an embedded base64 data URI",
+     "source": "embedded.py normalize (strict) — mtmd-vision.h error::IMAGE_DATA_URI"
+    },
+    {
+     "name": "images_bad_b64",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": [
+       {
+        "content_type": "image/png",
+        "base64": "###"
+       }
+      ]
+     },
+     "reject": true,
+     "message": "image base64 is malformed",
+     "source": "embedded.py — error::IMAGE_B64"
+    },
+    {
+     "name": "images_fields_not_strings",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": [
+       {
+        "content_type": 5,
+        "base64": "x"
+       }
+      ]
+     },
+     "reject": true,
+     "message": "image fields must be strings",
+     "source": "embedded.py:60-61 — error::IMAGE_STRINGS"
+    },
+    {
+     "name": "images_rotation_domain",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": [
+       {
+        "content_type": "image/png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC",
+        "rotation": 45
+       }
+      ]
+     },
+     "reject": true,
+     "message": "rotation must be 0, 90, 180 or 270 clockwise degrees",
+     "source": "api.py:62-66 — error::IMAGE_ROTATION"
+    },
+    {
+     "name": "images_keys_extra",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": [
+       {
+        "content_type": "image/png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC",
+        "extra": 1
+       }
+      ]
+     },
+     "reject": true,
+     "message": "image object has invalid fields",
+     "source": "embedded.py:59 — error::IMAGE_FIELDS"
+    },
+    {
+     "name": "images_ctype",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": [
+       {
+        "content_type": "image/tiff",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"
+       }
+      ]
+     },
+     "reject": true,
+     "message": "image content type is not supported",
+     "source": "embedded.py — error::IMAGE_CTYPE"
+    },
+    {
+     "name": "documents_non_array",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "documents": 5
+     },
+     "reject": true,
+     "message": "Input should be a valid tuple",
+     "source": "pydantic 2.14.1 tuple_type (probed verbatim)"
+    },
+    {
+     "name": "documents_count_limit",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "documents": [
+       {
+        "content_type": "application/pdf",
+        "base64": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZz4+ZW5kb2JqCnRyYWlsZXI8PC9Sb290IDEgMCBSPj4KJSVFT0YK"
+       },
+       {
+        "content_type": "application/pdf",
+        "base64": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZz4+ZW5kb2JqCnRyYWlsZXI8PC9Sb290IDEgMCBSPj4KJSVFT0YK"
+       },
+       {
+        "content_type": "application/pdf",
+        "base64": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZz4+ZW5kb2JqCnRyYWlsZXI8PC9Sb290IDEgMCBSPj4KJSVFT0YK"
+       },
+       {
+        "content_type": "application/pdf",
+        "base64": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZz4+ZW5kb2JqCnRyYWlsZXI8PC9Sb290IDEgMCBSPj4KJSVFT0YK"
+       },
+       {
+        "content_type": "application/pdf",
+        "base64": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZz4+ZW5kb2JqCnRyYWlsZXI8PC9Sb290IDEgMCBSPj4KJSVFT0YK"
+       }
+      ]
+     },
+     "reject": true,
+     "message": "Tuple should have at most 4 items after validation, not 5",
+     "source": "pydantic 2.14.1 too_long (probed verbatim)"
+    },
+    {
+     "name": "documents_bad_uri",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "documents": [
+       "x"
+      ]
+     },
+     "reject": true,
+     "message": "document must be an embedded PDF data URI",
+     "source": "documents.py:31 — error::DOCUMENT_DATA_URI"
+    },
+    {
+     "name": "documents_ctype",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "documents": [
+       {
+        "content_type": "image/png",
+        "base64": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZz4+ZW5kb2JqCnRyYWlsZXI8PC9Sb290IDEgMCBSPj4KJSVFT0YK"
+       }
+      ]
+     },
+     "reject": true,
+     "message": "document content type must be application/pdf",
+     "source": "documents.py:41-44 — error::DOCUMENT_CTYPE"
+    },
+    {
+     "name": "documents_base64_not_string",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "documents": [
+       {
+        "content_type": "application/pdf",
+        "base64": 5
+       }
+      ]
+     },
+     "reject": true,
+     "message": "document content type must be application/pdf",
+     "source": "documents.py:41-44 (the isinstance branch folds into DOCUMENT_CTYPE)"
+    },
+    {
+     "name": "state_blank_no_media",
+     "body": {
+      "state": "  ",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      }
+     },
+     "reject": true,
+     "message": "state must be non-empty when no images are sent",
+     "source": "api.py:140-142 (empty_state)"
+    },
+    {
+     "name": "images_valid_object",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": [
+       {
+        "content_type": "image/png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"
+       }
+      ]
+     },
+     "reject": false,
+     "source": "validate_image on a minimal 1x1 PNG"
+    },
+    {
+     "name": "images_valid_uri",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": [
+       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"
+      ]
+     },
+     "reject": false,
+     "source": "str branch: the strict data-URI form"
+    },
+    {
+     "name": "documents_valid",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "documents": [
+       {
+        "content_type": "application/pdf",
+        "base64": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZz4+ZW5kb2JqCnRyYWlsZXI8PC9Sb290IDEgMCBSPj4KJSVFT0YK"
+       }
+      ]
+     },
+     "reject": false,
+     "source": "validate_document on a minimal %PDF- body"
+    },
+    {
+     "name": "state_empty_with_media",
+     "body": {
+      "state": "",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": [
+       {
+        "content_type": "image/png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"
+       }
+      ]
+     },
+     "reject": false,
+     "source": "api.py:140-142: media satisfies the state rule at the boundary"
+    },
+    {
+     "name": "rotation_explicit",
+     "body": {
+      "state": "text",
+      "fields": {
+       "a": {
+        "type": "date"
+       }
+      },
+      "images": [
+       {
+        "content_type": "image/png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC",
+        "rotation": 90
+       }
+      ]
+     },
+     "reject": false,
+     "source": "api.py:52-70: the popped rotation is in the domain"
+    }
+   ]
+  }
+ },
+ "provenance": {
+  "generator": "tests/heuristics/gen_server_executor.py",
+  "generator_sha256": "26cdd65a8380ca4b0788757fcd862ea5f160f1fc04a82bceaa1d38015f13ee1d",
+  "generated_utc": "2026-12-16T11:02:58+00:00",
+  "oracle": {
+   "python": "3.10.13",
+   "platform": "Linux-6.12.121+deb13-amd64-x86_64-with-glibc2.41"
+  },
+  "reference_sha256": {
+   "backend.py": "48df6bed44c5fb31334ca1b1375d9a21015023658c78090cdf7de7373d0d6977",
+   "batch_completion.py": "16c3e75ee819c67eef7d8255e043ca82266a07d283d0af2242b9c2c81a222d4a",
+   "row_omission.py": "cff1279caf75c58b2cf2e59be2ded8567218eed581541ca3d915c6875e4800e9",
+   "receipt_totals.py": "a776fa454f96cac24b1ecebcb79048a4d1863c7878c6d2493aba131f2b0efdc2",
+   "identifier_spelling.py": "d6d13af999021740e164eaa6fe751fffbd6993b03936590b0158361cd689378e",
+   "source_dates.py": "9a89975b5875cba3d690a3d20b3028ccfb7fde5f5a6b8ac84bda5d2c89643d3c",
+   "schema.py": "ba7711325c54e3cade0d671db3d7a13a91a4c6ab19d272aa1d1f5c9a6d194149",
+   "embedded.py": "096f097e861d17b873f018d71ee026a504b447eb8d4e377dd666e891e38b4b0e",
+   "documents.py": "58c9437b67292bbc5742970e8ca8ebd172acfacbfb1baac09bbaeb27a650adfa",
+   "ar.py": "67e1562c186b96f4cdd7e022eef07fd7391180cf9d70378c8babceeb3cc765c7",
+   "__init__.py": "bfd671e97cfb610bea6b961889b93f6bf40c656fdbe715793e4731ed760eba4a",
+   "image_rows.py": "257f94e246b1d7377ff17bfdaa5ada6f24f684aac14519fbf5d7065600bcddd6",
+   "receipt_hybrid_inventory.py": "d879d28b4e4c3e0e5f1e33af331d61a5b180338424d1915dd33a96387413cede",
+   "native.py": "c652acdf043397533b2044e154ee8810811507d0875e5893214fef5d81fc98e4",
+   "settings.py": "12dd985d9e68ffca7e59260632ef96ea85817e833312720092fb3206f81f6e77"
+  },
+  "notes": "pure reference modules are called as oracle; backend.py is mirrored with line citations (not importable: LiteralString needs py>=3.11); pydantic-native gate messages probed on 2.14.1 (see the rejection section sources)"
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "fixture": "boundary/cases/accept-combined-exact-8mib",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py"
+  ],
+  "ground_truth": {
+    "merchant": "Fresh & Co Grocers",
+    "total": 7.45
+  },
+  "basis": "Both images are the case-01 receipt padded to 4 MiB; visible content unchanged.",
+  "note": "Combined decoded size == 2 x 4 MiB == MAX_IMAGES_BYTES passes: the aggregate limit rejects only > 8 MiB."
+}

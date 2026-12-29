@@ -1,0 +1,43 @@
+{
+  "state": "Ferry manifest, port of Kinsale, sailing 2026-12-11.\nVEHICLE        CLASS      WEIGHT_KG  FEE_EUR\nCar            standard    1450      32.00\nVan            standard    2300      48.50\nMotorcycle     light        260      18.00\nBus            heavy       11800     95.00\nFees total 193.50 EUR.\n",
+  "fields": {
+    "sailing": {
+      "type": "date",
+      "instructions": "The sailing date."
+    },
+    "vehicles": {
+      "type": "list",
+      "items": {
+        "type": "object",
+        "properties": {
+          "vehicle": {
+            "type": "text"
+          },
+          "klass": {
+            "type": "text"
+          },
+          "weight_kg": {
+            "type": "number",
+            "integer": true
+          },
+          "fee": {
+            "type": "number",
+            "decimals": 2
+          }
+        }
+      },
+      "max_items": 6,
+      "instructions": "Every manifest row, in printed order."
+    },
+    "fee_total": {
+      "type": "compute",
+      "decimals": 2,
+      "instructions": "The sum of the fee column."
+    },
+    "heaviest": {
+      "type": "number",
+      "integer": true,
+      "instructions": "The largest printed weight."
+    }
+  }
+}

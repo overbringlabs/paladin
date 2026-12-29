@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-remote-url",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\nimages.0\n  image must be an embedded base64 data URI [type=invalid_image, input_value='https://example.com/receipt.png', input_type=str]"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "invalid_image",
+  "error_message": "image must be an embedded base64 data URI"
+ },
+ "hashes": {
+  "request_file_sha256": "d3cf423d54d54642f737b0d2796732005963356a5c55d0f501d2d08994b9ba55",
+  "expanded_request_sha256": "5875a6268b4c17fd4b6b5f1f3fd736ae1f0166d5b5285e4470ed68c0936ccd28"
+ }
+}

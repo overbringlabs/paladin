@@ -1,0 +1,179 @@
+{
+ "fixture": "receipts/case-06-table",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "merchant": {
+    "type": "text",
+    "value": "Ironside Hardware",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "\"Ironside Hardware\"",
+    "span": null,
+    "p_null": 1.9203794274283286e-08,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9803677669370094,
+    "log_probability": -0.019827505329885753,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "date": {
+    "type": "date",
+    "value": "2026-12-08",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 13,
+    "raw": "\"2026-12-08\"",
+    "span": null,
+    "p_null": 7.582531502794546e-10,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.999836343952502,
+    "log_probability": -0.0001636694406101924,
+    "confidence_method": "ar_sequence_probability",
+    "printed_value": "2026-12-08",
+    "normalization_method": "printed_temporal_v1"
+   },
+   "rows": {
+    "type": "list",
+    "value": [
+     {
+      "item": "Nails, 60mm box",
+      "qty": 50,
+      "unit_price": 0.1,
+      "amount": 5.0
+     },
+     {
+      "item": "Hinges, pair",
+      "qty": 12,
+      "unit_price": 1.25,
+      "amount": 15.0
+     },
+     {
+      "item": "Screws, pack 100",
+      "qty": 200,
+      "unit_price": 0.02,
+      "amount": 4.0
+     },
+     {
+      "item": "Tape, 48m",
+      "qty": 6,
+      "unit_price": 2.1,
+      "amount": 12.6
+     }
+    ],
+    "confidences": [
+     0.9202691284154959,
+     0.867348674156979,
+     0.8565508930818669,
+     0.8442901021675121
+    ],
+    "confidence": 0.5772353569580184,
+    "valid": true,
+    "complete": true,
+    "p_null": 0.001145756808937336,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     0.001145756808937336,
+     0.0010085371926712098,
+     6.512325708880656e-05,
+     4.505388549891623e-05
+    ],
+    "log_probability": -0.5495051979674699,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "subtotal": {
+    "type": "number",
+    "value": 36.6,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "36.6",
+    "span": null,
+    "p_null": 9.697646855604424e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9962834186263113,
+    "log_probability": -0.003723505022435347,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "discount": {
+    "type": "number",
+    "value": 1.6,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 4,
+    "raw": "1.6",
+    "span": null,
+    "p_null": 7.594491318590953e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9524415416334058,
+    "log_probability": -0.048726547477940585,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "total": {
+    "type": "number",
+    "value": 35.0,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 3,
+    "raw": "35",
+    "span": null,
+    "p_null": 4.34979130259431e-06,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9179452113636678,
+    "log_probability": -0.0856175727531081,
+    "confidence_method": "ar_sequence_probability"
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 6,
+   "image_tokens": 384,
+   "schema_tokens": 2623,
+   "input_tokens": 7303,
+   "output_tokens": 195,
+   "passes": 42
+  }
+ },
+ "error": null,
+ "wall_seconds": 10.09,
+ "usage": {
+  "state_tokens": 6,
+  "image_tokens": 384,
+  "schema_tokens": 2623,
+  "input_tokens": 7303,
+  "output_tokens": 195,
+  "passes": 42
+ },
+ "shim": {
+  "native": 110,
+  "fallback": 10416,
+  "fallback_shapes": {
+   "(4096, 8192)": 1344,
+   "(4096, 4096)": 2352,
+   "(4096, 32)": 2016,
+   "(4096, 12288)": 2688,
+   "(12288, 4096)": 1344,
+   "(4096, 1024)": 672
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "2626cdf3c0cee20217d12acf7d9b7daad32043a256fe6c499e3b93a7047d945d",
+  "expanded_request_sha256": "01ff26cb05a4dfb552efecfc32593b39de620468a00e98bf6a559675a3ee25c4"
+ }
+}

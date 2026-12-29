@@ -1,0 +1,12 @@
+{
+  "state": "text",
+  "fields": {
+    "total": {"type": "compute", "decimals": 2},
+    "delta": {"type": "compute"},
+    "term": {"type": "duration", "unit": "days", "integer": true},
+    "start": {"type": "datetime"},
+    "none": {"type": "time"},
+    "days": {"type": "list", "items": "date", "max_items": 2},
+    "users": {"type": "estimate", "min": 0, "max": 256}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "fixture": "receipts/case-04-fuel",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "merchant": "RoadFuel Station 12",
+    "date": "2026-12-11",
+    "time": "19:48:00",
+    "volume_litres": 38.2,
+    "price_per_litre": 1.65,
+    "total": 63.03,
+    "payment_method": "card"
+  },
+  "basis": "ground_truth entries are the render parameters of image.* : generators/gen_receipts.py drew exactly these strings and numbers. The oracle (deferred) compares paladin and reference outputs to these.",
+  "image": {
+    "file": "image.webp",
+    "format": "image/webp",
+    "width": 760,
+    "height": 460,
+    "bytes": 6934
+  }
+}

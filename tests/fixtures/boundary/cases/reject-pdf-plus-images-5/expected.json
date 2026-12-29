@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-pdf-plus-images-5",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "PDF pages and images together must not exceed 4"
+  },
+  "contract_sources": [
+    "clairic_runtime/documents.py"
+  ],
+  "note": "2 pages + 3 images = 5 > MAX_IMAGES."
+}

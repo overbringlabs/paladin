@@ -1,0 +1,14 @@
+{
+  "state": "Read the attached document.",
+  "documents": [
+    {
+      "content_type": "application/pdf",
+      "$file": "payloads/pdf-over-4mib.pdf"
+    }
+  ],
+  "fields": {
+    "first_line": {
+      "type": "text"
+    }
+  }
+}

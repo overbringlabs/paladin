@@ -1,0 +1,30 @@
+{
+  "state": "text",
+  "documents": [
+    {
+      "content_type": "application/pdf",
+      "$file": "payloads/pdf-1p.pdf"
+    },
+    {
+      "content_type": "application/pdf",
+      "$file": "payloads/pdf-1p.pdf"
+    },
+    {
+      "content_type": "application/pdf",
+      "$file": "payloads/pdf-1p.pdf"
+    },
+    {
+      "content_type": "application/pdf",
+      "$file": "payloads/pdf-1p.pdf"
+    },
+    {
+      "content_type": "application/pdf",
+      "$file": "payloads/pdf-1p.pdf"
+    }
+  ],
+  "fields": {
+    "first_line": {
+      "type": "text"
+    }
+  }
+}

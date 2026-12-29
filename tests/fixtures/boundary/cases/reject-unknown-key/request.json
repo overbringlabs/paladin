@@ -1,0 +1,9 @@
+{
+  "state": "text",
+  "fields": {
+    "amount": {
+      "type": "number",
+      "decimal": 2
+    }
+  }
+}

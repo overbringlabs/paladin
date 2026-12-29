@@ -1,0 +1,8388 @@
+{
+ "meta": {
+  "module": "ar_schema",
+  "reference": "/tmp/clairic-ref/clairic_runtime/ar.py",
+  "reference_sha256": "67e1562c186b96f4cdd7e022eef07fd7391180cf9d70378c8babceeb3cc765c7",
+  "image_rows_sha256": "257f94e246b1d7377ff17bfdaa5ada6f24f684aac14519fbf5d7065600bcddd6",
+  "schema_sha256": "ba7711325c54e3cade0d671db3d7a13a91a4c6ab19d272aa1d1f5c9a6d194149",
+  "domain": "specs are JSON objects; missing type/properties/enum payload and non-object specs raise upstream (KeyError/AttributeError) and are out of domain; max_items validation is the contract layer's job (contracts.py:101-106), schema() performs no validation - pinned by max_items 0/32/50 inventory cases",
+  "fuzz_seed": 20261215,
+  "python": "3.10.13",
+  "generated": "2026-12-15",
+  "generator": "tests/heuristics/gen_ar_schema.py",
+  "consumer": "tests/test-ar-schema.cpp"
+ },
+ "sections": {
+  "schema": [
+   {
+    "spec": {
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": false
+    },
+    "expected": {
+     "type": "string"
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": 0
+    },
+    "expected": {
+     "type": "string"
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": null
+    },
+    "expected": {
+     "type": "string"
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": "yes"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "minLength": 1,
+     "maxLength": 40
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 1,
+     "maxLength": 40
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "pattern": "^[A-Z]+$"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[A-Z]+$"
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "enum": [
+      "a",
+      "b",
+      null
+     ]
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "a",
+      "b",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "integer": true
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "integer": 0
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": true
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": 2
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 100
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10,
+     "enum": [
+      1,
+      2
+     ]
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10,
+     "enum": [
+      1,
+      2
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": false,
+     "integer": true,
+     "minimum": -1
+    },
+    "expected": {
+     "type": "integer",
+     "minimum": -1
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean"
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "nullable": false
+    },
+    "expected": {
+     "type": "boolean"
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "nullable": 0
+    },
+    "expected": {
+     "type": "boolean"
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "a",
+      "b"
+     ]
+    },
+    "expected": {
+     "enum": [
+      "a",
+      "b",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "a",
+      null
+     ]
+    },
+    "expected": {
+     "enum": [
+      "a",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      null
+     ]
+    },
+    "expected": {
+     "enum": [
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "a",
+      "b"
+     ],
+     "nullable": false
+    },
+    "expected": {
+     "enum": [
+      "a",
+      "b"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "a"
+     ],
+     "nullable": 0
+    },
+    "expected": {
+     "enum": [
+      "a"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      1,
+      true,
+      "1"
+     ]
+    },
+    "expected": {
+     "enum": [
+      1,
+      true,
+      "1",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "date"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "items": {
+      "type": "text"
+     }
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "weird-unknown"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "integer": true
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "nullable": false,
+     "properties": {
+      "zebra": {
+       "type": "text"
+      },
+      "alpha": {
+       "type": "number"
+      }
+     }
+    },
+    "expected": {
+     "type": "object",
+     "properties": {
+      "zebra": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "alpha": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "zebra",
+      "alpha"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "inner": {
+       "type": "object",
+       "properties": {
+        "x": {
+         "type": "text"
+        },
+        "y": {
+         "type": "boolean",
+         "nullable": false
+        }
+       },
+       "nullable": false
+      },
+      "s": {
+       "type": "text",
+       "minLength": 2
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "inner": {
+       "type": "object",
+       "properties": {
+        "x": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "y": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "x",
+        "y"
+       ],
+       "additionalProperties": false
+      },
+      "s": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "minLength": 2
+      }
+     },
+     "required": [
+      "inner",
+      "s"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "inv": {
+       "_image_row_inventory": true,
+       "max_items": 5
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "inv": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 6,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "inv"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "nullable": null,
+     "properties": {
+      "a": {
+       "_image_row_inventory": false,
+       "type": "text"
+      }
+     }
+    },
+    "expected": {
+     "type": "object",
+     "properties": {
+      "a": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "a"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 0
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 1,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 50
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 51,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 32
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "type": "object",
+     "properties": {
+      "x": {
+       "type": "text"
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": false,
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": null,
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": 0,
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": "yes",
+     "max_items": 3
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "fuzz_schema": [
+   {
+    "spec": {
+     "type": "weird",
+     "nullable": "yes",
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "minimum": 0,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 9
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 10,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "pattern": "^[a-z]+$",
+     "minimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_33": {
+       "_image_row_inventory": true
+      },
+      "k1": {
+       "type": "object",
+       "properties": {
+        "k0": {
+         "type": "list",
+         "nullable": true,
+         "maxLength": 45,
+         "minimum": 1.5
+        },
+        "k1": {
+         "_image_row_inventory": true,
+         "max_items": 42,
+         "type": "object"
+        }
+       },
+       "nullable": false
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_33": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 33,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "k1": {
+       "type": "object",
+       "properties": {
+        "k0": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 1.5
+        },
+        "k1": {
+         "type": [
+          "array",
+          "null"
+         ],
+         "minItems": 1,
+         "maxItems": 43,
+         "items": {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "label"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "k0",
+        "k1"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "field_33",
+      "k1"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": false,
+     "minimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      null,
+      "a"
+     ],
+     "nullable": "yes",
+     "maxLength": 7,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "enum": [
+      null,
+      "a"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "integer": 0,
+     "minLength": 2,
+     "maximum": 5,
+     "enum": [
+      "y",
+      null
+     ]
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "maximum": 5,
+     "enum": [
+      "y",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 32,
+     "type": "text",
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "boolean",
+       "nullable": true,
+       "integer": 2,
+       "maxLength": 49,
+       "exclusiveMinimum": 0
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "k0"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": null,
+     "minLength": 0,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "integer": 0,
+     "maxLength": 31
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": false,
+     "integer": true,
+     "maximum": 5,
+     "enum": [
+      "x"
+     ]
+    },
+    "expected": {
+     "type": "integer",
+     "maximum": 5,
+     "enum": [
+      "x"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "integer": true,
+     "maxLength": 18,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "minLength": 0,
+     "maxLength": 22
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_77": {
+       "type": "text",
+       "nullable": true,
+       "integer": true,
+       "maxLength": 7,
+       "exclusiveMaximum": 10
+      },
+      "field_20": {
+       "type": "object",
+       "properties": {
+        "field_85": {
+         "type": "list",
+         "nullable": null,
+         "maxLength": 37,
+         "enum": [
+          "y",
+          "x"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_77": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 7
+      },
+      "field_20": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "properties": {
+        "field_85": {
+         "type": "number",
+         "enum": [
+          "y",
+          "x"
+         ]
+        }
+       },
+       "required": [
+        "field_85"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "field_77",
+      "field_20"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "nullable": true,
+     "integer": 0,
+     "maxLength": 17,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "integer": true
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": "yes",
+     "enum": [
+      "y",
+      null
+     ]
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "enum": [
+      "y",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "minimum": -5
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": -5
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": false,
+     "maxLength": 16,
+     "minimum": 0
+    },
+    "expected": {
+     "type": "string",
+     "maxLength": 16
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[a-z]+$"
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "integer": 1,
+     "minLength": 5,
+     "maxLength": 20,
+     "enum": [
+      "y"
+     ]
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "enum": [
+      "y"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_97": {
+       "type": "date",
+       "integer": false,
+       "pattern": "^[a-z]+$"
+      },
+      "field_47": {
+       "type": "estimate",
+       "nullable": 0,
+       "minLength": 4
+      }
+     },
+     "nullable": false
+    },
+    "expected": {
+     "type": "object",
+     "properties": {
+      "field_97": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "field_47": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "field_97",
+      "field_47"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_81": {
+       "type": "weird",
+       "nullable": 0
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_81": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "field_81"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": 0,
+     "minLength": 2,
+     "minimum": 1.5
+    },
+    "expected": {
+     "type": "number",
+     "minimum": 1.5
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": null,
+     "maximum": 5,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": "number",
+     "maximum": 5,
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": true,
+     "integer": 0,
+     "minimum": 1.5,
+     "maximum": 10.5
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 1.5,
+     "maximum": 10.5
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {},
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": 2
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "maxLength": 5,
+     "enum": [
+      "x"
+     ]
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": true,
+     "integer": false,
+     "minLength": 5,
+     "maxLength": 19,
+     "enum": [
+      "y",
+      null
+     ]
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "enum": [
+      "y",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": true,
+     "pattern": "^[a-z]+$",
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_99": {
+       "type": "date",
+       "nullable": false,
+       "integer": false,
+       "pattern": "^[a-z]+$",
+       "maximum": 5
+      },
+      "field_93": {
+       "type": "object",
+       "properties": {
+        "k0": {
+         "type": "estimate",
+         "minLength": 2,
+         "pattern": "^[a-z]+$"
+        },
+        "k1": {
+         "_image_row_inventory": true,
+         "max_items": 12,
+         "type": "object",
+         "nullable": false
+        },
+        "k2": {
+         "type": "estimate",
+         "integer": 0,
+         "exclusiveMinimum": 0
+        }
+       }
+      }
+     },
+     "nullable": false
+    },
+    "expected": {
+     "type": "object",
+     "properties": {
+      "field_99": {
+       "type": "number",
+       "maximum": 5
+      },
+      "field_93": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "properties": {
+        "k0": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "k1": {
+         "type": [
+          "array",
+          "null"
+         ],
+         "minItems": 1,
+         "maxItems": 13,
+         "items": {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "label"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "k2": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "exclusiveMinimum": 0
+        }
+       },
+       "required": [
+        "k0",
+        "k1",
+        "k2"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "field_99",
+      "field_93"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": 0,
+     "integer": 2,
+     "maxLength": 10
+    },
+    "expected": {
+     "type": "integer"
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 32
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 50
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 51,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "integer": 2,
+     "minLength": 4
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": true,
+     "maxLength": 46,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "b"
+     ],
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "enum": [
+      "b",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 2
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "nullable": "yes"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": 0,
+     "integer": 0
+    },
+    "expected": {
+     "type": "number"
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "integer": 1,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 9,
+     "type": "object",
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 10,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 11,
+     "type": "object"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_93": {
+       "type": "weird",
+       "pattern": "^[a-z]+$"
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_93": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "field_93"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "a"
+     ],
+     "minLength": 5,
+     "maximum": 5
+    },
+    "expected": {
+     "enum": [
+      "a",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "nullable": true,
+     "minLength": 5,
+     "maxLength": 29
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "b"
+     ],
+     "nullable": "yes",
+     "minimum": -5,
+     "maximum": 10.5,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "enum": [
+      "b",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 20
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 21,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "maxLength": 21,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": "yes"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": 1,
+     "minLength": 3,
+     "maxLength": 23
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "minLength": 3,
+     "pattern": "^[a-z]+$",
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 3,
+     "pattern": "^[a-z]+$"
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "integer": true,
+     "pattern": "^[a-z]+$",
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "integer": 2,
+     "minimum": 0,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "nullable": "yes",
+     "integer": true
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      true
+     ],
+     "nullable": "yes",
+     "minLength": 5,
+     "maxLength": 27
+    },
+    "expected": {
+     "enum": [
+      true,
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "object",
+       "properties": {}
+      },
+      "field_38": {
+       "type": "weird",
+       "pattern": "^[a-z]+$",
+       "maximum": 5,
+       "exclusiveMaximum": 10
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "field_38": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "maximum": 5,
+       "exclusiveMaximum": 10
+      }
+     },
+     "required": [
+      "k0",
+      "field_38"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "nullable": null,
+     "minLength": 5,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": "number",
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": 0,
+     "integer": 1,
+     "minLength": 0,
+     "minimum": 1.5
+    },
+    "expected": {
+     "type": "integer",
+     "minimum": 1.5
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": true,
+     "integer": true,
+     "minLength": 0,
+     "maxLength": 33
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": false,
+     "minLength": 0,
+     "minimum": 0
+    },
+    "expected": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": "yes",
+     "integer": false
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": true,
+     "exclusiveMaximum": 10,
+     "enum": [
+      "y",
+      "x"
+     ]
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "exclusiveMaximum": 10,
+     "enum": [
+      "y",
+      "x"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "nullable": "yes",
+     "maxLength": 49,
+     "minimum": -5,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": -5,
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": "yes",
+     "maxLength": 50,
+     "pattern": "^[a-z]+$",
+     "enum": [
+      "x"
+     ]
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "enum": [
+      "x"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": null,
+     "minLength": 4,
+     "pattern": "^[a-z]+$",
+     "maximum": 5,
+     "enum": [
+      null,
+      "x"
+     ]
+    },
+    "expected": {
+     "type": "number",
+     "maximum": 5,
+     "enum": [
+      null,
+      "x"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "integer": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": true,
+     "minLength": 2
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 13,
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 14,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "integer": 0,
+     "maximum": 5
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_83": {
+       "type": "date",
+       "nullable": true,
+       "minLength": 2,
+       "minimum": -5,
+       "exclusiveMinimum": 0
+      },
+      "k1": {
+       "type": "enum",
+       "enum": [
+        1
+       ],
+       "exclusiveMaximum": 10
+      },
+      "k2": {
+       "type": "object",
+       "properties": {
+        "field_78": {
+         "type": "number",
+         "integer": 2,
+         "minLength": 4,
+         "maxLength": 14,
+         "pattern": "^[a-z]+$",
+         "minimum": 0,
+         "exclusiveMinimum": 0
+        },
+        "k1": {
+         "type": "boolean",
+         "maxLength": 49,
+         "pattern": "^[a-z]+$"
+        },
+        "k2": {
+         "type": "date",
+         "nullable": "yes",
+         "minLength": 3,
+         "maximum": 10.5
+        }
+       },
+       "nullable": true
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_83": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": -5,
+       "exclusiveMinimum": 0
+      },
+      "k1": {
+       "enum": [
+        1,
+        null
+       ]
+      },
+      "k2": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "properties": {
+        "field_78": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "minimum": 0,
+         "exclusiveMinimum": 0
+        },
+        "k1": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "k2": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "maximum": 10.5
+        }
+       },
+       "required": [
+        "field_78",
+        "k1",
+        "k2"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "field_83",
+      "k1",
+      "k2"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "date",
+       "integer": 2
+      },
+      "k1": {
+       "type": "estimate",
+       "maxLength": 7,
+       "exclusiveMinimum": 0
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "k1": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "exclusiveMinimum": 0
+      }
+     },
+     "required": [
+      "k0",
+      "k1"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": null
+    },
+    "expected": {
+     "type": "number"
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": true,
+     "maxLength": 38,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": 0,
+     "integer": 2,
+     "minLength": 2,
+     "minimum": 0
+    },
+    "expected": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "maxLength": 20,
+     "minimum": -5,
+     "enum": [
+      null
+     ]
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": -5,
+     "enum": [
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "nullable": null,
+     "integer": 2
+    },
+    "expected": {
+     "type": "integer"
+    }
+   },
+   {
+    "spec": {
+     "type": "date"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "b",
+      "c",
+      "a"
+     ],
+     "nullable": "yes",
+     "integer": 0,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "enum": [
+      "b",
+      "c",
+      "a",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "date"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "minLength": 3,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "type": "text",
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "text",
+       "maxLength": 12
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 12
+      }
+     },
+     "required": [
+      "k0"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": true,
+     "integer": true,
+     "pattern": "^[a-z]+$",
+     "enum": [
+      "y"
+     ]
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[a-z]+$",
+     "enum": [
+      "y"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": 0,
+     "pattern": "^[a-z]+$",
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": "string",
+     "pattern": "^[a-z]+$"
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "boolean",
+       "nullable": null,
+       "integer": false,
+       "maxLength": 21,
+       "exclusiveMaximum": 10,
+       "enum": [
+        "x",
+        null
+       ]
+      },
+      "k1": {
+       "_image_row_inventory": true
+      },
+      "k2": {
+       "type": "enum",
+       "enum": [
+        "a",
+        1
+       ],
+       "minLength": 1,
+       "maxLength": 26,
+       "maximum": 5
+      }
+     },
+     "nullable": false
+    },
+    "expected": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "boolean"
+      },
+      "k1": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 33,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "k2": {
+       "enum": [
+        "a",
+        1,
+        null
+       ]
+      }
+     },
+     "required": [
+      "k0",
+      "k1",
+      "k2"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "maximum": 5
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      null,
+      "c"
+     ],
+     "nullable": true,
+     "integer": 1,
+     "minLength": 4,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "enum": [
+      null,
+      "c"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": 0,
+     "integer": 1
+    },
+    "expected": {
+     "type": "integer"
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": "yes",
+     "integer": false,
+     "minLength": 0,
+     "pattern": "^[a-z]+$",
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "estimate",
+       "nullable": 0,
+       "minimum": 0,
+       "exclusiveMaximum": 10
+      }
+     },
+     "nullable": false
+    },
+    "expected": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "number",
+       "minimum": 0,
+       "exclusiveMaximum": 10
+      }
+     },
+     "required": [
+      "k0"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 7
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "integer": 0,
+     "maxLength": 27
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": true,
+     "integer": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "integer": false,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 25,
+     "type": "object"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 26,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 6
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 7,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "nullable": null,
+     "minimum": 0
+    },
+    "expected": {
+     "type": "boolean"
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 15
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 16,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      1,
+      "a",
+      true
+     ],
+     "nullable": 0,
+     "integer": 2,
+     "minLength": 0,
+     "maxLength": 32
+    },
+    "expected": {
+     "enum": [
+      1,
+      "a",
+      true
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "a",
+      1,
+      "b"
+     ],
+     "nullable": 0,
+     "minLength": 4,
+     "minimum": 1.5,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "enum": [
+      "a",
+      1,
+      "b"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 12
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 13,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": "number",
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "minLength": 2
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_34": {
+       "type": "boolean",
+       "integer": 2,
+       "minLength": 0,
+       "maxLength": 9
+      }
+     },
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_34": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "field_34"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": null,
+     "minLength": 4
+    },
+    "expected": {
+     "type": "string",
+     "minLength": 4
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_43": {
+       "type": "estimate",
+       "nullable": 0,
+       "enum": [
+        "y",
+        "x"
+       ]
+      },
+      "field_20": {
+       "type": "estimate",
+       "maxLength": 33
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_43": {
+       "type": "number",
+       "enum": [
+        "y",
+        "x"
+       ]
+      },
+      "field_20": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "field_43",
+      "field_20"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "integer": false,
+     "minLength": 0,
+     "exclusiveMinimum": 0,
+     "enum": [
+      "x"
+     ]
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      true
+     ],
+     "pattern": "^[a-z]+$",
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "enum": [
+      true,
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "weird"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_50": {
+       "type": "boolean",
+       "nullable": null,
+       "maxLength": 26,
+       "exclusiveMinimum": 0
+      },
+      "k1": {
+       "type": "list",
+       "minLength": 5,
+       "pattern": "^[a-z]+$",
+       "exclusiveMinimum": 0,
+       "exclusiveMaximum": 10
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_50": {
+       "type": "boolean"
+      },
+      "k1": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "exclusiveMinimum": 0,
+       "exclusiveMaximum": 10
+      }
+     },
+     "required": [
+      "field_50",
+      "k1"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 34
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 35,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 56,
+     "type": "object"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 57,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "boolean",
+       "maximum": 10.5,
+       "exclusiveMaximum": 10
+      }
+     },
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "k0"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_64": {
+       "type": "text",
+       "nullable": "yes",
+       "integer": true,
+       "maxLength": 30
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_64": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 30
+      }
+     },
+     "required": [
+      "field_64"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 50,
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 51,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": 0,
+     "integer": 1,
+     "maxLength": 34,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": "integer",
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "minimum": -5
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": 0,
+     "maxLength": 39,
+     "minimum": 0,
+     "maximum": 10.5
+    },
+    "expected": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10.5
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "b"
+     ],
+     "nullable": null,
+     "integer": false,
+     "minLength": 5,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "enum": [
+      "b"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": true,
+     "minLength": 5
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_24": {
+       "type": "number",
+       "maxLength": 8
+      },
+      "field_91": {
+       "type": "date",
+       "nullable": 0,
+       "integer": true,
+       "minLength": 4
+      }
+     },
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_24": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "field_91": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "field_24",
+      "field_91"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "integer": 0,
+     "enum": [
+      "y",
+      null
+     ]
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "enum": [
+      "y",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "minimum": 0
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": false,
+     "minimum": 0,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": "string"
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "maxLength": 15,
+     "minimum": 1.5
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 1.5
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "pattern": "^[a-z]+$",
+     "minimum": -5,
+     "maximum": 10.5
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": -5,
+     "maximum": 10.5
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "nullable": 0,
+     "minLength": 5,
+     "pattern": "^[a-z]+$",
+     "maximum": 10.5
+    },
+    "expected": {
+     "type": "boolean"
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": true,
+     "minLength": 0,
+     "pattern": "^[a-z]+$",
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 0,
+     "pattern": "^[a-z]+$"
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "a"
+     ],
+     "nullable": null,
+     "maxLength": 13,
+     "maximum": 10.5,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "enum": [
+      "a"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      null
+     ],
+     "minimum": 0
+    },
+    "expected": {
+     "enum": [
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_64": {
+       "type": "object",
+       "properties": {
+        "field_76": {
+         "type": "object",
+         "properties": {
+          "field_66": {
+           "type": "weird",
+           "nullable": "yes",
+           "integer": 0,
+           "minimum": 1.5,
+           "exclusiveMaximum": 10
+          }
+         }
+        }
+       }
+      },
+      "k1": {
+       "type": "number",
+       "minimum": -5
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_64": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "properties": {
+        "field_76": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "field_66": {
+           "type": [
+            "number",
+            "null"
+           ],
+           "minimum": 1.5,
+           "exclusiveMaximum": 10
+          }
+         },
+         "required": [
+          "field_66"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "required": [
+        "field_76"
+       ],
+       "additionalProperties": false
+      },
+      "k1": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": -5
+      }
+     },
+     "required": [
+      "field_64",
+      "k1"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": 0
+    },
+    "expected": {
+     "type": "string"
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 11
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "minLength": 3
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "b",
+      1,
+      true
+     ],
+     "nullable": "yes",
+     "maxLength": 30
+    },
+    "expected": {
+     "enum": [
+      "b",
+      1,
+      true,
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "integer": 1,
+     "minLength": 2,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 2,
+     "pattern": "^[a-z]+$"
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_74": {
+       "_image_row_inventory": true,
+       "max_items": 10
+      },
+      "field_41": {
+       "type": "text",
+       "nullable": null,
+       "minLength": 5,
+       "exclusiveMaximum": 10
+      }
+     },
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_74": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 11,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "field_41": {
+       "type": "string",
+       "minLength": 5
+      }
+     },
+     "required": [
+      "field_74",
+      "field_41"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "minimum": 1.5,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": null,
+     "maxLength": 39,
+     "maximum": 5
+    },
+    "expected": {
+     "type": "number",
+     "maximum": 5
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 10
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 11,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "b",
+      "a"
+     ],
+     "nullable": null,
+     "integer": 2,
+     "maxLength": 46,
+     "pattern": "^[a-z]+$",
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "enum": [
+      "b",
+      "a"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "integer": true,
+     "minLength": 1,
+     "maxLength": 9,
+     "pattern": "^[a-z]+$",
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_6": {
+       "type": "estimate",
+       "integer": 0,
+       "pattern": "^[a-z]+$",
+       "minimum": 0
+      },
+      "field_23": {
+       "type": "enum",
+       "enum": [
+        null,
+        "c"
+       ]
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_6": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "field_23": {
+       "enum": [
+        null,
+        "c"
+       ]
+      }
+     },
+     "required": [
+      "field_6",
+      "field_23"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "minLength": 1,
+     "maxLength": 44
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": 0,
+     "integer": true
+    },
+    "expected": {
+     "type": "integer"
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 56,
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 57,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "integer": true,
+     "minLength": 0,
+     "maxLength": 20
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      true,
+      "a"
+     ],
+     "nullable": null,
+     "minLength": 4
+    },
+    "expected": {
+     "enum": [
+      true,
+      "a"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "nullable": "yes",
+     "minimum": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_64": {
+       "type": "estimate",
+       "nullable": "yes",
+       "integer": 1,
+       "minLength": 5,
+       "pattern": "^[a-z]+$",
+       "minimum": 0,
+       "exclusiveMaximum": 10
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_64": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 0,
+       "exclusiveMaximum": 10
+      }
+     },
+     "required": [
+      "field_64"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": 2
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 3
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "maxLength": 13
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": 0,
+     "integer": true,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": "integer",
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": null,
+     "integer": true,
+     "maxLength": 42,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": "integer"
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "minLength": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "boolean",
+       "nullable": true,
+       "exclusiveMaximum": 10,
+       "enum": [
+        "y"
+       ]
+      },
+      "k1": {
+       "type": "number",
+       "pattern": "^[a-z]+$",
+       "exclusiveMaximum": 10
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "k1": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "exclusiveMaximum": 10
+      }
+     },
+     "required": [
+      "k0",
+      "k1"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": null,
+     "minLength": 3,
+     "maxLength": 28
+    },
+    "expected": {
+     "type": "number"
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "b",
+      true
+     ],
+     "integer": 2
+    },
+    "expected": {
+     "enum": [
+      "b",
+      true,
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "text",
+       "nullable": "yes",
+       "maxLength": 24,
+       "enum": [
+        "x",
+        null
+       ]
+      },
+      "field_67": {
+       "_image_row_inventory": true,
+       "max_items": 10,
+       "type": "text",
+       "nullable": true
+      },
+      "field_34": {
+       "_image_row_inventory": true,
+       "max_items": 1,
+       "nullable": true
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 24,
+       "enum": [
+        "x",
+        null
+       ]
+      },
+      "field_67": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 11,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "field_34": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 2,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "k0",
+      "field_67",
+      "field_34"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "integer": 1,
+     "maximum": 10.5
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "maximum": 10.5
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "integer": 1,
+     "minLength": 4,
+     "minimum": 1.5
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 4
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_10": {
+       "type": "boolean",
+       "nullable": true,
+       "enum": [
+        "x",
+        "y"
+       ]
+      },
+      "field_65": {
+       "type": "list",
+       "nullable": "yes",
+       "integer": false
+      },
+      "k2": {
+       "type": "date",
+       "nullable": false,
+       "integer": 0,
+       "maxLength": 37,
+       "pattern": "^[a-z]+$",
+       "exclusiveMaximum": 10,
+       "enum": [
+        "x"
+       ]
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_10": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "field_65": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "k2": {
+       "type": "number",
+       "exclusiveMaximum": 10,
+       "enum": [
+        "x"
+       ]
+      }
+     },
+     "required": [
+      "field_10",
+      "field_65",
+      "k2"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": false,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": "number",
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "c",
+      "b"
+     ],
+     "nullable": false,
+     "integer": 1,
+     "maxLength": 23
+    },
+    "expected": {
+     "enum": [
+      "c",
+      "b"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "b",
+      null,
+      1
+     ]
+    },
+    "expected": {
+     "enum": [
+      "b",
+      null,
+      1
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "weird"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "date",
+       "integer": true,
+       "minimum": -5
+      },
+      "k1": {
+       "type": "text",
+       "nullable": false,
+       "integer": 1
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": -5
+      },
+      "k1": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "k0",
+      "k1"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "_image_row_inventory": true,
+       "nullable": false
+      },
+      "field_10": {
+       "type": "number",
+       "nullable": null,
+       "integer": 1,
+       "minLength": 0,
+       "pattern": "^[a-z]+$",
+       "enum": [
+        null
+       ]
+      },
+      "field_71": {
+       "type": "boolean",
+       "minLength": 4
+      }
+     },
+     "nullable": false
+    },
+    "expected": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 33,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "field_10": {
+       "type": "integer",
+       "enum": [
+        null
+       ]
+      },
+      "field_71": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "k0",
+      "field_10",
+      "field_71"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": null,
+     "maximum": 5
+    },
+    "expected": {
+     "type": "string"
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": "yes",
+     "minLength": 4
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": "yes",
+     "minLength": 3
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": 0,
+     "integer": 0,
+     "maxLength": 10,
+     "minimum": 1.5,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": "number",
+     "minimum": 1.5,
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "minLength": 1,
+     "maximum": 5
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "maximum": 5
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 25,
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 26,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "b"
+     ],
+     "nullable": "yes",
+     "pattern": "^[a-z]+$",
+     "minimum": 1.5,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "enum": [
+      "b",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "nullable": 0,
+     "enum": [
+      null
+     ]
+    },
+    "expected": {
+     "type": "number",
+     "enum": [
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_71": {
+       "type": "enum",
+       "enum": [
+        "b",
+        "c",
+        null
+       ],
+       "minimum": 0
+      },
+      "k1": {
+       "type": "boolean",
+       "nullable": true,
+       "integer": 1,
+       "minLength": 5,
+       "minimum": 1.5,
+       "exclusiveMinimum": 0
+      },
+      "k2": {
+       "_image_row_inventory": true,
+       "max_items": 9
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_71": {
+       "enum": [
+        "b",
+        "c",
+        null
+       ]
+      },
+      "k1": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "k2": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 10,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "field_71",
+      "k1",
+      "k2"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 25,
+     "type": "text",
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 26,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 49
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 50,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "integer": true,
+     "maximum": 5
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "maximum": 5
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": null,
+     "integer": true,
+     "maximum": 5,
+     "enum": [
+      null,
+      "y"
+     ]
+    },
+    "expected": {
+     "type": "integer",
+     "maximum": 5,
+     "enum": [
+      null,
+      "y"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": null,
+     "integer": true,
+     "minLength": 3,
+     "maxLength": 39,
+     "maximum": 5
+    },
+    "expected": {
+     "type": "integer",
+     "maximum": 5
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "minimum": 0,
+     "enum": [
+      "y"
+     ]
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "y"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 52,
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 53,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_35": {
+       "type": "object",
+       "properties": {}
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_35": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "field_35"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "pattern": "^[a-z]+$",
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "integer": true,
+     "maxLength": 20,
+     "maximum": 10.5,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "maximum": 10.5,
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_18": {
+       "type": "object",
+       "properties": {}
+      },
+      "field_34": {
+       "_image_row_inventory": true,
+       "max_items": 43,
+       "nullable": true
+      },
+      "field_62": {
+       "type": "number",
+       "nullable": null,
+       "exclusiveMinimum": 0
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_18": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "field_34": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 44,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "field_62": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     },
+     "required": [
+      "field_18",
+      "field_34",
+      "field_62"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 15,
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 16,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": null,
+     "pattern": "^[a-z]+$",
+     "minimum": -5,
+     "exclusiveMaximum": 10,
+     "enum": [
+      "y"
+     ]
+    },
+    "expected": {
+     "type": "number",
+     "minimum": -5,
+     "exclusiveMaximum": 10,
+     "enum": [
+      "y"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": false,
+     "minLength": 1,
+     "maxLength": 13,
+     "maximum": 5
+    },
+    "expected": {
+     "type": "number",
+     "maximum": 5
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "minLength": 5,
+     "maximum": 5
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "maximum": 5
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      null,
+      true,
+      "c"
+     ],
+     "nullable": true,
+     "minLength": 0,
+     "maxLength": 35,
+     "minimum": -5
+    },
+    "expected": {
+     "enum": [
+      null,
+      true,
+      "c"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "enum": [
+      null,
+      "y"
+     ]
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "enum": [
+      null,
+      "y"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "nullable": "yes",
+     "integer": 2,
+     "minLength": 2,
+     "maximum": 10.5
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 10
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 11,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": 0,
+     "pattern": "^[a-z]+$",
+     "enum": [
+      "y"
+     ]
+    },
+    "expected": {
+     "type": "number",
+     "enum": [
+      "y"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "c"
+     ],
+     "integer": false,
+     "minimum": -5,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "enum": [
+      "c",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "enum",
+       "enum": [
+        "a"
+       ],
+       "integer": 2,
+       "maxLength": 39,
+       "maximum": 10.5
+      },
+      "field_61": {
+       "type": "object",
+       "properties": {
+        "field_45": {
+         "_image_row_inventory": true,
+         "max_items": 24,
+         "type": "object"
+        },
+        "k1": {
+         "_image_row_inventory": true
+        }
+       },
+       "nullable": false
+      }
+     },
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "enum": [
+        "a",
+        null
+       ]
+      },
+      "field_61": {
+       "type": "object",
+       "properties": {
+        "field_45": {
+         "type": [
+          "array",
+          "null"
+         ],
+         "minItems": 1,
+         "maxItems": 25,
+         "items": {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "label"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "k1": {
+         "type": [
+          "array",
+          "null"
+         ],
+         "minItems": 1,
+         "maxItems": 33,
+         "items": {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "label"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "field_45",
+        "k1"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "k0",
+      "field_61"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "c"
+     ],
+     "nullable": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "enum": [
+      "c"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": 0,
+     "integer": 0,
+     "enum": [
+      "x"
+     ]
+    },
+    "expected": {
+     "type": "string",
+     "enum": [
+      "x"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": false,
+     "integer": 0,
+     "maxLength": 6,
+     "pattern": "^[a-z]+$",
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": "number",
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "maxLength": 47,
+     "pattern": "^[a-z]+$",
+     "minimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "c",
+      1
+     ],
+     "integer": 2,
+     "minimum": 0
+    },
+    "expected": {
+     "enum": [
+      "c",
+      1,
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": false,
+     "integer": true,
+     "pattern": "^[a-z]+$",
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": "integer",
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_35": {
+       "type": "estimate"
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_35": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "field_35"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": 0,
+     "minLength": 4,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "minLength": 4,
+     "pattern": "^[a-z]+$",
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "_image_row_inventory": true,
+       "max_items": 32
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 33,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "k0"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": false
+    },
+    "expected": {
+     "type": "number"
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "integer": true,
+     "pattern": "^[a-z]+$",
+     "minimum": 0
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 15
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 16,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      1,
+      null,
+      "c"
+     ],
+     "nullable": null,
+     "maxLength": 41
+    },
+    "expected": {
+     "enum": [
+      1,
+      null,
+      "c"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_39": {
+       "type": "text"
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_39": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "field_39"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 39,
+     "type": "object"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 40,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      true
+     ],
+     "integer": 0,
+     "pattern": "^[a-z]+$",
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "enum": [
+      true,
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 49,
+     "type": "text",
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 50,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "minLength": 4,
+     "minimum": -5
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "c"
+     ],
+     "nullable": "yes",
+     "integer": 0,
+     "maxLength": 45
+    },
+    "expected": {
+     "enum": [
+      "c",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": false
+    },
+    "expected": {
+     "type": "string"
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "integer": 1,
+     "minLength": 2,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      1,
+      "b"
+     ],
+     "nullable": null,
+     "integer": true,
+     "minLength": 4
+    },
+    "expected": {
+     "enum": [
+      1,
+      "b"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 55
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 56,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "nullable": true,
+     "maxLength": 46,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "maxLength": 41,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "list",
+       "nullable": null,
+       "maximum": 10.5
+      }
+     },
+     "nullable": false
+    },
+    "expected": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "number",
+       "maximum": 10.5
+      }
+     },
+     "required": [
+      "k0"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {},
+     "nullable": false
+    },
+    "expected": {
+     "type": "object",
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "integer": true,
+     "minLength": 3
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 51,
+     "type": "object"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 52,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": "yes",
+     "integer": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_78": {
+       "type": "weird",
+       "nullable": false
+      },
+      "k1": {
+       "type": "enum",
+       "enum": [
+        "c"
+       ],
+       "integer": 0,
+       "minLength": 5,
+       "pattern": "^[a-z]+$",
+       "exclusiveMinimum": 0
+      }
+     },
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_78": {
+       "type": "number"
+      },
+      "k1": {
+       "enum": [
+        "c",
+        null
+       ]
+      }
+     },
+     "required": [
+      "field_78",
+      "k1"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "integer": 0,
+     "minimum": -5
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": -5
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "minLength": 4,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "enum",
+       "enum": [
+        null
+       ],
+       "minLength": 1,
+       "exclusiveMinimum": 0
+      },
+      "field_48": {
+       "type": "enum",
+       "enum": [
+        "a",
+        1
+       ],
+       "minLength": 4
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "enum": [
+        null
+       ]
+      },
+      "field_48": {
+       "enum": [
+        "a",
+        1,
+        null
+       ]
+      }
+     },
+     "required": [
+      "k0",
+      "field_48"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "integer": 2
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": true,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": "yes",
+     "integer": true,
+     "minLength": 3,
+     "minimum": -5
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": -5
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_44": {
+       "type": "text",
+       "minLength": 3,
+       "maxLength": 31,
+       "pattern": "^[a-z]+$"
+      },
+      "field_20": {
+       "_image_row_inventory": true,
+       "max_items": 10
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_44": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "minLength": 3,
+       "maxLength": 31,
+       "pattern": "^[a-z]+$"
+      },
+      "field_20": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 11,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "field_44",
+      "field_20"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {},
+     "nullable": false
+    },
+    "expected": {
+     "type": "object",
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": true,
+     "minimum": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "integer": 2,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[a-z]+$"
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 20
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 21,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "nullable": null,
+     "integer": true,
+     "pattern": "^[a-z]+$",
+     "enum": [
+      "y",
+      null
+     ]
+    },
+    "expected": {
+     "type": "boolean"
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": true,
+     "maxLength": 12
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 12
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 25,
+     "type": "text",
+     "nullable": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 26,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "text"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "nullable": false,
+     "integer": 1,
+     "minimum": 0
+    },
+    "expected": {
+     "type": "boolean"
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "integer": 2,
+     "minimum": 0
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "nullable": false,
+     "pattern": "^[a-z]+$",
+     "minimum": -5,
+     "maximum": 5
+    },
+    "expected": {
+     "type": "boolean"
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "nullable": true,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[a-z]+$"
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 27
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 28,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "object",
+       "properties": {}
+      },
+      "field_16": {
+       "type": "enum",
+       "enum": [
+        null,
+        1
+       ],
+       "nullable": true,
+       "integer": false,
+       "exclusiveMinimum": 0
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "properties": {},
+       "required": [],
+       "additionalProperties": false
+      },
+      "field_16": {
+       "enum": [
+        null,
+        1
+       ]
+      }
+     },
+     "required": [
+      "k0",
+      "field_16"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "nullable": null,
+     "integer": 1,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": "integer",
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {}
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {},
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_43": {
+       "_image_row_inventory": true,
+       "nullable": true
+      },
+      "k1": {
+       "type": "estimate",
+       "nullable": 0,
+       "integer": 0,
+       "minimum": -5
+      },
+      "k2": {
+       "type": "list",
+       "maximum": 10.5
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "field_43": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 33,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "k1": {
+       "type": "number",
+       "minimum": -5
+      },
+      "k2": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "maximum": 10.5
+      }
+     },
+     "required": [
+      "field_43",
+      "k1",
+      "k2"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 44,
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 45,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": "yes",
+     "maxLength": 25
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 55
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 56,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": true,
+     "minLength": 4,
+     "minimum": 1.5,
+     "maximum": 5
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1.5,
+     "maximum": 5
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "integer": false,
+     "maxLength": 17,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": "yes",
+     "integer": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": false,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": false,
+     "integer": true,
+     "maxLength": 43,
+     "minimum": -5
+    },
+    "expected": {
+     "type": "integer",
+     "minimum": -5
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": 0,
+     "integer": false,
+     "minimum": -5
+    },
+    "expected": {
+     "type": "number",
+     "minimum": -5
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "b"
+     ],
+     "maxLength": 18
+    },
+    "expected": {
+     "enum": [
+      "b",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": true,
+     "integer": 0,
+     "minimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": true,
+     "maxLength": 28,
+     "minimum": 0
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": 0,
+     "integer": 2,
+     "minLength": 2,
+     "maxLength": 48,
+     "maximum": 10.5,
+     "enum": [
+      "y"
+     ]
+    },
+    "expected": {
+     "type": "integer",
+     "maximum": 10.5,
+     "enum": [
+      "y"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "field_3": {
+       "type": "boolean",
+       "integer": 0,
+       "minimum": 1.5,
+       "exclusiveMinimum": 0,
+       "enum": [
+        null,
+        "x"
+       ]
+      },
+      "k1": {
+       "_image_row_inventory": true,
+       "max_items": 29
+      }
+     },
+     "nullable": false
+    },
+    "expected": {
+     "type": "object",
+     "properties": {
+      "field_3": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "k1": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 30,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "field_3",
+      "k1"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "integer": false,
+     "pattern": "^[a-z]+$",
+     "enum": [
+      null
+     ]
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "enum": [
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 26
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 27,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": false,
+     "integer": 1,
+     "minLength": 4
+    },
+    "expected": {
+     "type": "integer"
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "nullable": "yes",
+     "integer": 0,
+     "pattern": "^[a-z]+$",
+     "minimum": 0,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 14,
+     "type": "object"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 15,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": null,
+     "integer": 1,
+     "minLength": 0,
+     "maxLength": 12
+    },
+    "expected": {
+     "type": "integer"
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 5
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "maximum": 10.5
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": 0,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "integer": true,
+     "maximum": 5
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "maximum": 5
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "integer": 2,
+     "minLength": 2
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "date",
+     "integer": 0,
+     "minimum": 1.5
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 1.5
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "a"
+     ],
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "enum": [
+      "a",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "object",
+       "properties": {
+        "k0": {
+         "type": "number",
+         "enum": [
+          "y"
+         ]
+        },
+        "k1": {
+         "type": "number"
+        },
+        "field_11": {
+         "type": "boolean",
+         "nullable": true,
+         "maximum": 5
+        }
+       }
+      },
+      "k1": {
+       "_image_row_inventory": true,
+       "max_items": 28
+      },
+      "k2": {
+       "type": "list",
+       "pattern": "^[a-z]+$",
+       "minimum": 1.5,
+       "maximum": 10.5
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "properties": {
+        "k0": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "enum": [
+          "y"
+         ]
+        },
+        "k1": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "field_11": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "k0",
+        "k1",
+        "field_11"
+       ],
+       "additionalProperties": false
+      },
+      "k1": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "minItems": 1,
+       "maxItems": 29,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "k2": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 1.5,
+       "maximum": 10.5
+      }
+     },
+     "required": [
+      "k0",
+      "k1",
+      "k2"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "integer": true,
+     "maxLength": 30
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": false,
+     "maximum": 10.5,
+     "enum": [
+      null
+     ]
+    },
+    "expected": {
+     "type": "number",
+     "maximum": 10.5,
+     "enum": [
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 13,
+     "type": "object"
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 14,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      null,
+      1,
+      true
+     ],
+     "maxLength": 45
+    },
+    "expected": {
+     "enum": [
+      null,
+      1,
+      true
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "minLength": 3
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": 0,
+     "integer": true,
+     "maxLength": 26,
+     "minimum": 1.5,
+     "enum": [
+      null
+     ]
+    },
+    "expected": {
+     "type": "integer",
+     "minimum": 1.5,
+     "enum": [
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "text"
+      },
+      "field_29": {
+       "type": "date",
+       "nullable": true
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "field_29": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "k0",
+      "field_29"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "type": "object",
+     "properties": {
+      "k0": {
+       "type": "object",
+       "properties": {
+        "k0": {
+         "type": "object",
+         "properties": {}
+        },
+        "k1": {
+         "type": "boolean",
+         "minLength": 4,
+         "maxLength": 21,
+         "pattern": "^[a-z]+$",
+         "enum": [
+          null
+         ]
+        }
+       }
+      }
+     }
+    },
+    "expected": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "k0": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "properties": {
+        "k0": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {},
+         "required": [],
+         "additionalProperties": false
+        },
+        "k1": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "k0",
+        "k1"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "k0"
+     ],
+     "additionalProperties": false
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 43
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 44,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": 0,
+     "integer": 0,
+     "exclusiveMinimum": 0
+    },
+    "expected": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    }
+   },
+   {
+    "spec": {
+     "type": "number",
+     "nullable": "yes",
+     "integer": true,
+     "minLength": 2,
+     "maximum": 5
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "maximum": 5
+    }
+   },
+   {
+    "spec": {
+     "type": "weird",
+     "nullable": 0,
+     "integer": false,
+     "maxLength": 20
+    },
+    "expected": {
+     "type": "number"
+    }
+   },
+   {
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "a"
+     ],
+     "nullable": "yes"
+    },
+    "expected": {
+     "enum": [
+      "a",
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": true,
+     "integer": 2,
+     "pattern": "^[a-z]+$",
+     "maximum": 5
+    },
+    "expected": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "maximum": 5
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "nullable": true,
+     "integer": 0,
+     "maxLength": 8,
+     "maximum": 10.5,
+     "exclusiveMaximum": 10
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "maximum": 10.5,
+     "exclusiveMaximum": 10
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": true,
+     "integer": false,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "integer": false,
+     "minLength": 4,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "max_items": 52,
+     "type": "object",
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 53,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": "yes",
+     "pattern": "^[a-z]+$",
+     "exclusiveMinimum": 0,
+     "enum": [
+      null
+     ]
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0,
+     "enum": [
+      null
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "number"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "boolean",
+     "minLength": 5,
+     "maxLength": 48,
+     "minimum": 0
+    },
+    "expected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": "yes",
+     "minLength": 4,
+     "pattern": "^[a-z]+$"
+    },
+    "expected": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   {
+    "spec": {
+     "_image_row_inventory": true,
+     "nullable": false
+    },
+    "expected": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "minItems": 1,
+     "maxItems": 33,
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   {
+    "spec": {
+     "type": "estimate",
+     "nullable": false
+    },
+    "expected": {
+     "type": "number"
+    }
+   }
+  ]
+ }
+}

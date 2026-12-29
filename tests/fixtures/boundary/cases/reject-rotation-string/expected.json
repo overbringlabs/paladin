@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-rotation-string",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "invalid_image",
+    "error_message": "rotation must be 0, 90, 180 or 270 clockwise degrees"
+  },
+  "contract_sources": [
+    "clairic_runtime/api.py"
+  ],
+  "note": "rotation must be an int, not a string."
+}

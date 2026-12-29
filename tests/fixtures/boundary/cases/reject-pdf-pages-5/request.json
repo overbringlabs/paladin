@@ -1,0 +1,18 @@
+{
+  "state": "Read the attached document.",
+  "documents": [
+    {
+      "content_type": "application/pdf",
+      "$file": "payloads/pdf-3p.pdf"
+    },
+    {
+      "content_type": "application/pdf",
+      "$file": "payloads/pdf-2p.pdf"
+    }
+  ],
+  "fields": {
+    "first_line": {
+      "type": "text"
+    }
+  }
+}

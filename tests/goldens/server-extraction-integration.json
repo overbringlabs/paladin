@@ -1,0 +1,4800 @@
+{
+ "meta": {
+  "module": "server_integration",
+  "reference": "/tmp/clairic-ref/clairic_runtime/ar.py",
+  "reference_sha256": "67e1562c186b96f4cdd7e022eef07fd7391180cf9d70378c8babceeb3cc765c7",
+  "schema_sha256": "ba7711325c54e3cade0d671db3d7a13a91a4c6ab19d272aa1d1f5c9a6d194149",
+  "grounding_sha256": "4c12758b8ca39b658f322b05689d0f7f57664aab120d9576661aa3ac00f3b24a",
+  "image_rows_sha256": "257f94e246b1d7377ff17bfdaa5ada6f24f684aac14519fbf5d7065600bcddd6",
+  "printed_temporal_sha256": "9115612ff96f1fcb1f964cbd781d6deb3fc606f0c25190257eb852c7be05dee5",
+  "printed_numbers_sha256": "c75b0f0e582aed65d7eb6d6441ef7312c7af00737f6cab8e54b3b47596a32c00",
+  "source_rows_sha256": "c71cc7d14fda9a14872d0ea3d817299923233c01b59fe608fb92887beac091aa",
+  "contracts_sha256": "0ee649c015e5ee36e84f0d75e70e9dfdde654d6dfad201ee5c1c0ac3899be3b3",
+  "backend_sha256": "48df6bed44c5fb31334ca1b1375d9a21015023658c78090cdf7de7373d0d6977",
+  "domain": "text-only; decode seam scripted per call order (decode_request carries no field name - the order is the pin); synthetic encode vocab (instruction-subsequence ids 910+, filler below 900); stub token ids ar_eos=500/null=501/false=502; plan_request is vocab-bound - the battery replays run_chain over fixture-built chain_plans (parse_request + the pure record functions are model-free); d/e stage budgets are wall-clock (budget_ms null in the golden, range-checked); stage b's list-structure gate is not triggered by any fixture (the propagate semantics are stage-agnostic)",
+  "fuzz_seed": 20261218,
+  "python": "3.10.13",
+  "generated": "2026-12-18",
+  "generator": "tests/heuristics/gen_server_extraction_integration.py",
+  "consumer": "tests/test-server-extraction-integration.cpp"
+ },
+ "sections": {
+  "encode_fixtures": [
+   {
+    "name": "e1_split_and_answer_fields",
+    "note": "the parse_request split: head reads date + the date list; text/number route to the AR tasks; answer_fields = every body field as (name, type) in body order (evolution (h), server-integration.cpp:1011+).",
+    "body": {
+     "state": "Invoice total 42 due",
+     "fields": {
+      "when": {
+       "type": "date"
+      },
+      "note": {
+       "type": "text"
+      },
+      "total": {
+       "type": "number"
+      },
+      "days": {
+       "type": "list",
+       "items": "date",
+       "max_items": 2
+      }
+     }
+    },
+    "expected": {
+     "head_names": [
+      "when",
+      "days"
+     ],
+     "generated_names": [
+      "note",
+      "total"
+     ],
+     "answer_fields": [
+      [
+       "when",
+       "date"
+      ],
+      [
+       "note",
+       "text"
+      ],
+      [
+       "total",
+       "number"
+      ],
+      [
+       "days",
+       "list"
+      ]
+     ]
+    }
+   },
+   {
+    "name": "e2_typed_item_presence",
+    "note": "has_head routes the typed item (head_read receives the plan's head_tokens/head_span_types - server-integration.cpp:2280-2285); the merge is typed-base + task assignment (backend.py:1407-1411).",
+    "plan": {
+     "record": {
+      "fields": {
+       "when": {
+        "type": "date"
+       },
+       "note": {
+        "type": "text"
+       }
+      },
+      "input": "Some note here",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "note",
+        [
+         100,
+         101,
+         102
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      {
+       "name": "note",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": true,
+     "head_tokens": [
+      400,
+      401
+     ],
+     "head_span_types": [
+      1
+     ],
+     "head_request": {
+      "state": "Some note here",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "when",
+       "date"
+      ],
+      [
+       "note",
+       "text"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Some note here": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "text": "\"Some note\"",
+       "completion_tokens": 3,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      }
+     ],
+     "head_rows": [
+      0.5,
+      0.25
+     ],
+     "head_predictions": {
+      "when": {
+       "value": "2026-01-05",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1
+      }
+     }
+    },
+    "expected": {
+     "decode_requests": [
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        100,
+        101,
+        102
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      }
+     ],
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        400,
+        401
+       ],
+       "span_types": [
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "decode",
+      "head_read",
+      "format_answers"
+     ],
+     "response": {
+      "answers": {
+       "when": {
+        "type": "date",
+        "value": "2026-01-05",
+        "valid": true,
+        "complete": true,
+        "tokens": 0,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "span": null,
+        "confidence": 0.9,
+        "log_probability": -0.10536051565782628,
+        "p_null": 0.1
+       },
+       "note": {
+        "type": "text",
+        "value": "Some note",
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 3,
+        "raw": "\"Some note\"",
+        "span": [
+         0,
+         9
+        ],
+        "grounding_method": "literal_source",
+        "span_method": "unique_literal_match",
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.6703200460356393,
+        "log_probability": -0.4,
+        "confidence_method": "ar_sequence_probability"
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 2,
+       "image_tokens": 0,
+       "schema_tokens": 1,
+       "input_tokens": 5,
+       "output_tokens": 3,
+       "passes": 3
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "e3_forecast_expansion",
+    "note": "zs.expand_forecasts turns the forecast into estimate steps + the groups; the chain merges the step predictions (model.py:2984) and the wire tail strips the quantiles when include_quantiles is false (api.py:169-186).",
+    "body": {
+     "state": "Units sold.",
+     "fields": {
+      "sales": {
+       "type": "forecast",
+       "min": 0,
+       "max": 10,
+       "horizon": 2,
+       "interval": "day",
+       "instructions": "Units sold.\n"
+      }
+     }
+    },
+    "expected_oracle": {
+     "expanded_names": [
+      "sales.1",
+      "sales.2"
+     ],
+     "groups": {
+      "sales": [
+       "sales.1",
+       "sales.2"
+      ]
+     }
+    },
+    "plan": {
+     "record": {
+      "fields": {
+       "sales.1": {
+        "type": "estimate",
+        "min": 0,
+        "max": 10,
+        "instructions": "Forecast Units sold 1 day after the last observation."
+       },
+       "sales.2": {
+        "type": "estimate",
+        "min": 0,
+        "max": 10,
+        "instructions": "Forecast Units sold 2 days after the last observation."
+       }
+      },
+      "input": "Units sold.",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      }
+     },
+     "tasks": [],
+     "has_head": true,
+     "head_tokens": [
+      410,
+      411,
+      412
+     ],
+     "head_span_types": [
+      1,
+      1,
+      1
+     ],
+     "head_request": {
+      "state": "Units sold.",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {
+      "sales": [
+       "sales.1",
+       "sales.2"
+      ]
+     },
+     "answer_fields": [
+      [
+       "sales",
+       "forecast"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Units sold.": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [],
+     "head_rows": [
+      0.1,
+      0.2,
+      0.3
+     ],
+     "head_predictions": {
+      "sales.1": {
+       "value": 3.5,
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1,
+       "median": 3.5,
+       "p10": 1.0,
+       "p90": 6.0,
+       "quantiles": {
+        "p10": 1.0,
+        "p90": 6.0
+       }
+      },
+      "sales.2": {
+       "value": 4.5,
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1,
+       "median": 4.5,
+       "p10": 1.5,
+       "p90": 7.0,
+       "quantiles": {
+        "p10": 1.5,
+        "p90": 7.0
+       }
+      }
+     }
+    },
+    "expected": {
+     "decode_requests": [],
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        410,
+        411,
+        412
+       ],
+       "span_types": [
+        1,
+        1,
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "head_read",
+      "format_answers"
+     ],
+     "response": {
+      "answers": {
+       "sales": {
+        "type": "forecast",
+        "value": [
+         3.5,
+         4.5
+        ],
+        "median": [
+         3.5,
+         4.5
+        ],
+        "p10": [
+         1.0,
+         1.5
+        ],
+        "p90": [
+         6.0,
+         7.0
+        ],
+        "steps": [
+         {
+          "value": 3.5,
+          "valid": true,
+          "complete": true,
+          "tokens": 0,
+          "decoder": "parallel-ar-json-scalar-v1",
+          "span": null,
+          "confidence": 0.9,
+          "log_probability": -0.10536051565782628,
+          "p_null": 0.1,
+          "median": 3.5,
+          "p10": 1.0,
+          "p90": 6.0
+         },
+         {
+          "value": 4.5,
+          "valid": true,
+          "complete": true,
+          "tokens": 0,
+          "decoder": "parallel-ar-json-scalar-v1",
+          "span": null,
+          "confidence": 0.9,
+          "log_probability": -0.10536051565782628,
+          "p_null": 0.1,
+          "median": 4.5,
+          "p10": 1.5,
+          "p90": 7.0
+         }
+        ]
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 2,
+       "image_tokens": 0,
+       "schema_tokens": 1,
+       "input_tokens": 3,
+       "output_tokens": 0,
+       "passes": 1
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "e4_record_validation",
+    "note": "the record-side validator (backend.py:91) accepts the machine-built shapes both sides build; the C++ consumer runs the shared port over the golden record fields.",
+    "record_fields": {
+     "when": {
+      "type": "date"
+     },
+     "note": {
+      "type": "text"
+     },
+     "total": {
+      "type": "number"
+     },
+     "days": {
+      "type": "list",
+      "items": "date",
+      "max_items": 2
+     },
+     "days.item1": {
+      "type": "date"
+     },
+     "days.item2": {
+      "type": "date"
+     }
+    },
+    "expected": {
+     "validated": true
+    }
+   }
+  ],
+  "routing_fixtures": [
+   {
+    "name": "r1_thirteen_type_set",
+    "note": "one field per API type: the generated set (server-extraction.cpp:62) + every non-date list route; the head-only rejects retire (the types answer, they no longer 4xx).",
+    "body": {
+     "state": "Text with a number 42.",
+     "fields": {
+      "when": {
+       "type": "date"
+      },
+      "at": {
+       "type": "time"
+      },
+      "stamp": {
+       "type": "datetime"
+      },
+      "total": {
+       "type": "number"
+      },
+      "span": {
+       "type": "duration",
+       "unit": "days"
+      },
+      "estimate": {
+       "type": "estimate",
+       "min": 0,
+       "max": 10
+      },
+      "days": {
+       "type": "list",
+       "items": "date",
+       "max_items": 2
+      },
+      "note": {
+       "type": "text"
+      },
+      "flag": {
+       "type": "boolean"
+      },
+      "choice": {
+       "type": "enum",
+       "enum": [
+        "a",
+        "b"
+       ]
+      },
+      "obj": {
+       "type": "object",
+       "properties": {
+        "x": {
+         "type": "number"
+        }
+       }
+      },
+      "ratio": {
+       "type": "compute",
+       "decimals": 1
+      },
+      "sales": {
+       "type": "forecast",
+       "min": 0,
+       "max": 10,
+       "horizon": 2,
+       "interval": "day"
+      }
+     }
+    },
+    "expected": {
+     "head_names": [
+      "when",
+      "at",
+      "stamp",
+      "span",
+      "estimate",
+      "days",
+      "ratio",
+      "sales"
+     ],
+     "generated_names": [
+      "total",
+      "note",
+      "flag",
+      "choice",
+      "obj"
+     ]
+    }
+   },
+   {
+    "name": "r2_cap_dispatch",
+    "note": "ar_cap_for: ordinary -> 256 (MAX_OUTPUT_TOKENS, __init__.py:4); the record's _ar_max_output_tokens (the receipt selector's 8, backend.py:1220) when present.",
+    "caps": [
+     {
+      "record": {
+       "fields": {
+        "total": {
+         "type": "number"
+        }
+       },
+       "input": "Total 42 due",
+       "_ar_source": true,
+       "_meta": {
+        "extraction_contract": {
+         "fields": {}
+        }
+       },
+       "_ar_tasks": [
+        [
+         "total",
+         [
+          100,
+          101
+         ],
+         null
+        ]
+       ]
+      },
+      "name": "total",
+      "expected": 256
+     },
+     {
+      "record": {
+       "fields": {
+        "total": {
+         "type": "number"
+        }
+       },
+       "input": "Total 42 due",
+       "_ar_source": true,
+       "_meta": {
+        "extraction_contract": {
+         "fields": {}
+        }
+       },
+       "_ar_tasks": [
+        [
+         "total",
+         [
+          100,
+          101
+         ],
+         null
+        ]
+       ],
+       "_ar_max_output_tokens": 8
+      },
+      "name": "total",
+      "expected": 8
+     }
+    ]
+   },
+   {
+    "name": "r3_score_tokens_and_grammar",
+    "note": "ar_score_tokens: gates non-empty -> ['null', 'false'] (backend.py:963-966), else ['null']; the fallback grammar is the ar.schema dumps (the precedent's verbatim helper).",
+    "scores": [
+     {
+      "record": {
+       "fields": {
+        "total": {
+         "type": "number"
+        }
+       },
+       "input": "Total 5",
+       "_ar_source": true,
+       "_meta": {
+        "extraction_contract": {
+         "fields": {}
+        }
+       },
+       "_ar_tasks": [
+        [
+         "total",
+         [
+          110,
+          111
+         ],
+         null
+        ]
+       ]
+      },
+      "expected": [
+       "null"
+      ]
+     },
+     {
+      "record": {
+       "fields": {
+        "total": {
+         "type": "number"
+        },
+        "vendor": {
+         "type": "text"
+        }
+       },
+       "input": "Total 5 at Vendor",
+       "_ar_source": true,
+       "_meta": {
+        "extraction_contract": {
+         "fields": {}
+        }
+       },
+       "_ar_tasks": [
+        [
+         "total",
+         [
+          110,
+          111
+         ],
+         null
+        ],
+        [
+         "vendor",
+         [
+          120,
+          121
+         ],
+         null
+        ]
+       ],
+       "_source_row_gates": [
+        "vendor"
+       ]
+      },
+      "expected": [
+       "null",
+       "false"
+      ]
+     }
+    ],
+    "grammar": {
+     "spec": {
+      "type": "text"
+     },
+     "expected": {
+      "json_schema": "{\"type\": [\"string\", \"null\"]}"
+     }
+    }
+   }
+  ],
+  "pass1_fixtures": [
+   {
+    "name": "p1_gather_order_task_outputs",
+    "note": "the decode capture order is the task order (the reference's launch order, backend.py:1397-1403); the answers are the scalar_result replication per task.",
+    "plan": {
+     "record": {
+      "fields": {
+       "note": {
+        "type": "text"
+       },
+       "total": {
+        "type": "number"
+       }
+      },
+      "input": "note ok, total 42",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "note",
+        [
+         100,
+         101,
+         102
+        ],
+        null
+       ],
+       [
+        "total",
+        [
+         110,
+         111,
+         112
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      {
+       "name": "note",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      },
+      {
+       "name": "total",
+       "grammar": {
+        "json_schema": "{\"type\": [\"number\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": false,
+     "head_tokens": [],
+     "head_span_types": [],
+     "head_request": {
+      "state": "note ok, total 42",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "note",
+       "text"
+      ],
+      [
+       "total",
+       "number"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "note ok, total 42": [
+       900,
+       901,
+       902
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "text": "\"note ok\"",
+       "completion_tokens": 2,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ],
+        [
+         -0.3,
+         601
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      },
+      {
+       "text": "42",
+       "completion_tokens": 1,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      }
+     ]
+    },
+    "expected": {
+     "decode_requests": [
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        100,
+        101,
+        102
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      },
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"number\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        110,
+        111,
+        112
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "decode",
+      "decode"
+     ],
+     "response": {
+      "answers": {
+       "note": {
+        "type": "text",
+        "value": "note ok",
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 2,
+        "raw": "\"note ok\"",
+        "span": [
+         0,
+         7
+        ],
+        "grounding_method": "literal_source",
+        "span_method": "unique_literal_match",
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.4965853037914095,
+        "log_probability": -0.7,
+        "confidence_method": "ar_sequence_probability"
+       },
+       "total": {
+        "type": "number",
+        "value": 42,
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 1,
+        "raw": "42",
+        "span": [
+         15,
+         17
+        ],
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.6703200460356393,
+        "log_probability": -0.4,
+        "confidence_method": "ar_sequence_probability",
+        "span_method": "unique_literal_match"
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 3,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 6,
+       "output_tokens": 3,
+       "passes": 2
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "p2_typed_base_merge",
+    "note": "the typed item is the base when present; the task outputs assign in order (routing keeps the name sets disjoint, server-integration.cpp:2276-2297); the head_read runs AFTER the task decodes (the gather order).",
+    "plan": {
+     "record": {
+      "fields": {
+       "when": {
+        "type": "date"
+       },
+       "note": {
+        "type": "text"
+       }
+      },
+      "input": "Some note here",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "note",
+        [
+         130,
+         131
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      {
+       "name": "note",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": true,
+     "head_tokens": [
+      420,
+      421
+     ],
+     "head_span_types": [
+      1
+     ],
+     "head_request": {
+      "state": "Some note here",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "when",
+       "date"
+      ],
+      [
+       "note",
+       "text"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Some note here": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "text": "\"Some note\"",
+       "completion_tokens": 2,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      }
+     ],
+     "head_rows": [
+      0.5
+     ],
+     "head_predictions": {
+      "when": {
+       "value": "2026-01-05",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1
+      }
+     }
+    },
+    "expected": {
+     "decode_requests": [
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        130,
+        131
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      }
+     ],
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        420,
+        421
+       ],
+       "span_types": [
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "decode",
+      "head_read",
+      "format_answers"
+     ],
+     "response": {
+      "answers": {
+       "when": {
+        "type": "date",
+        "value": "2026-01-05",
+        "valid": true,
+        "complete": true,
+        "tokens": 0,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "span": null,
+        "confidence": 0.9,
+        "log_probability": -0.10536051565782628,
+        "p_null": 0.1
+       },
+       "note": {
+        "type": "text",
+        "value": "Some note",
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 2,
+        "raw": "\"Some note\"",
+        "span": [
+         0,
+         9
+        ],
+        "grounding_method": "literal_source",
+        "span_method": "unique_literal_match",
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.6703200460356393,
+        "log_probability": -0.4,
+        "confidence_method": "ar_sequence_probability"
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 2,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 4,
+       "output_tokens": 2,
+       "passes": 2
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "p3_head_truncated_dropped",
+    "note": "the format_answers seam reports truncation by-ref; the reference's typed path drops it (the head-only handler's flag belongs to its own serving path, backend.py:1398-1408 -> :1623).",
+    "plan": {
+     "record": {
+      "fields": {
+       "when": {
+        "type": "date"
+       },
+       "note": {
+        "type": "text"
+       }
+      },
+      "input": "Some note here",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "note",
+        [
+         140,
+         141
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      {
+       "name": "note",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": true,
+     "head_tokens": [
+      430
+     ],
+     "head_span_types": [
+      1
+     ],
+     "head_request": {
+      "state": "Some note here",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "when",
+       "date"
+      ],
+      [
+       "note",
+       "text"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Some note here": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": true,
+     "decode_script": [
+      {
+       "text": "\"Some note\"",
+       "completion_tokens": 1,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      }
+     ],
+     "head_rows": [
+      0.5
+     ],
+     "head_predictions": {
+      "when": {
+       "value": "2026-01-05",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1
+      }
+     }
+    },
+    "expected": {
+     "decode_requests": [
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        140,
+        141
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      }
+     ],
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        430
+       ],
+       "span_types": [
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "decode",
+      "head_read",
+      "format_answers"
+     ],
+     "response": {
+      "answers": {
+       "when": {
+        "type": "date",
+        "value": "2026-01-05",
+        "valid": true,
+        "complete": true,
+        "tokens": 0,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "span": null,
+        "confidence": 0.9,
+        "log_probability": -0.10536051565782628,
+        "p_null": 0.1
+       },
+       "note": {
+        "type": "text",
+        "value": "Some note",
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 1,
+        "raw": "\"Some note\"",
+        "span": [
+         0,
+         9
+        ],
+        "grounding_method": "literal_source",
+        "span_method": "unique_literal_match",
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.6703200460356393,
+        "log_probability": -0.4,
+        "confidence_method": "ar_sequence_probability"
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 2,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 3,
+       "output_tokens": 1,
+       "passes": 1
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   }
+  ],
+  "stage_fixtures": [
+   {
+    "name": "s1_null_recovery_fold",
+    "note": "the stage-a trigger (valid-null prediction, server-executor.cpp:785-796); the repair instruction is 'computation' (the record carries the source marker, :849-859); the surgery replaces the embedded extraction subsequence (backend.py:1139-1150); the fold replaces the prediction (the alternative qualifies via the grounding literal, :910-918) and folds the tokens; the restamp feeds the usage.",
+    "plan": {
+     "record": {
+      "fields": {
+       "note": {
+        "type": "text"
+       }
+      },
+      "input": "Some note here",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "note",
+        [
+         910,
+         911,
+         912,
+         900,
+         901
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      {
+       "name": "note",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": false,
+     "head_tokens": [],
+     "head_span_types": [],
+     "head_request": {
+      "state": "Some note here",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "note",
+       "text"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Some note here": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 4096,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "text": "null",
+       "completion_tokens": 3,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      },
+      {
+       "text": "\"Some note\"",
+       "completion_tokens": 5,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ],
+        [
+         -0.3,
+         601
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      }
+     ]
+    },
+    "expected": {
+     "decode_requests": [
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        910,
+        911,
+        912,
+        900,
+        901
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      },
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        920,
+        921,
+        900,
+        901
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "decode",
+      "decode"
+     ],
+     "response": {
+      "answers": {
+       "note": {
+        "type": "text",
+        "value": "Some note",
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 8,
+        "raw": "\"Some note\"",
+        "span": [
+         0,
+         9
+        ],
+        "grounding_method": "literal_source",
+        "span_method": "unique_literal_match",
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.4965853037914095,
+        "log_probability": -0.7,
+        "confidence_method": "ar_sequence_probability",
+        "null_recovered": true,
+        "retry_input_tokens": 4
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 2,
+       "image_tokens": 0,
+       "schema_tokens": 7,
+       "input_tokens": 9,
+       "output_tokens": 8,
+       "passes": 8
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": true,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "s2_identifier_fallback_merge",
+    "note": "the stage-c selection (failure_reason, server-executor.cpp:972-982); the fallback record's selected task decodes (no surgery, backend.py:1415-1420); the merge stamps the attempt + the folded account pair; the typed prediction is scripted (the seam's domain - the text-only pass-1 never produces the reason itself, server-integration.cpp:2300-2305).",
+    "plan": {
+     "record": {
+      "fields": {
+       "vendor": {
+        "type": "date"
+       }
+      },
+      "input": "Vendor: Gamma",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_identifier_spelling_fallback": {
+       "input": "Vendor: Gamma",
+       "fields": {
+        "vendor": {
+         "type": "text"
+        }
+       },
+       "_ar_source": true,
+       "_ar_tasks": [
+        [
+         "vendor",
+         [
+          300,
+          301
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     "tasks": [],
+     "has_head": true,
+     "head_tokens": [
+      440
+     ],
+     "head_span_types": [
+      1
+     ],
+     "head_request": {
+      "state": "Vendor: Gamma",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "vendor",
+       "date"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Vendor: Gamma": [
+       900,
+       901,
+       902
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "text": "\"Gamma\"",
+       "completion_tokens": 4,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.5,
+         600
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      }
+     ],
+     "head_rows": [
+      0.5
+     ],
+     "head_predictions": {
+      "vendor": {
+       "value": null,
+       "valid": false,
+       "complete": false,
+       "tokens": 7,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.0,
+       "p_null": 0.9,
+       "failure_reason": "invalid_identifier_spelling"
+      }
+     }
+    },
+    "expected": {
+     "decode_requests": [
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        300,
+        301
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      }
+     ],
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        440
+       ],
+       "span_types": [
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "head_read",
+      "format_answers",
+      "decode"
+     ],
+     "response": {
+      "answers": {
+       "vendor": {
+        "type": "date",
+        "value": "Gamma",
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 11,
+        "raw": "\"Gamma\"",
+        "span": [
+         8,
+         13
+        ],
+        "grounding_method": "literal_source",
+        "span_method": "unique_literal_match",
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.6065306597126334,
+        "log_probability": -0.5,
+        "confidence_method": "ar_sequence_probability",
+        "identifier_spelling_fallback": true,
+        "identifier_spelling_attempt": {
+         "value": null,
+         "valid": false,
+         "complete": false,
+         "tokens": 7,
+         "decoder": "parallel-ar-json-scalar-v1",
+         "span": null,
+         "confidence": 0.0,
+         "p_null": 0.9,
+         "failure_reason": "invalid_identifier_spelling"
+        },
+        "score_representation": "native_json_scalar_fallback",
+        "retry_input_tokens": 2
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 3,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 3,
+       "output_tokens": 4,
+       "passes": 11
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": true,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "s3_receipt_gate_noop",
+    "note": "stage e fires on the record's _receipt_sum_fields (server-executor.cpp:1167-1171); the pass-1 text value fails the numeric/decoder gate -> the prepared list is empty -> the runner decodes nothing (the selector_encode seam stays uncalled).",
+    "plan": {
+     "record": {
+      "fields": {
+       "total": {
+        "type": "text"
+       }
+      },
+      "input": "Total 42.50 due",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "total",
+        [
+         150,
+         151
+        ],
+        null
+       ]
+      ],
+      "_receipt_sum_fields": [
+       "total"
+      ]
+     },
+     "tasks": [
+      {
+       "name": "total",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": false,
+     "head_tokens": [],
+     "head_span_types": [],
+     "head_request": {
+      "state": "Total 42.50 due",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "total",
+       "text"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Total 42.50 due": [
+       900,
+       901,
+       902
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "text": "\"42.50\"",
+       "completion_tokens": 2,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ],
+        [
+         -0.3,
+         601
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      }
+     ],
+     "selector_vocab": {}
+    },
+    "expected": {
+     "decode_requests": [
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        150,
+        151
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "decode"
+     ],
+     "response": {
+      "answers": {
+       "total": {
+        "type": "text",
+        "value": "42.50",
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 2,
+        "raw": "\"42.50\"",
+        "span": [
+         6,
+         11
+        ],
+        "grounding_method": "literal_source",
+        "span_method": "unique_literal_match",
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.4965853037914095,
+        "log_probability": -0.7,
+        "confidence_method": "ar_sequence_probability"
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 3,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 2,
+       "output_tokens": 2,
+       "passes": 2
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": true,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": null
+      }
+     ]
+    }
+   }
+  ],
+  "assembly_fixtures": [
+   {
+    "name": "a1_normalize_chain_order",
+    "note": "printed_temporal -> printed_numbers (backend.py:1412-1414, GEN-4 pin 1: post-gather, integration territory); the expected predictions are the real oracle calls chained in the reference order - but the order is NOT observable through fixtures: printed_temporal keys only source_only date fields (printed_temporal.py:120-143) and printed_numbers only number/payment fields (printed_numbers.py:131-195), disjoint by field type, so a swapped chain is mutation-green; the committed order matches the reference (run_chain's normalize pair: printed_temporal then pn) and is pinned by reading, not by fixture.",
+    "plan": {
+     "record": {
+      "fields": {
+       "when": {
+        "type": "date"
+       },
+       "total": {
+        "type": "text"
+       }
+      },
+      "input": "Invoice total 42.50 due",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       },
+       "printed_temporal": {
+        "when": "date"
+       },
+       "printed_numbers": {
+        "total": {
+         "scalar": {
+          "type": "number"
+         }
+        }
+       }
+      },
+      "_ar_tasks": [
+       [
+        "total",
+        [
+         160,
+         161
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      {
+       "name": "total",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": true,
+     "head_tokens": [
+      450
+     ],
+     "head_span_types": [
+      1
+     ],
+     "head_request": {
+      "state": "Invoice total 42.50 due",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "when",
+       "date"
+      ],
+      [
+       "total",
+       "text"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Invoice total 42.50 due": [
+       900,
+       901,
+       902
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "text": "\"42.50\"",
+       "completion_tokens": 2,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ],
+        [
+         -0.3,
+         601
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      }
+     ],
+     "head_rows": [
+      0.5
+     ],
+     "head_predictions": {
+      "when": {
+       "value": "2026-1-5",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1
+      }
+     }
+    },
+    "expected": {
+     "decode_requests": [
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        160,
+        161
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      }
+     ],
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        450
+       ],
+       "span_types": [
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "decode",
+      "head_read",
+      "format_answers"
+     ],
+     "response": {
+      "answers": {
+       "when": {
+        "type": "date",
+        "value": null,
+        "valid": false,
+        "complete": true,
+        "tokens": 0,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "span": null,
+        "confidence": 0.0,
+        "log_probability": -0.10536051565782628,
+        "p_null": 0.1,
+        "printed_value": "2026-1-5",
+        "failure_reason": "not_in_source"
+       },
+       "total": {
+        "type": "text",
+        "value": 42.5,
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 2,
+        "raw": "\"42.50\"",
+        "span": [
+         14,
+         19
+        ],
+        "grounding_method": "literal_source",
+        "span_method": "unique_literal_match",
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.4965853037914095,
+        "log_probability": -0.7,
+        "confidence_method": "ar_sequence_probability",
+        "printed_value": "42.50",
+        "normalization_method": "printed_number_v1"
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 3,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 3,
+       "output_tokens": 2,
+       "passes": 2
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "a2_bounded_list_assembly",
+    "note": "the bounded view resets the overflow item (value non-null -> the source_row_bound reset, source_rows.py:132-175); the list parent assembles under the construction gate (schema.py:11/:62-104); the children stay out of the answers (body order).",
+    "plan": {
+     "record": {
+      "fields": {
+       "days": {
+        "type": "list",
+        "items": "date",
+        "max_items": 3
+       },
+       "days.item1": {
+        "type": "date"
+       },
+       "days.item2": {
+        "type": "date"
+       },
+       "days.item3": {
+        "type": "date"
+       }
+      },
+      "input": "Days listed",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       },
+       "construction": "evidence-v1"
+      },
+      "_list_source_bounds": {
+       "days": 2
+      }
+     },
+     "tasks": [],
+     "has_head": true,
+     "head_tokens": [
+      460,
+      461,
+      462
+     ],
+     "head_span_types": [
+      1,
+      1,
+      1
+     ],
+     "head_request": {
+      "state": "Days listed",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "days",
+       "list"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Days listed": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [],
+     "head_rows": [
+      0.1,
+      0.2,
+      0.3
+     ],
+     "head_predictions": {
+      "days.item1": {
+       "value": "2026-01-05",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1
+      },
+      "days.item2": {
+       "value": "2026-01-06",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.85,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.12
+      },
+      "days.item3": {
+       "value": "extra",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1
+      }
+     }
+    },
+    "expected": {
+     "decode_requests": [],
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        460,
+        461,
+        462
+       ],
+       "span_types": [
+        1,
+        1,
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "head_read",
+      "format_answers"
+     ],
+     "response": {
+      "answers": {
+       "days": {
+        "type": "list",
+        "value": [
+         "2026-01-05",
+         "2026-01-06"
+        ],
+        "confidences": [
+         0.9,
+         0.85
+        ],
+        "confidence": 0.06058800000000001
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 2,
+       "image_tokens": 0,
+       "schema_tokens": 1,
+       "input_tokens": 3,
+       "output_tokens": 0,
+       "passes": 1
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "a3_query_fields_truncated",
+    "note": "the query_fields merge (server-integration.cpp:2537-2662, backend.py:1529-1575): the child accumulation stops at the first null (none here), the parent's completeness fails on the non-null last value -> truncated true; the confidence block rides the decoder gate.",
+    "plan": {
+     "record": {
+      "fields": {
+       "days": {
+        "type": "list",
+        "items": "date",
+        "max_items": 2
+       },
+       "days.item1": {
+        "type": "date"
+       },
+       "days.item2": {
+        "type": "date"
+       }
+      },
+      "input": "Days listed",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {
+         "days": {
+          "query_fields": [
+           "days.item1",
+           "days.item2"
+          ]
+         }
+        }
+       },
+       "construction": "evidence-v1"
+      }
+     },
+     "tasks": [],
+     "has_head": true,
+     "head_tokens": [
+      470,
+      471,
+      472
+     ],
+     "head_span_types": [
+      1,
+      1,
+      1
+     ],
+     "head_request": {
+      "state": "Days listed",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "days",
+       "list"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Days listed": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [],
+     "head_rows": [
+      0.1,
+      0.2,
+      0.3
+     ],
+     "head_predictions": {
+      "days": {
+       "value": null,
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1
+      },
+      "days.item1": {
+       "value": "2026-01-05",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": [
+        3,
+        13
+       ],
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1
+      },
+      "days.item2": {
+       "value": "2026-01-06",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": [
+        14,
+        24
+       ],
+       "confidence": 0.85,
+       "log_probability": -0.16251892949777494,
+       "p_null": 0.12
+      }
+     }
+    },
+    "expected": {
+     "decode_requests": [],
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        470,
+        471,
+        472
+       ],
+       "span_types": [
+        1,
+        1,
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "head_read",
+      "format_answers"
+     ],
+     "response": {
+      "answers": {
+       "days": {
+        "type": "list",
+        "value": [
+         "2026-01-05",
+         "2026-01-06"
+        ],
+        "confidences": [
+         0.9,
+         0.85
+        ],
+        "confidence": 0.0,
+        "valid": true,
+        "complete": false,
+        "p_null": 0.1,
+        "p_null_method": "first_item_null_probability",
+        "p_nulls": [
+         0.1,
+         0.12
+        ],
+        "log_probability": -0.26787944515560125,
+        "confidence_method": "ar_sequence_probability",
+        "spans": [
+         [
+          3,
+          13
+         ],
+         [
+          14,
+          24
+         ]
+        ]
+       }
+      },
+      "truncated": true,
+      "usage": {
+       "state_tokens": 2,
+       "image_tokens": 0,
+       "schema_tokens": 1,
+       "input_tokens": 3,
+       "output_tokens": 0,
+       "passes": 1
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   }
+  ],
+  "response_fixtures": [
+   {
+    "name": "f1_wire_shape_usage",
+    "note": "the wire shape (api.py:179-201 serialize_response; pin 12): answers/truncated/usage{6 keys}; the usage is compute_usage over the full seed (server-executor.cpp:272-358): the typed item adds its prompt length to input_tokens and ZERO to output_tokens (native.py:470-504); state_tokens is the RAW encode of the input (backend.py:1584-1586).",
+    "plan": {
+     "record": {
+      "fields": {
+       "when": {
+        "type": "date"
+       },
+       "note": {
+        "type": "text"
+       },
+       "total": {
+        "type": "number"
+       }
+      },
+      "input": "note ok, total 42",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "note",
+        [
+         100,
+         101
+        ],
+        null
+       ],
+       [
+        "total",
+        [
+         110,
+         111,
+         112
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      {
+       "name": "note",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      },
+      {
+       "name": "total",
+       "grammar": {
+        "json_schema": "{\"type\": [\"number\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": true,
+     "head_tokens": [
+      400,
+      401
+     ],
+     "head_span_types": [
+      1
+     ],
+     "head_request": {
+      "state": "note ok, total 42",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "when",
+       "date"
+      ],
+      [
+       "note",
+       "text"
+      ],
+      [
+       "total",
+       "number"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "note ok, total 42": [
+       900,
+       901,
+       902
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "text": "\"note ok\"",
+       "completion_tokens": 2,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ],
+        [
+         -0.3,
+         601
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      },
+      {
+       "text": "42",
+       "completion_tokens": 3,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ],
+        [
+         -0.3,
+         601
+        ],
+        [
+         -0.2,
+         602
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      }
+     ],
+     "head_rows": [
+      0.5,
+      0.25
+     ],
+     "head_predictions": {
+      "when": {
+       "value": "2026-01-05",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1
+      }
+     }
+    },
+    "expected": {
+     "decode_requests": [
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        100,
+        101
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      },
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"number\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        110,
+        111,
+        112
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      }
+     ],
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        400,
+        401
+       ],
+       "span_types": [
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "decode",
+      "decode",
+      "head_read",
+      "format_answers"
+     ],
+     "response": {
+      "answers": {
+       "when": {
+        "type": "date",
+        "value": "2026-01-05",
+        "valid": true,
+        "complete": true,
+        "tokens": 0,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "span": null,
+        "confidence": 0.9,
+        "log_probability": -0.10536051565782628,
+        "p_null": 0.1
+       },
+       "note": {
+        "type": "text",
+        "value": "note ok",
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 2,
+        "raw": "\"note ok\"",
+        "span": [
+         0,
+         7
+        ],
+        "grounding_method": "literal_source",
+        "span_method": "unique_literal_match",
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.4965853037914095,
+        "log_probability": -0.7,
+        "confidence_method": "ar_sequence_probability"
+       },
+       "total": {
+        "type": "number",
+        "value": 42,
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 3,
+        "raw": "42",
+        "span": [
+         15,
+         17
+        ],
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.40656965974059917,
+        "log_probability": -0.8999999999999999,
+        "confidence_method": "ar_sequence_probability",
+        "span_method": "unique_literal_match"
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 3,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 7,
+       "output_tokens": 5,
+       "passes": 3
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "f2_state_text_and_strip",
+    "note": "return_state_text stamps the request's own state (backend.py:1644); the quantile strip drops the 'quantiles' key unless include_quantiles (server-integration.cpp:2687-2693, api.py:169-186).",
+    "plan": {
+     "record": {
+      "fields": {
+       "when": {
+        "type": "date"
+       }
+      },
+      "input": "Invoice dated",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      }
+     },
+     "tasks": [],
+     "has_head": true,
+     "head_tokens": [
+      480,
+      481
+     ],
+     "head_span_types": [
+      1
+     ],
+     "head_request": {
+      "state": "Invoice dated",
+      "include_quantiles": false,
+      "return_state_text": true
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "when",
+       "date"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Invoice dated": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [],
+     "head_rows": [
+      0.5,
+      0.25
+     ],
+     "head_predictions": {
+      "when": {
+       "value": "2026-01-05",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1,
+       "quantiles": {
+        "p10": 1.0,
+        "p90": 6.0
+       }
+      }
+     }
+    },
+    "expected": {
+     "decode_requests": [],
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        480,
+        481
+       ],
+       "span_types": [
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "head_read",
+      "format_answers"
+     ],
+     "response": {
+      "answers": {
+       "when": {
+        "type": "date",
+        "value": "2026-01-05",
+        "valid": true,
+        "complete": true,
+        "tokens": 0,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "span": null,
+        "confidence": 0.9,
+        "log_probability": -0.10536051565782628,
+        "p_null": 0.1
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 2,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 2,
+       "output_tokens": 0,
+       "passes": 1
+      },
+      "state_text": "Invoice dated"
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "f3_quantiles_kept",
+    "note": "include_quantiles true: the wire tail keeps the quantiles (the strip is the false branch only, server-integration.cpp:2687).",
+    "plan": {
+     "record": {
+      "fields": {
+       "when": {
+        "type": "date"
+       }
+      },
+      "input": "Invoice dated",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      }
+     },
+     "tasks": [],
+     "has_head": true,
+     "head_tokens": [
+      480,
+      481
+     ],
+     "head_span_types": [
+      1
+     ],
+     "head_request": {
+      "state": "Invoice dated",
+      "include_quantiles": true,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "when",
+       "date"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Invoice dated": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [],
+     "head_rows": [
+      0.5,
+      0.25
+     ],
+     "head_predictions": {
+      "when": {
+       "value": "2026-01-05",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1,
+       "quantiles": {
+        "p10": 1.0,
+        "p90": 6.0
+       }
+      }
+     }
+    },
+    "expected": {
+     "decode_requests": [],
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        480,
+        481
+       ],
+       "span_types": [
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "head_read",
+      "format_answers"
+     ],
+     "response": {
+      "answers": {
+       "when": {
+        "type": "date",
+        "value": "2026-01-05",
+        "valid": true,
+        "complete": true,
+        "tokens": 0,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "span": null,
+        "confidence": 0.9,
+        "log_probability": -0.10536051565782628,
+        "p_null": 0.1,
+        "quantiles": {
+         "p10": 1.0,
+         "p90": 6.0
+        }
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 2,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 2,
+       "output_tokens": 0,
+       "passes": 1
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   }
+  ],
+  "error_fixtures": [
+   {
+    "name": "x1_pass1_decode_throw_propagates",
+    "note": "the decode seam exception propagates unchanged (server-generative-decode.h:355; the stage semantics apply upstream).",
+    "plan": {
+     "record": {
+      "fields": {
+       "note": {
+        "type": "text"
+       }
+      },
+      "input": "Some note here",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "note",
+        [
+         100,
+         101
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      {
+       "name": "note",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": false,
+     "head_tokens": [],
+     "head_span_types": [],
+     "head_request": {
+      "state": "Some note here",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "note",
+       "text"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Some note here": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "throw": "scripted decode failure"
+      }
+     ]
+    },
+    "expected": {
+     "error": {
+      "message": "scripted decode failure"
+     }
+    }
+   },
+   {
+    "name": "x2_stage_a_runner_throw_propagates",
+    "note": "stage a PROPAGATES (the reference's ClairInferenceError equivalent, server-executor.h:120-122): the recovery decode failure escapes run_chain.",
+    "plan": {
+     "record": {
+      "fields": {
+       "note": {
+        "type": "text"
+       }
+      },
+      "input": "Some note here",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "note",
+        [
+         910,
+         911,
+         912,
+         900,
+         901
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      {
+       "name": "note",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": false,
+     "head_tokens": [],
+     "head_span_types": [],
+     "head_request": {
+      "state": "Some note here",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "note",
+       "text"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Some note here": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 4096,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "text": "null",
+       "completion_tokens": 3,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      },
+      {
+       "throw": "scripted recovery failure"
+      }
+     ]
+    },
+    "expected": {
+     "error": {
+      "message": "scripted recovery failure"
+     }
+    }
+   },
+   {
+    "name": "x3_stage_c_runner_throw_propagates",
+    "note": "stage c PROPAGATES: the fallback decode failure escapes run_chain (the fallback_record selection, server-executor.cpp:972-998).",
+    "plan": {
+     "record": {
+      "fields": {
+       "vendor": {
+        "type": "date"
+       }
+      },
+      "input": "Vendor: Gamma",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_identifier_spelling_fallback": {
+       "input": "Vendor: Gamma",
+       "fields": {
+        "vendor": {
+         "type": "text"
+        }
+       },
+       "_ar_source": true,
+       "_ar_tasks": [
+        [
+         "vendor",
+         [
+          300,
+          301
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     "tasks": [],
+     "has_head": true,
+     "head_tokens": [
+      440
+     ],
+     "head_span_types": [
+      1
+     ],
+     "head_request": {
+      "state": "Vendor: Gamma",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "vendor",
+       "date"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Vendor: Gamma": [
+       900,
+       901,
+       902
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "throw": "scripted fallback failure"
+      }
+     ],
+     "head_rows": [
+      0.5
+     ],
+     "head_predictions": {
+      "vendor": {
+       "value": null,
+       "valid": false,
+       "complete": false,
+       "tokens": 7,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.0,
+       "p_null": 0.9,
+       "failure_reason": "invalid_identifier_spelling"
+      }
+     }
+    },
+    "expected": {
+     "error": {
+      "message": "scripted fallback failure"
+     }
+    }
+   },
+   {
+    "name": "x4_date_supplement_swallow_traced",
+    "note": "the names filter (the current value not in the source support, server-executor.cpp:1078-1099) fires stage d; the runner's dated/date_eos contract miss throws; the swallow is traced (fired + swallowed + the exact message), the response still serializes, stage e still runs.",
+    "plan": {
+     "record": {
+      "fields": {
+       "when": {
+        "type": "date"
+       }
+      },
+      "input": "Invoice dated 2026-01-05",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_date_supplement": {
+       "source_text": "Invoice dated 2026-01-05",
+       "names": [
+        "when"
+       ],
+       "dated": {
+        "_ar_tasks": []
+       }
+      }
+     },
+     "tasks": [],
+     "has_head": true,
+     "head_tokens": [
+      490,
+      491
+     ],
+     "head_span_types": [
+      1
+     ],
+     "head_request": {
+      "state": "Invoice dated 2026-01-05",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "when",
+       "date"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Invoice dated 2026-01-05": [
+       900,
+       901,
+       902,
+       903
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [],
+     "head_rows": [
+      0.5,
+      0.25
+     ],
+     "head_predictions": {
+      "when": {
+       "value": "2026-03-04",
+       "valid": true,
+       "complete": true,
+       "tokens": 0,
+       "decoder": "parallel-ar-json-scalar-v1",
+       "span": null,
+       "confidence": 0.9,
+       "log_probability": -0.10536051565782628,
+       "p_null": 0.1
+      }
+     }
+    },
+    "expected": {
+     "head_calls": [
+      {
+       "prompt_tokens": [
+        490,
+        491
+       ],
+       "span_types": [
+        1
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "head_read",
+      "format_answers"
+     ],
+     "response": {
+      "answers": {
+       "when": {
+        "type": "date",
+        "value": "2026-03-04",
+        "valid": true,
+        "complete": true,
+        "tokens": 0,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "span": null,
+        "confidence": 0.9,
+        "log_probability": -0.10536051565782628,
+        "p_null": 0.1
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 4,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 2,
+       "output_tokens": 0,
+       "passes": 1
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": true,
+       "swallowed": true,
+       "error": "date runner: the supplement lacks dated/date_eos",
+       "budget_ms": null
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "x5_receipt_totals_swallow_traced",
+    "note": "the receipt runner's selector_encode caller contract (server-integration.cpp:1855-1860): the throw is swallowed + traced (never silent), the response still serializes.",
+    "plan": {
+     "record": {
+      "fields": {
+       "total": {
+        "type": "text"
+       }
+      },
+      "input": "Total 42.50 due",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "total",
+        [
+         150,
+         151
+        ],
+        null
+       ]
+      ],
+      "_receipt_sum_fields": [
+       "total"
+      ]
+     },
+     "tasks": [
+      {
+       "name": "total",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": false,
+     "head_tokens": [],
+     "head_span_types": [],
+     "head_request": {
+      "state": "Total 42.50 due",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "total",
+       "text"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Total 42.50 due": [
+       900,
+       901,
+       902
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [
+      {
+       "text": "\"42.50\"",
+       "completion_tokens": 2,
+       "finished_by_stop": true,
+       "matched_stop_token": 500,
+       "output_token_logprobs": [
+        [
+         -0.4,
+         600
+        ],
+        [
+         -0.3,
+         601
+        ]
+       ],
+       "first_token_logprobs": [
+        [
+         -0.6931471805599453,
+         501
+        ]
+       ]
+      }
+     ]
+    },
+    "expected": {
+     "decode_requests": [
+      {
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "prompt_tokens": [
+        150,
+        151
+       ],
+       "max_new_tokens": 256,
+       "stop_token_ids": [
+        500
+       ],
+       "score_ids": [
+        501
+       ]
+      }
+     ],
+     "seam_kinds": [
+      "decode"
+     ],
+     "response": {
+      "answers": {
+       "total": {
+        "type": "text",
+        "value": "42.50",
+        "valid": true,
+        "complete": true,
+        "decoder": "parallel-ar-json-scalar-v1",
+        "tokens": 2,
+        "raw": "\"42.50\"",
+        "span": [
+         6,
+         11
+        ],
+        "grounding_method": "literal_source",
+        "span_method": "unique_literal_match",
+        "p_null": 0.5,
+        "p_null_method": "ar_first_token_null_probability",
+        "confidence": 0.4965853037914095,
+        "log_probability": -0.7,
+        "confidence_method": "ar_sequence_probability"
+       }
+      },
+      "truncated": false,
+      "usage": {
+       "state_tokens": 3,
+       "image_tokens": 0,
+       "schema_tokens": 0,
+       "input_tokens": 2,
+       "output_tokens": 2,
+       "passes": 2
+      }
+     },
+     "trace": [
+      {
+       "stage": "null_recovery",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "row_omission",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "identifier_fallback",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "date_supplement",
+       "fired": false,
+       "swallowed": false,
+       "error": "",
+       "budget_ms": 0
+      },
+      {
+       "stage": "receipt_totals",
+       "fired": true,
+       "swallowed": true,
+       "error": "receipt runner: the selector_encode seam is required (caller contract)",
+       "budget_ms": null
+      }
+     ]
+    }
+   },
+   {
+    "name": "x6_reject_retirement_generated_types",
+    "note": "the two head-only rejects retire (server-extraction.cpp:722-723/:839 -> routing): the generated types + the non-date list answer instead of 4xx; parse_request accepts (the consumer pins no-throw + the generated set).",
+    "bodies": [
+     {
+      "body": {
+       "state": "Text with a number 42.",
+       "fields": {
+        "note": {
+         "type": "text"
+        },
+        "total": {
+         "type": "number"
+        },
+        "flag": {
+         "type": "boolean"
+        },
+        "choice": {
+         "type": "enum",
+         "enum": [
+          "a",
+          "b"
+         ]
+        },
+        "obj": {
+         "type": "object",
+         "properties": {
+          "x": {
+           "type": "number"
+          }
+         }
+        }
+       }
+      },
+      "generated_names": [
+       "note",
+       "total",
+       "flag",
+       "choice",
+       "obj"
+      ]
+     },
+     {
+      "body": {
+       "state": "Days listed.",
+       "fields": {
+        "days": {
+         "type": "list",
+         "items": "text",
+         "max_items": 2
+        }
+       }
+      },
+      "generated_names": [
+       "days"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "x7_head_seams_contract",
+    "note": "has_head without the head_read + format_answers seams is a caller contract violation -> loud std::runtime_error, never a silent empty answer (server-integration.h:213-215).",
+    "plan": {
+     "record": {
+      "fields": {
+       "when": {
+        "type": "date"
+       }
+      },
+      "input": "Invoice dated",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      }
+     },
+     "tasks": [],
+     "has_head": true,
+     "head_tokens": [
+      400
+     ],
+     "head_span_types": [
+      1
+     ],
+     "head_request": {
+      "state": "Invoice dated",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "when",
+       "date"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Invoice dated": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [],
+     "omit_head_seams": true
+    },
+    "expected": {
+     "error": {
+      "message": "run_chain: has_head requires the head_read + format_answers seams (caller contract)"
+     }
+    }
+   },
+   {
+    "name": "x8_decode_seam_contract",
+    "note": "AR tasks without the decode seam is a caller contract violation -> loud std::runtime_error (server-integration.cpp:2102-2106).",
+    "plan": {
+     "record": {
+      "fields": {
+       "note": {
+        "type": "text"
+       }
+      },
+      "input": "Some note here",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "note",
+        [
+         100,
+         101
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      {
+       "name": "note",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": false,
+     "head_tokens": [],
+     "head_span_types": [],
+     "head_request": {
+      "state": "Some note here",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "note",
+       "text"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Some note here": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 0,
+     "head_truncated": false,
+     "decode_script": [],
+     "omit_decode": true
+    },
+    "expected": {
+     "error": {
+      "message": "run_chain: the decode seam is required for AR tasks (caller contract)"
+     }
+    }
+   },
+   {
+    "name": "x9_f3_length_gate",
+    "note": "the F3 gate fires BEFORE any decode (server-integration.cpp:2108-2126): the exact reference message, the S6 admission maps it to the per-request 400.",
+    "plan": {
+     "record": {
+      "fields": {
+       "note": {
+        "type": "text"
+       }
+      },
+      "input": "Some note here",
+      "_ar_source": true,
+      "_meta": {
+       "extraction_contract": {
+        "fields": {}
+       }
+      },
+      "_ar_tasks": [
+       [
+        "note",
+        [
+         100,
+         101,
+         102
+        ],
+        null
+       ]
+      ]
+     },
+     "tasks": [
+      {
+       "name": "note",
+       "grammar": {
+        "json_schema": "{\"type\": [\"string\", \"null\"]}"
+       },
+       "inventory": false
+      }
+     ],
+     "has_head": false,
+     "head_tokens": [],
+     "head_span_types": [],
+     "head_request": {
+      "state": "Some note here",
+      "include_quantiles": false,
+      "return_state_text": false
+     },
+     "forecasts": {},
+     "answer_fields": [
+      [
+       "note",
+       "text"
+      ]
+     ],
+     "admission_ms": 0
+    },
+    "seams": {
+     "encode_vocab": {
+      "Some note here": [
+       900,
+       901
+      ],
+      "Extract the requested value from the supplied input, following the field instructions and scope.": [
+       910,
+       911,
+       912
+      ],
+      "Answer the requested field using the supplied input and field instructions. Perform any required arithmetic, reasoning, normalization, or unit conversion. A computable answer is available even when it is not written literally in the source.": [
+       920,
+       921
+      ],
+      "Answer the requested field using the supplied input and field instructions. Copy the matching source value exactly. Check labels, surrounding context and requested entity. Do not calculate, convert units, complete a name, or substitute a related field. Return the value if it is explicitly present; return null if it is absent.": [
+       930,
+       931
+      ]
+     },
+     "token_ids": {
+      "ar_eos": 500,
+      "<|im_end|>": 500,
+      "null": 501,
+      "false": 502
+     },
+     "max_length": 2,
+     "head_truncated": false,
+     "decode_script": []
+    },
+    "expected": {
+     "error": {
+      "message": "AR input exceeds the model context; no input was truncated"
+     }
+    }
+   }
+  ]
+ }
+}

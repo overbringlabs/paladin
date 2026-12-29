@@ -1,0 +1,49 @@
+{
+  "fixture": "receipts/case-06-table",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "merchant": "Ironside Hardware",
+    "date": "2026-12-08",
+    "rows": [
+      {
+        "item": "Nails, 60mm box",
+        "qty": 50,
+        "unit_price": 0.1,
+        "amount": 5.0
+      },
+      {
+        "item": "Hinges, pair",
+        "qty": 12,
+        "unit_price": 1.25,
+        "amount": 15.0
+      },
+      {
+        "item": "Screws, pack 100",
+        "qty": 200,
+        "unit_price": 0.02,
+        "amount": 4.0
+      },
+      {
+        "item": "Tape, 48m",
+        "qty": 6,
+        "unit_price": 2.1,
+        "amount": 12.6
+      }
+    ],
+    "subtotal": 36.6,
+    "discount": 1.6,
+    "total": 35.0
+  },
+  "basis": "ground_truth entries are the render parameters of image.* : generators/gen_receipts.py drew exactly these strings and numbers. The oracle (deferred) compares paladin and reference outputs to these.",
+  "image": {
+    "file": "image.png",
+    "format": "image/png",
+    "width": 760,
+    "height": 498,
+    "bytes": 29072
+  },
+  "note": "Table-shaped image: targets the image_rows / image_table_rows row heuristics."
+}

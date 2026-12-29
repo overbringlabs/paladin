@@ -1,0 +1,9828 @@
+{
+ "meta": {
+  "module": "grounding",
+  "reference": "/tmp/clairic-ref/clairic_runtime/grounding.py",
+  "reference_sha256": "4c12758b8ca39b658f322b05689d0f7f57664aab120d9576661aa3ac00f3b24a",
+  "model_reference": "/tmp/clairic-ref/clairic_runtime/model.py",
+  "model_reference_sha256": "48ab5a6cd9f7c6928901a07c610d664de09df4f1c52a7c6f291549f170e3a82f",
+  "fuzz_seed": 20261215,
+  "python": "3.10.13",
+  "generated": "2026-12-17",
+  "generator": "tests/heuristics/gen_grounding.py",
+  "consumer": "tests/test-grounding.cpp"
+ },
+ "sections": {
+  "state_only": [
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from the state text only."
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from state text only"
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from accompanying text only"
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from the accompanying state text only"
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "FROM THE STATE TEXT ONLY"
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "supplied in the accompanying state text"
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "from the state text only"
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "list",
+     "instructions": "from the state text only"
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": ""
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use the text"
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "xfrom the state text only"
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from the state text onlyx"
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "do not use the state text from the state text only"
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "excluding the state text from the state text only"
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "ignore the state text from the state text only"
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "do not use the state text; from the state text only"
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "ignore everything; from the state text only"
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "return null if not printed; from the state text only"
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "return null if absent. from the state text only"
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "if the state is unclear, return null if absent; from the state text only"
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "supplied in the accompanying state text, return null only if missing."
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "return null only if missing; from the state text only"
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "unless told, return null if absent; from the state text only"
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from the state text only",
+     "knowledge": true
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from the state text only",
+     "knowledge": "yes"
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from the state text only",
+     "knowledge": [
+      0
+     ]
+    },
+    "state_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from the state text only",
+     "knowledge": 0
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from the state text only",
+     "knowledge": []
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from the state text only",
+     "knowledge": false
+    },
+    "state_only": true
+   },
+   {
+    "spec": {
+     "instructions": "from the state text only"
+    },
+    "error_state_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    }
+   }
+  ],
+  "document_only": [
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use only the supplied document"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use the supplied document only"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "from the supplied document only"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use only this note"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use only provided text"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "provided text only"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use only the document"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use only the text"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use this document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use only the supplied spreadsheet"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "use only the supplied document"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "Use Only The Supplied Document"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "never use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "don't use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "do not use only the supplied document; use only the supplied document"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "ignore the rules; use only the supplied document"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "excluding everything, use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use only the supplied document; never mind it"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "calculate the total from the supplied document only"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "sum the values; use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "how many rows; use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "how much; use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "5 + 3; use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "a × b; use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "the ratio of x; use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "50 percent; use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "subtract the rest; use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "number of items; use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "count the rows; use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "calculate the total from the supplied document only"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "number",
+     "instructions": "5 - 3; use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "if needed, use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "unless told otherwise, use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "compare and use only the supplied document"
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "return null if absent; use only the supplied document"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "return null only if missing. use only the supplied document"
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use only the supplied document",
+     "knowledge": true
+    },
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "use only the supplied document",
+     "knowledge": 0
+    },
+    "document_only": true
+   },
+   {
+    "spec": {
+     "instructions": "use only the supplied document"
+    },
+    "error_document_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    }
+   }
+  ],
+  "numeral_convention": [
+   {
+    "text": "",
+    "expected": null
+   },
+   {
+    "text": "no numerals here",
+    "expected": null
+   },
+   {
+    "text": "1,234.56",
+    "expected": "us"
+   },
+   {
+    "text": "1,234.56 and 2,345.67",
+    "expected": "us"
+   },
+   {
+    "text": "1.234,56",
+    "expected": "eu"
+   },
+   {
+    "text": "1.234,56 und 2.345,67",
+    "expected": "eu"
+   },
+   {
+    "text": "1.234,56 and 1,234.56",
+    "expected": null
+   },
+   {
+    "text": "1 234 567",
+    "expected": null
+   },
+   {
+    "text": "Rechnung über 1.234,56",
+    "expected": "eu"
+   },
+   {
+    "text": "1.234,56",
+    "expected": "eu"
+   },
+   {
+    "text": "1,234.56 USD",
+    "expected": "us"
+   },
+   {
+    "text": "Rechnung",
+    "expected": "eu"
+   },
+   {
+    "text": "Albarán 1.234,56",
+    "expected": "eu"
+   },
+   {
+    "text": "Factuur en Pakbon",
+    "expected": "eu"
+   },
+   {
+    "text": "Mexico 1,234.56",
+    "expected": "us"
+   },
+   {
+    "text": "México invoice 1.234,56",
+    "expected": "eu"
+   },
+   {
+    "text": "México Rechnung 1.234,56",
+    "expected": "eu"
+   },
+   {
+    "text": "comma separates the thousands: 1,234.56",
+    "expected": "us"
+   },
+   {
+    "text": "European notation: 1.234,56",
+    "expected": "eu"
+   },
+   {
+    "text": "decimal comma used",
+    "expected": "eu"
+   },
+   {
+    "text": "comma decimals",
+    "expected": "eu"
+   },
+   {
+    "text": "dot decimals",
+    "expected": "us"
+   },
+   {
+    "text": "comma separates the thousands and the decimal comma",
+    "expected": null
+   },
+   {
+    "text": "1.234,56 with 2.345,67 and 3.456,78",
+    "expected": "eu"
+   },
+   {
+    "text": "total 1,234.56 plus 2,345.67 equals 3,580.23",
+    "expected": "us"
+   }
+  ],
+  "numeral_values": [
+   {
+    "printed": "1,234.56",
+    "convention": "us",
+    "expected": [
+     {
+      "digits": "123456",
+      "exp": -2,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234.56"
+    ]
+   },
+   {
+    "printed": "1,234.56",
+    "convention": "eu",
+    "expected": [
+     {
+      "digits": "123456",
+      "exp": -2,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234.56"
+    ]
+   },
+   {
+    "printed": "1,234.56",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "123456",
+      "exp": -2,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234.56"
+    ]
+   },
+   {
+    "printed": "1.234,56",
+    "convention": "eu",
+    "expected": [
+     {
+      "digits": "123456",
+      "exp": -2,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234.56"
+    ]
+   },
+   {
+    "printed": "1.234,56",
+    "convention": "us",
+    "expected": [
+     {
+      "digits": "123456",
+      "exp": -2,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234.56"
+    ]
+   },
+   {
+    "printed": "1.234,56",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "123456",
+      "exp": -2,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234.56"
+    ]
+   },
+   {
+    "printed": "1234",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "1234",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234"
+    ]
+   },
+   {
+    "printed": "1234",
+    "convention": "us",
+    "expected": [
+     {
+      "digits": "1234",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234"
+    ]
+   },
+   {
+    "printed": "1234",
+    "convention": "eu",
+    "expected": [
+     {
+      "digits": "1234",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234"
+    ]
+   },
+   {
+    "printed": "1 234",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "1234",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234"
+    ]
+   },
+   {
+    "printed": "1 234",
+    "convention": "eu",
+    "expected": [
+     {
+      "digits": "1234",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234"
+    ]
+   },
+   {
+    "printed": "1'234",
+    "convention": "eu",
+    "expected": [
+     {
+      "digits": "1234",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234"
+    ]
+   },
+   {
+    "printed": "1.234.567",
+    "convention": "eu",
+    "expected": [
+     {
+      "digits": "1234567",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234567"
+    ]
+   },
+   {
+    "printed": "1,234,567",
+    "convention": "us",
+    "expected": [
+     {
+      "digits": "1234567",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234567"
+    ]
+   },
+   {
+    "printed": "0.5",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "5",
+      "exp": -1,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "0.5"
+    ]
+   },
+   {
+    "printed": ".5",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "5",
+      "exp": -1,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "0.5"
+    ]
+   },
+   {
+    "printed": "12,34",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "1234",
+      "exp": -2,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "12.34"
+    ]
+   },
+   {
+    "printed": "1,23",
+    "convention": "us",
+    "expected": [
+     {
+      "digits": "123",
+      "exp": -2,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1.23"
+    ]
+   },
+   {
+    "printed": "1.000",
+    "convention": "eu",
+    "expected": [
+     {
+      "digits": "1",
+      "exp": 3,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1000"
+    ]
+   },
+   {
+    "printed": "1.000",
+    "convention": "us",
+    "expected": [
+     {
+      "digits": "1",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1.000"
+    ]
+   },
+   {
+    "printed": "1,000",
+    "convention": "us",
+    "expected": [
+     {
+      "digits": "1",
+      "exp": 3,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1000"
+    ]
+   },
+   {
+    "printed": "1,000",
+    "convention": "eu",
+    "expected": [
+     {
+      "digits": "1",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1.000"
+    ]
+   },
+   {
+    "printed": "1,234.5",
+    "convention": "us",
+    "expected": [
+     {
+      "digits": "12345",
+      "exp": -1,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234.5"
+    ]
+   },
+   {
+    "printed": "1,234.56,789",
+    "convention": "us",
+    "expected": [],
+    "value_strs": []
+   },
+   {
+    "printed": "1234.5678.90",
+    "convention": null,
+    "expected": [],
+    "value_strs": []
+   },
+   {
+    "printed": "-1234",
+    "convention": null,
+    "expected": [],
+    "value_strs": []
+   },
+   {
+    "printed": " 123",
+    "convention": null,
+    "expected": [],
+    "value_strs": []
+   },
+   {
+    "printed": "١٢٣٤",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "1234",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234"
+    ]
+   },
+   {
+    "printed": "١٢٣٤.٥٦",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "123456",
+      "exp": -2,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234.56"
+    ]
+   },
+   {
+    "printed": "١٢٣٤٫٥٦",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "123456",
+      "exp": -2,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1234.56"
+    ]
+   },
+   {
+    "printed": "١٢٣٤٬٥٦٧",
+    "convention": null,
+    "expected": [],
+    "value_strs": []
+   },
+   {
+    "printed": "1٫234",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "1234",
+      "exp": -3,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "1.234"
+    ]
+   },
+   {
+    "printed": "00.50",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "5",
+      "exp": -1,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "0.50"
+    ]
+   },
+   {
+    "printed": "0",
+    "convention": null,
+    "expected": [
+     {
+      "digits": "",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "0"
+    ]
+   },
+   {
+    "printed": "000",
+    "convention": "eu",
+    "expected": [
+     {
+      "digits": "",
+      "exp": 0,
+      "neg": false
+     }
+    ],
+    "value_strs": [
+     "0"
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "source": "Total 1,234.56 USD",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234.56",
+      "spans": [
+       [
+        6,
+        14
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "(1,234.56)",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": true
+      },
+      "value_str": "-1234.56",
+      "spans": [
+       [
+        0,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "-5",
+    "expected": [
+     {
+      "value": {
+       "digits": "5",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-5",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "5 - 3",
+    "expected": [
+     {
+      "value": {
+       "digits": "5",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "5",
+      "spans": [
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "3",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "3",
+      "spans": [
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "5 -3",
+    "expected": [
+     {
+      "value": {
+       "digits": "5",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "5",
+      "spans": [
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "3",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "3",
+      "spans": [
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "-3 and 5",
+    "expected": [
+     {
+      "value": {
+       "digits": "3",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-3",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "5",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "5",
+      "spans": [
+       [
+        7,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "x-3",
+    "expected": [
+     {
+      "value": {
+       "digits": "3",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "3",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "$-5",
+    "expected": [
+     {
+      "value": {
+       "digits": "5",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-5",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "(12)",
+    "expected": [
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-12",
+      "spans": [
+       [
+        0,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1.234,56 EUR and 1,234.56 USD",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234.56",
+      "spans": [
+       [
+        0,
+        8
+       ],
+       [
+        17,
+        25
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1.5e308",
+    "expected": [
+     {
+      "value": {
+       "digits": "15",
+       "exp": 307,
+       "neg": false
+      },
+      "value_str": "150000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0",
+      "spans": [
+       [
+        0,
+        7
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "2e400",
+    "expected": []
+   },
+   {
+    "source": "1e12345",
+    "expected": []
+   },
+   {
+    "source": "1.5E-300",
+    "expected": [
+     {
+      "value": {
+       "digits": "15",
+       "exp": -301,
+       "neg": false
+      },
+      "value_str": "1.5E-300",
+      "spans": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "100.0",
+    "expected": [
+     {
+      "value": {
+       "digits": "1",
+       "exp": 2,
+       "neg": false
+      },
+      "value_str": "100.0",
+      "spans": [
+       [
+        0,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "0.0",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0.0",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1 234 567",
+    "expected": [
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        0,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "المبلغ ١٢٣٤٫٥٦",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234.56",
+      "spans": [
+       [
+        7,
+        14
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "12,34 56",
+    "expected": [
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        3,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "56",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "56",
+      "spans": [
+       [
+        6,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1,234.56",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234.56",
+      "spans": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "price: (1,234.56) net",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": true
+      },
+      "value_str": "-1234.56",
+      "spans": [
+       [
+        7,
+        17
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "a + b",
+    "expected": []
+   },
+   {
+    "source": "1,234.56 and 2,345.67",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234.56",
+      "spans": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "234567",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "2345.67",
+      "spans": [
+       [
+        13,
+        21
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "50 % of 1,000 is 500",
+    "expected": [
+     {
+      "value": {
+       "digits": "5",
+       "exp": 1,
+       "neg": false
+      },
+      "value_str": "50",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1",
+       "exp": 3,
+       "neg": false
+      },
+      "value_str": "1000",
+      "spans": [
+       [
+        8,
+        13
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1.000",
+      "spans": [
+       [
+        8,
+        13
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "5",
+       "exp": 2,
+       "neg": false
+      },
+      "value_str": "500",
+      "spans": [
+       [
+        17,
+        20
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1.234,56 und 2.345,67",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234.56",
+      "spans": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "234567",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "2345.67",
+      "spans": [
+       [
+        13,
+        21
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "x 12 y 34 z",
+    "expected": [
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        2,
+        4
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        7,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "-−5",
+    "expected": [
+     {
+      "value": {
+       "digits": "5",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-5",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1,234,567.89",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456789",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234567.89",
+      "spans": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "item 42, row 7 of 10",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        5,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        13,
+        14
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1",
+       "exp": 1,
+       "neg": false
+      },
+      "value_str": "10",
+      "spans": [
+       [
+        18,
+        20
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "€1 234 567",
+    "expected": [
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        0,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1e3 2e4",
+    "expected": [
+     {
+      "value": {
+       "digits": "1",
+       "exp": 3,
+       "neg": false
+      },
+      "value_str": "1000",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "4",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "4",
+      "spans": [
+       [
+        6,
+        7
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "0.0000001",
+    "expected": [
+     {
+      "value": {
+       "digits": "1",
+       "exp": -7,
+       "neg": false
+      },
+      "value_str": "1E-7",
+      "spans": [
+       [
+        0,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "123456789012345678901234567890123456789012345678901234567890",
+    "expected": [
+     {
+      "value": {
+       "digits": "12345678901234567890123456789012345678901234567890123456789",
+       "exp": 1,
+       "neg": false
+      },
+      "value_str": "123456789012345678901234567890123456789012345678901234567890",
+      "spans": [
+       [
+        0,
+        60
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1.23456789012345678901234567890e10",
+    "expected": []
+   },
+   {
+    "source": "(5) and (-5)",
+    "expected": [
+     {
+      "value": {
+       "digits": "5",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "5",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "5",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-5",
+      "spans": [
+       [
+        8,
+        12
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "see 1,234.56; not 2,345.67",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234.56",
+      "spans": [
+       [
+        4,
+        12
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "234567",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "2345.67",
+      "spans": [
+       [
+        18,
+        26
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "fuzz_numbers": [
+   {
+    "source": "1234567\n−12; ; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        0,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-12",
+      "spans": [
+       [
+        8,
+        11
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "٫1",
+    "expected": [
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "%, e3007\n 42\t٬1234567 ",
+    "expected": [
+     {
+      "value": {
+       "digits": "3007",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "3007",
+      "spans": [
+       [
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        10,
+        12
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        14,
+        21
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ", '123. EUR9",
+    "expected": [
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        3,
+        6
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        11,
+        12
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "34¥0,2345",
+    "expected": [
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": -4,
+       "neg": false
+      },
+      "value_str": "0.2345",
+      "spans": [
+       [
+        2,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "€9;  1USD−00. \t",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        5,
+        6
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        9,
+        12
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "9 1.234,56,  1234567e31,234.56",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1234",
+       "exp": -3,
+       "neg": false
+      },
+      "value_str": "1.234",
+      "spans": [
+       [
+        2,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1234",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234",
+      "spans": [
+       [
+        2,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "56",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "56",
+      "spans": [
+       [
+        8,
+        10
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 31,
+       "neg": false
+      },
+      "value_str": "12345670000000000000000000000000000000",
+      "spans": [
+       [
+        13,
+        23
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "total",
+    "expected": []
+   },
+   {
+    "source": "34\ne999991,234.56",
+    "expected": [
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "999991",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "999991",
+      "spans": [
+       [
+        4,
+        10
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "23456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "234.56",
+      "spans": [
+       [
+        11,
+        17
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "$123 \n0¥1234567 e99999",
+    "expected": [
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        0,
+        4
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        6,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        7,
+        15
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "99999",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "99999",
+      "spans": [
+       [
+        17,
+        22
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "EUR$007007",
+    "expected": [
+     {
+      "value": {
+       "digits": "7007",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7007",
+      "spans": [
+       [
+        3,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 1 (2345)007Rechnung,007, ",
+    "expected": [
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        9,
+        12
+       ],
+       [
+        21,
+        24
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " ",
+    "expected": []
+   },
+   {
+    "source": "'1; . \t¥123 \n 0",
+    "expected": [
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        7,
+        11
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        14,
+        15
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "e99999 México\ntotal,00 ",
+    "expected": [
+     {
+      "value": {
+       "digits": "99999",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "99999",
+      "spans": [
+       [
+        1,
+        6
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        20,
+        22
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "€2345 E+308",
+    "expected": [
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        0,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "308",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "308",
+      "spans": [
+       [
+        7,
+        11
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "total+007'34\n",
+    "expected": []
+   },
+   {
+    "source": "\t",
+    "expected": []
+   },
+   {
+    "source": ". ,  1E+30800−987654321",
+    "expected": [
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        13,
+        23
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "\t,123, ",
+    "expected": [
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 00¥1",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        3,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "12¥34; 123",
+    "expected": [
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        2,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        7,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ",987654321\n",
+    "expected": [
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        1,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "123٫1 00712, e-4; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "1231",
+       "exp": -1,
+       "neg": false
+      },
+      "value_str": "123.1",
+      "spans": [
+       [
+        0,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "712",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "712",
+      "spans": [
+       [
+        6,
+        11
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "4",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "4",
+      "spans": [
+       [
+        14,
+        16
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ")123 123",
+    "expected": [
+     {
+      "value": {
+       "digits": "123123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123123",
+      "spans": [
+       [
+        1,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 42\n٫987654321",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        5,
+        14
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "987654321. 987654321)1e99999, 1",
+    "expected": [
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        0,
+        9
+       ],
+       [
+        11,
+        20
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        30,
+        31
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "12. (1e-40",
+    "expected": [
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1",
+       "exp": -40,
+       "neg": false
+      },
+      "value_str": "1E-40",
+      "spans": [
+       [
+        5,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ")007\t'2345\n0\t0",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        1,
+        4
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        6,
+        10
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        11,
+        12
+       ],
+       [
+        13,
+        14
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "007. %007",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        0,
+        3
+       ],
+       [
+        6,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "-007 0−00. ",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-7",
+      "spans": [
+       [
+        0,
+        4
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        5,
+        6
+       ],
+       [
+        6,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "total, 2345)2345",
+    "expected": [
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        7,
+        11
+       ],
+       [
+        12,
+        16
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ",0€2345 1,234.56. ",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        2,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        8,
+        9
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "23456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "234.56",
+      "spans": [
+       [
+        10,
+        16
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "9",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 42",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "\n\t0 ; \n",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "(9€34",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "EUR12. )007",
+    "expected": [
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        3,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        8,
+        11
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 123; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "−0. 1,234.56 123\t, 123",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "-0",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        4,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "23456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "234.56",
+      "spans": [
+       [
+        6,
+        12
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        13,
+        16
+       ],
+       [
+        19,
+        22
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "0)12\n. −9",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        2,
+        4
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-9",
+      "spans": [
+       [
+        7,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 987654321٬9¥12\n$12; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        12,
+        15
+       ],
+       [
+        16,
+        19
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "'9e-4",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": -4,
+       "neg": false
+      },
+      "value_str": "0.0009",
+      "spans": [
+       [
+        1,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "34٫34; 9",
+    "expected": [
+     {
+      "value": {
+       "digits": "3434",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "34.34",
+      "spans": [
+       [
+        0,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        7,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "€123\t987654321\ne3\ne99999-987654321\t",
+    "expected": [
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        0,
+        4
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        5,
+        14
+       ],
+       [
+        24,
+        34
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "3",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "3",
+      "spans": [
+       [
+        16,
+        17
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "99999",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "99999",
+      "spans": [
+       [
+        19,
+        24
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ",   123Rechnung2345; \t",
+    "expected": [
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        4,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        15,
+        19
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "0, 2345",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        3,
+        7
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "\n; −42, \t−1234567 ",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-42",
+      "spans": [
+       [
+        3,
+        6
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-1234567",
+      "spans": [
+       [
+        9,
+        17
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "42(42\n9 ",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        6,
+        7
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "00;  42¥12)12",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        5,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        7,
+        10
+       ],
+       [
+        11,
+        13
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "total; ",
+    "expected": []
+   },
+   {
+    "source": "+0042'123",
+    "expected": []
+   },
+   {
+    "source": "2345, , ",
+    "expected": [
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        0,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "Rechnungtotal;  1234567 \t 12\t",
+    "expected": [
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        16,
+        23
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        26,
+        28
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 0EUR\nRechnung",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "¥007; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        0,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ", EUR\ttotal12\t; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        11,
+        13
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "% ",
+    "expected": []
+   },
+   {
+    "source": "€123\n; 2345",
+    "expected": [
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        0,
+        4
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        7,
+        11
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "34; 00\n−007, .2345, ",
+    "expected": [
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        4,
+        6
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-7",
+      "spans": [
+       [
+        7,
+        11
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": -4,
+       "neg": false
+      },
+      "value_str": "0.2345",
+      "spans": [
+       [
+        13,
+        18
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1.234,56\t−2345-123 ",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234.56",
+      "spans": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        9,
+        14
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        14,
+        18
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "%\n.987654321e99999Rechnung",
+    "expected": []
+   },
+   {
+    "source": "1\t1\n",
+    "expected": [
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "\t. 123(34\t",
+    "expected": [
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        3,
+        6
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        7,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 9 00+123+00$0. ",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        3,
+        5
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        12,
+        14
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        5,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1234567\n, ; \t+42e3 ",
+    "expected": [
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        0,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "42",
+       "exp": 3,
+       "neg": false
+      },
+      "value_str": "42000",
+      "spans": [
+       [
+        13,
+        18
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ", ٫1total\t",
+    "expected": [
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "-007\t% 007; ; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-7",
+      "spans": [
+       [
+        0,
+        4
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        7,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "−9+0\t",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-9",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ")9 total; −2345",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-2345",
+      "spans": [
+       [
+        10,
+        15
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "México−9, ٬2345123, ",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        6,
+        8
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345123",
+      "spans": [
+       [
+        11,
+        18
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "¥42e99999 \t.007; ,42\n",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": -3,
+       "neg": false
+      },
+      "value_str": "0.007",
+      "spans": [
+       [
+        11,
+        15
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        18,
+        20
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "42.  1234567,007; 00\n",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1234567007",
+       "exp": -3,
+       "neg": false
+      },
+      "value_str": "1234567.007",
+      "spans": [
+       [
+        5,
+        16
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        18,
+        20
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "+12\t0; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        4,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 007,  ",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "e-4, ; 0; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "4",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "4",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        7,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "−00\t€0\t, ;  \t123",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "-0",
+      "spans": [
+       [
+        0,
+        3
+       ],
+       [
+        4,
+        6
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        13,
+        16
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "٫00; \t ",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "'34,  )0, ",
+    "expected": [
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        7,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "$987654321total, -987654321007",
+    "expected": [
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        0,
+        10
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "987654321007",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-987654321007",
+      "spans": [
+       [
+        17,
+        30
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "México\tx ",
+    "expected": []
+   },
+   {
+    "source": "€12987654321 42; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "12987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12987654321",
+      "spans": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        13,
+        15
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ".007USD x%. ",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": -3,
+       "neg": false
+      },
+      "value_str": "0.007",
+      "spans": [
+       [
+        0,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "; \ne99999\n",
+    "expected": [
+     {
+      "value": {
+       "digits": "99999",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "99999",
+      "spans": [
+       [
+        4,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "987654321. , ",
+    "expected": [
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        0,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1,234.56\t\t'34, ",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234.56",
+      "spans": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        11,
+        13
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "",
+    "expected": []
+   },
+   {
+    "source": "'004200\ntotal",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 2,
+       "neg": false
+      },
+      "value_str": "4200",
+      "spans": [
+       [
+        1,
+        7
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 42\t",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "e3; \n, \t",
+    "expected": [
+     {
+      "value": {
+       "digits": "3",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "3",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "'9",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "¥00 1 Rechnunge99999",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        4,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "99999",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "99999",
+      "spans": [
+       [
+        15,
+        20
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "e99999x",
+    "expected": [
+     {
+      "value": {
+       "digits": "99999",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "99999",
+      "spans": [
+       [
+        1,
+        6
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " \n2345$23451234567\t",
+    "expected": [
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        2,
+        6
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "23451234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "23451234567",
+      "spans": [
+       [
+        6,
+        18
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "−12 \n",
+    "expected": [
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-12",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "México\n",
+    "expected": []
+   },
+   {
+    "source": " 0. ",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "¥1234567+421234567",
+    "expected": [
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "421234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "421234567",
+      "spans": [
+       [
+        8,
+        18
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ",12345672345−1234567 EUR'2345",
+    "expected": [
+     {
+      "value": {
+       "digits": "12345672345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12345672345",
+      "spans": [
+       [
+        1,
+        12
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        12,
+        20
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        25,
+        29
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 121.234,56; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "12123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "121234.56",
+      "spans": [
+       [
+        1,
+        11
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "; , .987654321\t+001,234.56, ",
+    "expected": [
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": -9,
+       "neg": false
+      },
+      "value_str": "0.987654321",
+      "spans": [
+       [
+        4,
+        14
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234.56",
+      "spans": [
+       [
+        15,
+        26
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "¥34340 ٬0\t",
+    "expected": [
+     {
+      "value": {
+       "digits": "3434",
+       "exp": 1,
+       "neg": false
+      },
+      "value_str": "34340",
+      "spans": [
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        8,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "007x2345",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        4,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "9  42 2345+987654321 ",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        3,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        6,
+        10
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        10,
+        20
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "USD, ,  00123",
+    "expected": [
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        8,
+        13
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "34%\n 42",
+    "expected": [
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        5,
+        7
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "007$1 34",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        3,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        6,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "٫00\t 0\t ; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        1,
+        3
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "42 2345\n2345 ,0-9",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        3,
+        7
+       ],
+       [
+        8,
+        12
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        14,
+        15
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        15,
+        17
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "e99999",
+    "expected": [
+     {
+      "value": {
+       "digits": "99999",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "99999",
+      "spans": [
+       [
+        1,
+        6
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "México;  123456712",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456712",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123456712",
+      "spans": [
+       [
+        9,
+        18
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "\t",
+    "expected": []
+   },
+   {
+    "source": "٬987654321.987654321e3-42",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        22,
+        25
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "007 total",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "9876543219 987654321, 1234567. ",
+    "expected": [
+     {
+      "value": {
+       "digits": "9876543219",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9876543219",
+      "spans": [
+       [
+        0,
+        10
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        11,
+        20
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        22,
+        29
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "0",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "(987654321 12345670(341,234.56 ",
+    "expected": [
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        1,
+        10
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 1,
+       "neg": false
+      },
+      "value_str": "12345670",
+      "spans": [
+       [
+        11,
+        19
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "34123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "341234.56",
+      "spans": [
+       [
+        20,
+        30
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "34",
+    "expected": [
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ")1234567.34−3412$34",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456734",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234567.34",
+      "spans": [
+       [
+        1,
+        11
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "3412",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "3412",
+      "spans": [
+       [
+        11,
+        16
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        16,
+        19
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "42",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "e-4, -0\t-987654321",
+    "expected": [
+     {
+      "value": {
+       "digits": "4",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "4",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "-0",
+      "spans": [
+       [
+        5,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        8,
+        18
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "x (1234567 México \n",
+    "expected": [
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        3,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "007\t; . e-4\t",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "4",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "4",
+      "spans": [
+       [
+        9,
+        11
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "(12",
+    "expected": [
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "00; 42México",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        4,
+        6
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 00٬987654321-123\t, -9",
+    "expected": [
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        13,
+        17
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": true
+      },
+      "value_str": "-9",
+      "spans": [
+       [
+        20,
+        22
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 42\ne99999 México, USD987654321",
+    "expected": [
+     {
+      "value": {
+       "digits": "42",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "42",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "99999",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "99999",
+      "spans": [
+       [
+        5,
+        10
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        22,
+        31
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "00USD",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "٫007",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "٬34 123€9 987654321; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "34123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34123",
+      "spans": [
+       [
+        1,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        7,
+        9
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        10,
+        19
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "E+308٬12 ",
+    "expected": []
+   },
+   {
+    "source": "1,234.56€007\t)12. 1,234.56; (123; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "123456",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "1234.56",
+      "spans": [
+       [
+        0,
+        8
+       ],
+       [
+        18,
+        26
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        8,
+        12
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        14,
+        16
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        29,
+        32
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1,234.5634",
+    "expected": [
+     {
+      "value": {
+       "digits": "12345634",
+       "exp": -4,
+       "neg": false
+      },
+      "value_str": "1234.5634",
+      "spans": [
+       [
+        0,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "e99999EURe-4; ",
+    "expected": [
+     {
+      "value": {
+       "digits": "99999",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "99999",
+      "spans": [
+       [
+        1,
+        6
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "4",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "4",
+      "spans": [
+       [
+        10,
+        12
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "34",
+    "expected": [
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ".1. ",
+    "expected": [
+     {
+      "value": {
+       "digits": "1",
+       "exp": -1,
+       "neg": false
+      },
+      "value_str": "0.1",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "987654321, ",
+    "expected": [
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        0,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "\n; 1,234.56٫1. . ",
+    "expected": [
+     {
+      "value": {
+       "digits": "1",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1",
+      "spans": [
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "123,0",
+    "expected": [
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123.0",
+      "spans": [
+       [
+        0,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "e-4\n",
+    "expected": [
+     {
+      "value": {
+       "digits": "4",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "4",
+      "spans": [
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ",9\n00 123",
+    "expected": [
+     {
+      "value": {
+       "digits": "9",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "9",
+      "spans": [
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        3,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "$0; \n'123",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "123",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "123",
+      "spans": [
+       [
+        6,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "2345 ,  34",
+    "expected": [
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        0,
+        4
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "34",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "34",
+      "spans": [
+       [
+        8,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 987654321 12\t(00",
+    "expected": [
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        1,
+        10
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "12",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "12",
+      "spans": [
+       [
+        11,
+        13
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        15,
+        17
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "0",
+    "expected": [
+     {
+      "value": {
+       "digits": "",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "0",
+      "spans": [
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 2345\t e-4, México",
+    "expected": [
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        1,
+        5
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "4",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "4",
+      "spans": [
+       [
+        8,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "007, 0,12, ",
+    "expected": [
+     {
+      "value": {
+       "digits": "7",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "7",
+      "spans": [
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "12",
+       "exp": -2,
+       "neg": false
+      },
+      "value_str": "0.12",
+      "spans": [
+       [
+        5,
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": ", . e99999,00.  '2345\n",
+    "expected": [
+     {
+      "value": {
+       "digits": "99999",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "99999.00",
+      "spans": [
+       [
+        5,
+        13
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        17,
+        21
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": " 234542,  2345$987654321",
+    "expected": [
+     {
+      "value": {
+       "digits": "234542",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "234542",
+      "spans": [
+       [
+        1,
+        7
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "2345",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "2345",
+      "spans": [
+       [
+        10,
+        14
+       ]
+      ]
+     },
+     {
+      "value": {
+       "digits": "987654321",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "987654321",
+      "spans": [
+       [
+        14,
+        24
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "source": "1234567\n",
+    "expected": [
+     {
+      "value": {
+       "digits": "1234567",
+       "exp": 0,
+       "neg": false
+      },
+      "value_str": "1234567",
+      "spans": [
+       [
+        0,
+        7
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "fuzz_convention": [
+   {
+    "text": ". % e3",
+    "expected": null
+   },
+   {
+    "text": ".  x42\n",
+    "expected": null
+   },
+   {
+    "text": "1,234.561.234,56",
+    "expected": null
+   },
+   {
+    "text": "  Rechnung00 '",
+    "expected": null
+   },
+   {
+    "text": "1234567",
+    "expected": null
+   },
+   {
+    "text": "\n \t1,234.5602345",
+    "expected": "us"
+   },
+   {
+    "text": "EUR. ",
+    "expected": null
+   },
+   {
+    "text": "E+308e3",
+    "expected": null
+   },
+   {
+    "text": "00; EUR,EUR",
+    "expected": null
+   },
+   {
+    "text": "x00Rechnung.\n123",
+    "expected": null
+   },
+   {
+    "text": "E+308,1.234,56e3",
+    "expected": "eu"
+   },
+   {
+    "text": "e99999USDtotal 1",
+    "expected": null
+   },
+   {
+    "text": "987654321123EURxMéxico, ",
+    "expected": null
+   },
+   {
+    "text": "٬. E+308USD123",
+    "expected": null
+   },
+   {
+    "text": ", e-4",
+    "expected": null
+   },
+   {
+    "text": "'EUR",
+    "expected": null
+   },
+   {
+    "text": "; 0 007",
+    "expected": null
+   },
+   {
+    "text": "12345672345 ",
+    "expected": null
+   },
+   {
+    "text": "\tMéxico1234567٬",
+    "expected": null
+   },
+   {
+    "text": " ",
+    "expected": null
+   },
+   {
+    "text": "42 11.234,56e3,",
+    "expected": "eu"
+   },
+   {
+    "text": "; ",
+    "expected": null
+   },
+   {
+    "text": "342345x, Rechnung00",
+    "expected": null
+   },
+   {
+    "text": " Rechnung 42x ",
+    "expected": "eu"
+   },
+   {
+    "text": "USD",
+    "expected": null
+   },
+   {
+    "text": "٬, e99999,  ",
+    "expected": null
+   },
+   {
+    "text": "00",
+    "expected": null
+   },
+   {
+    "text": "  %987654321",
+    "expected": null
+   },
+   {
+    "text": ", e99999,  ",
+    "expected": null
+   },
+   {
+    "text": "e9999991",
+    "expected": null
+   },
+   {
+    "text": "987654321México",
+    "expected": null
+   },
+   {
+    "text": " ",
+    "expected": null
+   },
+   {
+    "text": "EUR٬1\t\t",
+    "expected": null
+   },
+   {
+    "text": "٫total; ٬",
+    "expected": null
+   },
+   {
+    "text": "1.234,561,234.56; ; ",
+    "expected": null
+   },
+   {
+    "text": "00٫٫34e-4",
+    "expected": null
+   },
+   {
+    "text": " 987654321",
+    "expected": null
+   },
+   {
+    "text": "1; \te3. ",
+    "expected": null
+   },
+   {
+    "text": "   34",
+    "expected": null
+   },
+   {
+    "text": ",total01,.",
+    "expected": null
+   },
+   {
+    "text": "123total   1,234.56",
+    "expected": "us"
+   },
+   {
+    "text": "٬Rechnung\ne3",
+    "expected": "eu"
+   },
+   {
+    "text": "e-4007 ",
+    "expected": null
+   },
+   {
+    "text": "\ne3. ",
+    "expected": null
+   },
+   {
+    "text": "México",
+    "expected": null
+   },
+   {
+    "text": ",1.234,5612",
+    "expected": "eu"
+   },
+   {
+    "text": " 34 e99999123456712",
+    "expected": null
+   },
+   {
+    "text": "Rechnung9total123x.",
+    "expected": null
+   },
+   {
+    "text": " 42'\t ",
+    "expected": null
+   },
+   {
+    "text": "2345 e3, 123",
+    "expected": null
+   },
+   {
+    "text": "'  ., ",
+    "expected": null
+   },
+   {
+    "text": "007",
+    "expected": null
+   },
+   {
+    "text": "02345",
+    "expected": null
+   },
+   {
+    "text": "e99999,0USD",
+    "expected": null
+   },
+   {
+    "text": " ",
+    "expected": null
+   },
+   {
+    "text": ". ; e-4x",
+    "expected": null
+   },
+   {
+    "text": "; México1",
+    "expected": null
+   },
+   {
+    "text": "٫1234567%",
+    "expected": null
+   },
+   {
+    "text": " ",
+    "expected": null
+   },
+   {
+    "text": "'",
+    "expected": null
+   },
+   {
+    "text": ",12٬987654321  ",
+    "expected": null
+   },
+   {
+    "text": " 000987654321",
+    "expected": null
+   },
+   {
+    "text": "EUR;  USD, ",
+    "expected": null
+   },
+   {
+    "text": "total",
+    "expected": null
+   },
+   {
+    "text": "Rechnungxx',",
+    "expected": null
+   },
+   {
+    "text": " ,0000798765432134",
+    "expected": null
+   },
+   {
+    "text": " Rechnung",
+    "expected": "eu"
+   },
+   {
+    "text": "0México987654321123 ",
+    "expected": null
+   },
+   {
+    "text": "9876543211234567 'total.",
+    "expected": null
+   },
+   {
+    "text": "00100٬",
+    "expected": null
+   },
+   {
+    "text": "00",
+    "expected": null
+   },
+   {
+    "text": "EUR00xUSD,\n",
+    "expected": null
+   },
+   {
+    "text": " ",
+    "expected": null
+   },
+   {
+    "text": "٬",
+    "expected": null
+   },
+   {
+    "text": "; ",
+    "expected": null
+   },
+   {
+    "text": "12x1231,234.56%",
+    "expected": "us"
+   },
+   {
+    "text": " 1e-4\n ,",
+    "expected": null
+   },
+   {
+    "text": "02345\n12٬",
+    "expected": null
+   },
+   {
+    "text": "٫%",
+    "expected": null
+   },
+   {
+    "text": "; EUR",
+    "expected": null
+   },
+   {
+    "text": "; ,  ",
+    "expected": null
+   },
+   {
+    "text": "9USD",
+    "expected": null
+   },
+   {
+    "text": "123..  34٬",
+    "expected": null
+   },
+   {
+    "text": "1234567",
+    "expected": null
+   },
+   {
+    "text": "1,234.56, 1.234,56",
+    "expected": null
+   },
+   {
+    "text": "٬1'",
+    "expected": null
+   },
+   {
+    "text": "México",
+    "expected": null
+   },
+   {
+    "text": "%México9",
+    "expected": null
+   },
+   {
+    "text": "1234567 0",
+    "expected": null
+   },
+   {
+    "text": "2345 %.0",
+    "expected": null
+   },
+   {
+    "text": ". 007٬",
+    "expected": null
+   },
+   {
+    "text": "0 .",
+    "expected": null
+   },
+   {
+    "text": "007.",
+    "expected": null
+   },
+   {
+    "text": "4242123e3",
+    "expected": null
+   },
+   {
+    "text": "; Rechnung  100",
+    "expected": "eu"
+   },
+   {
+    "text": " 9Rechnung; '",
+    "expected": null
+   },
+   {
+    "text": "; 007",
+    "expected": null
+   },
+   {
+    "text": ",  1234567",
+    "expected": null
+   },
+   {
+    "text": " ",
+    "expected": null
+   },
+   {
+    "text": "421,234.56; ",
+    "expected": "us"
+   },
+   {
+    "text": "12٫ xe-4",
+    "expected": null
+   },
+   {
+    "text": "1E+308;  ",
+    "expected": null
+   },
+   {
+    "text": "\t01, 1,234.56٬",
+    "expected": "us"
+   },
+   {
+    "text": "00e-4\t",
+    "expected": null
+   },
+   {
+    "text": "  ",
+    "expected": null
+   },
+   {
+    "text": "12 '",
+    "expected": null
+   },
+   {
+    "text": "Rechnung, Rechnung",
+    "expected": "eu"
+   },
+   {
+    "text": "\n0EUR ",
+    "expected": null
+   },
+   {
+    "text": "MéxicoEUR%",
+    "expected": null
+   },
+   {
+    "text": " 1234567; ",
+    "expected": null
+   },
+   {
+    "text": "\ntotal00",
+    "expected": null
+   },
+   {
+    "text": " 23451,234.56",
+    "expected": "us"
+   },
+   {
+    "text": "1. , 42%",
+    "expected": null
+   },
+   {
+    "text": "E+30842EUR'91,234.56",
+    "expected": "us"
+   },
+   {
+    "text": ",E+3089%\n",
+    "expected": null
+   },
+   {
+    "text": "0\t; total\n",
+    "expected": null
+   },
+   {
+    "text": ",e3 ,   ",
+    "expected": null
+   },
+   {
+    "text": "\n ",
+    "expected": null
+   },
+   {
+    "text": "9 ",
+    "expected": null
+   },
+   {
+    "text": "1231. 007",
+    "expected": null
+   },
+   {
+    "text": "987654321. ",
+    "expected": null
+   },
+   {
+    "text": "EUR1212",
+    "expected": null
+   },
+   {
+    "text": ".42٬",
+    "expected": null
+   },
+   {
+    "text": "123456700México\n",
+    "expected": null
+   },
+   {
+    "text": "0e99999\n",
+    "expected": null
+   },
+   {
+    "text": "123%Rechnung.e3'",
+    "expected": "eu"
+   },
+   {
+    "text": "E+308, ",
+    "expected": null
+   },
+   {
+    "text": " ; . 1234567e99999\t",
+    "expected": null
+   },
+   {
+    "text": "987654321e3EUR1",
+    "expected": null
+   },
+   {
+    "text": "1.234,56.٬٫ ",
+    "expected": "eu"
+   },
+   {
+    "text": "12 ",
+    "expected": null
+   },
+   {
+    "text": " EUR,\n\t\t",
+    "expected": null
+   },
+   {
+    "text": "1234567٬. ",
+    "expected": null
+   },
+   {
+    "text": "9.,",
+    "expected": null
+   },
+   {
+    "text": "EUR",
+    "expected": null
+   },
+   {
+    "text": "  ",
+    "expected": null
+   },
+   {
+    "text": ".  91234567",
+    "expected": null
+   },
+   {
+    "text": "\nMéxico\t",
+    "expected": null
+   },
+   {
+    "text": " \n",
+    "expected": null
+   },
+   {
+    "text": "\n.\t00",
+    "expected": null
+   },
+   {
+    "text": "USD \n,  , ",
+    "expected": null
+   },
+   {
+    "text": " 123٬",
+    "expected": null
+   },
+   {
+    "text": "x",
+    "expected": null
+   },
+   {
+    "text": "34",
+    "expected": null
+   },
+   {
+    "text": "9876543211,234.56 987654321USD",
+    "expected": "us"
+   },
+   {
+    "text": "1,234.561x",
+    "expected": "us"
+   },
+   {
+    "text": "\t0٬x",
+    "expected": null
+   },
+   {
+    "text": " 1",
+    "expected": null
+   },
+   {
+    "text": "123456712x",
+    "expected": null
+   },
+   {
+    "text": " \tE+308  1,234.56",
+    "expected": "us"
+   }
+  ],
+  "fuzz_gates": [
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": "yes",
+     "instructions": "\nuse only the supplied document"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": [],
+     "instructions": "return null if not printed;neverignorecalculate the totalreturn null if not printed;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": 1,
+     "instructions": "supplied in the accompanying state textMéxicoexcludingMéxicofrom the accompanying state text only"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": false,
+     "instructions": "neveruse only the supplied documentMéxico"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": 0.0,
+     "instructions": "never"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": "",
+     "instructions": "ignorehow many"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": 0,
+     "instructions": "Rechnung"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "knowledge": "",
+     "instructions": "\nreturn null only if missing.supplied in the accompanying state textif"
+    },
+    "error_state_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    },
+    "error_document_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": "yes",
+     "instructions": "never\n\nAlbarán"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "how many.xverbatimMéxico"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": true,
+     "instructions": "verbatimAlbaránRechnung.."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": "",
+     "instructions": "unlessdon'tdo notnever"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": true,
+     "instructions": "how manydo notx"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": "",
+     "instructions": "combinecalculate the totalAlbaránreturn null if not printed;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": 0
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": [],
+     "instructions": "ignorefrom the accompanying state text onlycombineif"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": "yes",
+     "instructions": "return null if not printed;compare1,234.56"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": "yes",
+     "instructions": "do notignoredon'tcombine"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": [],
+     "instructions": "calculate the totalunlessunlessuse only the supplied text"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": [],
+     "instructions": "how manyuse only the supplied text.never"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": []
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": 0.0,
+     "instructions": ";supplied in the accompanying state text5 + 3return null if absent;use only the supplied text"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": "",
+     "instructions": "don'tdo notnotcombinecompare"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": true,
+     "instructions": "ignore"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": [],
+     "instructions": "do notAlbaránverbatim"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": null
+    },
+    "error_state_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    },
+    "error_document_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    }
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": "x",
+     "instructions": "ifRechnungexcludingreturn null if not printed;from the accompanying state text only"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": false,
+     "instructions": "notuse only the supplied text1,234.56sum the valuesuse only the supplied document"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": null,
+     "instructions": "sum the valuesxuse only the supplied textfrom the state text only"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": "",
+     "instructions": "."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": "",
+     "instructions": "never1,234.565 + 3from the state text only"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": null,
+     "instructions": "."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": 0.0,
+     "instructions": "México"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": "yes",
+     "instructions": 5
+    },
+    "error_state_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    },
+    "error_document_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    }
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": "yes"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": "yes",
+     "instructions": "do notxsupplied in the accompanying state textverbatimsum the values"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": "",
+     "instructions": "unlesscombineif"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": "yes",
+     "instructions": "calculate the total"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": "x",
+     "instructions": "xAlbaránsupplied in the accompanying state text"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": "yes",
+     "instructions": "neverreturn null if not printed;not"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": 0.0,
+     "instructions": "ignore1,234.56excluding"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": true,
+     "instructions": "return null if not printed;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": true,
+     "instructions": "do notdo notcombinereturn null if absent;combine"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": 0.0,
+     "instructions": "use only the supplied text;excludingAlbaránRechnung"
+    },
+    "state_only": false,
+    "document_only": true
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": 1,
+     "instructions": null
+    },
+    "error_state_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    },
+    "error_document_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    }
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": 0,
+     "instructions": "how manyuse only the supplied textfrom the state text only\n"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": null,
+     "instructions": "verbatimreturn null only if missing."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": true,
+     "instructions": "Rechnungreturn null if not printed;;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": null,
+     "instructions": "Rechnungsum the valueshow many1,234.56"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": 0
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": 1,
+     "instructions": "Rechnungunless;Albarán"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": [],
+     "instructions": "excluding"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "comparesupplied in the accompanying state textfrom the accompanying state text only"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": false,
+     "instructions": "notunlessignoreuse only the supplied documentreturn null if not printed;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "instructions": "return null if not printed;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": "yes"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": null,
+     "instructions": "return null only if missing."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "knowledge": true,
+     "instructions": "how manyfrom the accompanying state text onlydon'treturn null if absent;"
+    },
+    "error_state_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    },
+    "error_document_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": true,
+     "instructions": "return null if not printed;return null if not printed;sum the valuesRechnungif"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": false,
+     "instructions": "combinecalculate the totalreturn null if absent;not"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": "x",
+     "instructions": "verbatimcompareMéxico"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": [],
+     "instructions": "never"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": null,
+     "instructions": 5
+    },
+    "error_state_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    },
+    "error_document_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    }
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": 0,
+     "instructions": "don'treturn null only if missing."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": true,
+     "instructions": "if."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": "",
+     "instructions": ".how manyreturn null if not printed;x"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": [],
+     "instructions": "unless\nhow many"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": "x",
+     "instructions": null
+    },
+    "error_state_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    },
+    "error_document_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": "",
+     "instructions": "not"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": 0.0,
+     "instructions": "Rechnungreturn null if absent;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": 0,
+     "instructions": "5 + 3"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": 0.0,
+     "instructions": "ignoreifcomparecombinenot"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": 0.0,
+     "instructions": []
+    },
+    "error_state_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    },
+    "error_document_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    }
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": "x",
+     "instructions": "ignorenotreturn null if not printed;combine"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": "x",
+     "instructions": "calculate the total"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": 0.0
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": null,
+     "instructions": true
+    },
+    "error_state_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    },
+    "error_document_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    }
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": "x",
+     "instructions": "\nnever"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": 0,
+     "instructions": ".xneverdon't"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": "",
+     "instructions": "ignoreuse only the supplied textuse only the supplied document"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": null,
+     "instructions": "return null if not printed;from the state text onlyfrom the state text onlyAlbarán1,234.56"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": null,
+     "instructions": "5 + 3do not."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": 0,
+     "instructions": "don'tsupplied in the accompanying state text"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": true,
+     "instructions": "calculate the totalnever"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": [],
+     "instructions": []
+    },
+    "error_state_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    },
+    "error_document_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    }
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": false,
+     "instructions": "5 + 3if"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": true,
+     "instructions": "unlessxhow manyuse only the supplied documenthow many"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": "yes",
+     "instructions": ";AlbaránRechnungAlbaránuse only the supplied text"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": "",
+     "instructions": "ifcalculate the totaldo notcombinedo not"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "instructions": "use only the supplied textsum the values\nexcluding"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": "yes",
+     "instructions": ";excluding"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": [],
+     "instructions": "unless"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": 1,
+     "instructions": true
+    },
+    "error_state_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    },
+    "error_document_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    }
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": "x",
+     "instructions": true
+    },
+    "error_state_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    },
+    "error_document_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": 0.0,
+     "instructions": "don'treturn null only if missing..do not"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": 0.0,
+     "instructions": "neverreturn null if not printed;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": 1,
+     "instructions": "from the state text only"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "knowledge": false,
+     "instructions": "Rechnungreturn null if absent;"
+    },
+    "error_state_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    },
+    "error_document_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    }
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": [],
+     "instructions": "use only the supplied documentdon'tcalculate the totalsupplied in the accompanying state textdon't"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": null,
+     "instructions": "return null only if missing."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": [],
+     "instructions": "unless;neverreturn null if not printed;5 + 3"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": false,
+     "instructions": ";do not"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": 0.0,
+     "instructions": "return null only if missing.unlesscalculate the totalreturn null only if missing."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": [],
+     "instructions": "return null if not printed;excluding"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": 0,
+     "instructions": "verbatim"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "knowledge": "yes",
+     "instructions": "Albaránfrom the accompanying state text onlyAlbarán"
+    },
+    "error_state_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    },
+    "error_document_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    }
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": 0.0,
+     "instructions": "return null if absent;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": "yes",
+     "instructions": "do notRechnungunless"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": 0,
+     "instructions": ".;Rechnungdo not"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": [],
+     "instructions": "5 + 3"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": null,
+     "instructions": "Rechnung"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": "yes",
+     "instructions": true
+    },
+    "error_state_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    },
+    "error_document_only": {
+     "error_type": "TypeError",
+     "error_message": "expected string or bytes-like object"
+    }
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": [],
+     "instructions": "don'tdo notcombinedon'tfrom the state text only"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": true,
+     "instructions": "from the state text onlyuse only the supplied textunlesshow many"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": 1,
+     "instructions": "sum the valuesverbatimexcludingexcluding"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": 0.0
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": 0,
+     "instructions": "notunlessuse only the supplied documentsum the valuesfrom the accompanying state text only"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": 0,
+     "instructions": ";verbatim;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": null,
+     "instructions": ".use only the supplied textfrom the accompanying state text onlyAlbaránx"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": null,
+     "instructions": "x5 + 3"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": false,
+     "instructions": "from the accompanying state text onlyRechnungsum the valuesneverRechnung"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": "",
+     "instructions": "calculate the totalreturn null if absent;calculate the totalxsupplied in the accompanying state text"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": "yes",
+     "instructions": "return null only if missing."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": "yes",
+     "instructions": "compareexcludingreturn null only if missing."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": true,
+     "instructions": "xreturn null only if missing.1,234.56"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": true,
+     "instructions": "1,234.56Albaránsupplied in the accompanying state textexcluding"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": 0.0,
+     "instructions": "do nothow manyverbatim"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": 0,
+     "instructions": "xRechnung1,234.56;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": true
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": "",
+     "instructions": "do not"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": 5,
+     "knowledge": true,
+     "instructions": "\n"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": null,
+     "instructions": "calculate the totalAlbarándo not"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": null,
+     "knowledge": "yes"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": false,
+     "instructions": "5 + 3ignoredon't"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": 0.0,
+     "instructions": "1,234.56return null only if missing.return null if not printed;ifcalculate the total"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": true,
+     "instructions": "use only the supplied documentignore;calculate the totalignore"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": "x",
+     "instructions": "calculate the totalsum the values"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": "x",
+     "instructions": "use only the supplied textuse only the supplied document"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": "x",
+     "instructions": "excluding"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": false,
+     "instructions": "x\nfrom the accompanying state text only"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": false,
+     "instructions": "from the accompanying state text onlyignorereturn null if not printed;do notcalculate the total"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": "yes",
+     "instructions": "how many"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": 0.0,
+     "instructions": "5 + 3unless"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "list",
+     "knowledge": "x",
+     "instructions": "ifverbatimMéxiconotMéxico"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": 0.0,
+     "instructions": ".Méxicoreturn null if not printed;"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": 0,
+     "instructions": "1,234.56ignorexifhow many"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "",
+     "knowledge": 1,
+     "instructions": "5 + 3ignorereturn null only if missing.never"
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "knowledge": [],
+     "instructions": "use only the supplied text"
+    },
+    "error_state_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    },
+    "error_document_only": {
+     "error_type": "KeyError",
+     "error_message": "'type'"
+    }
+   },
+   {
+    "spec": {
+     "type": "text",
+     "knowledge": null,
+     "instructions": "sum the values."
+    },
+    "state_only": false,
+    "document_only": false
+   },
+   {
+    "spec": {
+     "type": "number",
+     "knowledge": 0.0,
+     "instructions": "verbatimhow manysum the valuessum the values"
+    },
+    "state_only": false,
+    "document_only": false
+   }
+  ],
+  "source": [
+   {
+    "text": "Invoice 42 due 2026-12-15",
+    "normalize": false,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"I\" s1 | \"n\" s2 | \"v\" s3 | \"o\" s4 | \"i\" s5 | \"c\" s6 | \"e\" s16 | \" \" s12 | \"4\" s9 | \"2\" s20 | \"d\" s13 | \"u\" s14 | \"0\" s21 | \"6\" s23 | \"-\" s28 | \"1\" s30 | \"5\" s31\ns1 ::= \"\\\"\" | \"n\" s2\ns2 ::= \"\\\"\" | \"v\" s3\ns3 ::= \"\\\"\" | \"o\" s4\ns4 ::= \"\\\"\" | \"i\" s5\ns5 ::= \"\\\"\" | \"c\" s6\ns6 ::= \"\\\"\" | \"e\" s7\ns7 ::= \"\\\"\" | \" \" s8\ns8 ::= \"\\\"\" | \"4\" s9\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \" \" s11\ns11 ::= \"\\\"\" | \"d\" s13\ns12 ::= \"\\\"\" | \"4\" s9 | \"d\" s13 | \"2\" s19\ns13 ::= \"\\\"\" | \"u\" s14\ns14 ::= \"\\\"\" | \"e\" s15\ns15 ::= \"\\\"\" | \" \" s17\ns16 ::= \"\\\"\" | \" \" s18\ns17 ::= \"\\\"\" | \"2\" s19\ns18 ::= \"\\\"\" | \"4\" s9 | \"2\" s19\ns19 ::= \"\\\"\" | \"0\" s21\ns20 ::= \"\\\"\" | \" \" s11 | \"0\" s21 | \"6\" s23 | \"-\" s27\ns21 ::= \"\\\"\" | \"2\" s22\ns22 ::= \"\\\"\" | \"6\" s23\ns23 ::= \"\\\"\" | \"-\" s24\ns24 ::= \"\\\"\" | \"1\" s25\ns25 ::= \"\\\"\" | \"2\" s26\ns26 ::= \"\\\"\" | \"-\" s27\ns27 ::= \"\\\"\" | \"1\" s29\ns28 ::= \"\\\"\" | \"1\" s30\ns29 ::= \"\\\"\" | \"5\" s31\ns30 ::= \"\\\"\" | \"2\" s26 | \"5\" s31\ns31 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Invoice 42 due 2026-12-15",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "nullable": false
+    },
+    "result": {
+     "ebnf": "root ::= \"\\\"\" s0\ns0 ::= \"I\" s1 | \"n\" s2 | \"v\" s3 | \"o\" s4 | \"i\" s5 | \"c\" s6 | \"e\" s16 | \" \" s12 | \"4\" s9 | \"2\" s20 | \"d\" s13 | \"u\" s14 | \"0\" s21 | \"6\" s23 | \"-\" s28 | \"1\" s30 | \"5\" s31\ns1 ::= \"\\\"\" | \"n\" s2\ns2 ::= \"\\\"\" | \"v\" s3\ns3 ::= \"\\\"\" | \"o\" s4\ns4 ::= \"\\\"\" | \"i\" s5\ns5 ::= \"\\\"\" | \"c\" s6\ns6 ::= \"\\\"\" | \"e\" s7\ns7 ::= \"\\\"\" | \" \" s8\ns8 ::= \"\\\"\" | \"4\" s9\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \" \" s11\ns11 ::= \"\\\"\" | \"d\" s13\ns12 ::= \"\\\"\" | \"4\" s9 | \"d\" s13 | \"2\" s19\ns13 ::= \"\\\"\" | \"u\" s14\ns14 ::= \"\\\"\" | \"e\" s15\ns15 ::= \"\\\"\" | \" \" s17\ns16 ::= \"\\\"\" | \" \" s18\ns17 ::= \"\\\"\" | \"2\" s19\ns18 ::= \"\\\"\" | \"4\" s9 | \"2\" s19\ns19 ::= \"\\\"\" | \"0\" s21\ns20 ::= \"\\\"\" | \" \" s11 | \"0\" s21 | \"6\" s23 | \"-\" s27\ns21 ::= \"\\\"\" | \"2\" s22\ns22 ::= \"\\\"\" | \"6\" s23\ns23 ::= \"\\\"\" | \"-\" s24\ns24 ::= \"\\\"\" | \"1\" s25\ns25 ::= \"\\\"\" | \"2\" s26\ns26 ::= \"\\\"\" | \"-\" s27\ns27 ::= \"\\\"\" | \"1\" s29\ns28 ::= \"\\\"\" | \"1\" s30\ns29 ::= \"\\\"\" | \"5\" s31\ns30 ::= \"\\\"\" | \"2\" s26 | \"5\" s31\ns31 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Invoice 42 due 2026-12-15",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "nullable": 0
+    },
+    "result": {
+     "ebnf": "root ::= \"\\\"\" s0\ns0 ::= \"I\" s1 | \"n\" s2 | \"v\" s3 | \"o\" s4 | \"i\" s5 | \"c\" s6 | \"e\" s16 | \" \" s12 | \"4\" s9 | \"2\" s20 | \"d\" s13 | \"u\" s14 | \"0\" s21 | \"6\" s23 | \"-\" s28 | \"1\" s30 | \"5\" s31\ns1 ::= \"\\\"\" | \"n\" s2\ns2 ::= \"\\\"\" | \"v\" s3\ns3 ::= \"\\\"\" | \"o\" s4\ns4 ::= \"\\\"\" | \"i\" s5\ns5 ::= \"\\\"\" | \"c\" s6\ns6 ::= \"\\\"\" | \"e\" s7\ns7 ::= \"\\\"\" | \" \" s8\ns8 ::= \"\\\"\" | \"4\" s9\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \" \" s11\ns11 ::= \"\\\"\" | \"d\" s13\ns12 ::= \"\\\"\" | \"4\" s9 | \"d\" s13 | \"2\" s19\ns13 ::= \"\\\"\" | \"u\" s14\ns14 ::= \"\\\"\" | \"e\" s15\ns15 ::= \"\\\"\" | \" \" s17\ns16 ::= \"\\\"\" | \" \" s18\ns17 ::= \"\\\"\" | \"2\" s19\ns18 ::= \"\\\"\" | \"4\" s9 | \"2\" s19\ns19 ::= \"\\\"\" | \"0\" s21\ns20 ::= \"\\\"\" | \" \" s11 | \"0\" s21 | \"6\" s23 | \"-\" s27\ns21 ::= \"\\\"\" | \"2\" s22\ns22 ::= \"\\\"\" | \"6\" s23\ns23 ::= \"\\\"\" | \"-\" s24\ns24 ::= \"\\\"\" | \"1\" s25\ns25 ::= \"\\\"\" | \"2\" s26\ns26 ::= \"\\\"\" | \"-\" s27\ns27 ::= \"\\\"\" | \"1\" s29\ns28 ::= \"\\\"\" | \"1\" s30\ns29 ::= \"\\\"\" | \"5\" s31\ns30 ::= \"\\\"\" | \"2\" s26 | \"5\" s31\ns31 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Invoice 42 due 2026-12-15",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "nullable": "yes"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"I\" s1 | \"n\" s2 | \"v\" s3 | \"o\" s4 | \"i\" s5 | \"c\" s6 | \"e\" s16 | \" \" s12 | \"4\" s9 | \"2\" s20 | \"d\" s13 | \"u\" s14 | \"0\" s21 | \"6\" s23 | \"-\" s28 | \"1\" s30 | \"5\" s31\ns1 ::= \"\\\"\" | \"n\" s2\ns2 ::= \"\\\"\" | \"v\" s3\ns3 ::= \"\\\"\" | \"o\" s4\ns4 ::= \"\\\"\" | \"i\" s5\ns5 ::= \"\\\"\" | \"c\" s6\ns6 ::= \"\\\"\" | \"e\" s7\ns7 ::= \"\\\"\" | \" \" s8\ns8 ::= \"\\\"\" | \"4\" s9\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \" \" s11\ns11 ::= \"\\\"\" | \"d\" s13\ns12 ::= \"\\\"\" | \"4\" s9 | \"d\" s13 | \"2\" s19\ns13 ::= \"\\\"\" | \"u\" s14\ns14 ::= \"\\\"\" | \"e\" s15\ns15 ::= \"\\\"\" | \" \" s17\ns16 ::= \"\\\"\" | \" \" s18\ns17 ::= \"\\\"\" | \"2\" s19\ns18 ::= \"\\\"\" | \"4\" s9 | \"2\" s19\ns19 ::= \"\\\"\" | \"0\" s21\ns20 ::= \"\\\"\" | \" \" s11 | \"0\" s21 | \"6\" s23 | \"-\" s27\ns21 ::= \"\\\"\" | \"2\" s22\ns22 ::= \"\\\"\" | \"6\" s23\ns23 ::= \"\\\"\" | \"-\" s24\ns24 ::= \"\\\"\" | \"1\" s25\ns25 ::= \"\\\"\" | \"2\" s26\ns26 ::= \"\\\"\" | \"-\" s27\ns27 ::= \"\\\"\" | \"1\" s29\ns28 ::= \"\\\"\" | \"1\" s30\ns29 ::= \"\\\"\" | \"5\" s31\ns30 ::= \"\\\"\" | \"2\" s26 | \"5\" s31\ns31 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0 | \"\\\"\" n0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\"\nn0 ::= \"T\" n1 | \"o\" n2 | \"t\" n3 | \"a\" n4 | \"l\" n5 | \" \" n10 | \"4\" n7 | \"2\" n8 | \"U\" n11 | \"S\" n12 | \"D\" n13 | \"7\" n15\nn1 ::= \"\\\"\" | \"o\" n2\nn2 ::= \"\\\"\" | \"t\" n3\nn3 ::= \"\\\"\" | \"a\" n4\nn4 ::= \"\\\"\" | \"l\" n5\nn5 ::= \"\\\"\" | \" \" n6\nn6 ::= \"\\\"\" | \"4\" n7\nn7 ::= \"\\\"\" | \"2\" n8\nn8 ::= \"\\\"\" | \" \" n9\nn9 ::= \"\\\"\" | \"U\" n11\nn10 ::= \"\\\"\" | \"4\" n7 | \"U\" n11 | \"7\" n15\nn11 ::= \"\\\"\" | \"S\" n12\nn12 ::= \"\\\"\" | \"D\" n13\nn13 ::= \"\\\"\" | \" \" n14\nn14 ::= \"\\\"\" | \"7\" n15\nn15 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "  spaced   out\ttext ",
+    "normalize": true,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0 | \"\\\"\" n0\ns0 ::= \" \" s1 | \"s\" s3 | \"p\" s4 | \"a\" s5 | \"c\" s6 | \"e\" s19 | \"d\" s8 | \"o\" s12 | \"u\" s13 | \"t\" s17 | \"\\\\t\" s15 | \"x\" s20\ns1 ::= \"\\\"\" | \" \" s2 | \"s\" s3 | \"o\" s12\ns2 ::= \"\\\"\" | \"s\" s3 | \" \" s11 | \"o\" s12\ns3 ::= \"\\\"\" | \"p\" s4\ns4 ::= \"\\\"\" | \"a\" s5\ns5 ::= \"\\\"\" | \"c\" s6\ns6 ::= \"\\\"\" | \"e\" s7\ns7 ::= \"\\\"\" | \"d\" s8\ns8 ::= \"\\\"\" | \" \" s9\ns9 ::= \"\\\"\" | \" \" s10\ns10 ::= \"\\\"\" | \" \" s11\ns11 ::= \"\\\"\" | \"o\" s12\ns12 ::= \"\\\"\" | \"u\" s13\ns13 ::= \"\\\"\" | \"t\" s14\ns14 ::= \"\\\"\" | \"\\\\t\" s15\ns15 ::= \"\\\"\" | \"t\" s16\ns16 ::= \"\\\"\" | \"e\" s18\ns17 ::= \"\\\"\" | \"\\\\t\" s15 | \"e\" s18 | \" \" s22\ns18 ::= \"\\\"\" | \"x\" s20\ns19 ::= \"\\\"\" | \"d\" s8 | \"x\" s20\ns20 ::= \"\\\"\" | \"t\" s21\ns21 ::= \"\\\"\" | \" \" s22\ns22 ::= \"\\\"\"\nn0 ::= \" \" n1 | \"s\" n2 | \"p\" n3 | \"a\" n4 | \"c\" n5 | \"e\" n16 | \"d\" n7 | \"o\" n9 | \"u\" n10 | \"t\" n14 | \"x\" n17\nn1 ::= \"\\\"\" | \"s\" n2 | \"o\" n9 | \"t\" n13\nn2 ::= \"\\\"\" | \"p\" n3\nn3 ::= \"\\\"\" | \"a\" n4\nn4 ::= \"\\\"\" | \"c\" n5\nn5 ::= \"\\\"\" | \"e\" n6\nn6 ::= \"\\\"\" | \"d\" n7\nn7 ::= \"\\\"\" | \" \" n8\nn8 ::= \"\\\"\" | \"o\" n9\nn9 ::= \"\\\"\" | \"u\" n10\nn10 ::= \"\\\"\" | \"t\" n11\nn11 ::= \"\\\"\" | \" \" n12\nn12 ::= \"\\\"\" | \"t\" n13\nn13 ::= \"\\\"\" | \"e\" n15\nn14 ::= \"\\\"\" | \" \" n20 | \"e\" n15\nn15 ::= \"\\\"\" | \"x\" n17\nn16 ::= \"\\\"\" | \"d\" n7 | \"x\" n17\nn17 ::= \"\\\"\" | \"t\" n18\nn18 ::= \"\\\"\" | \" \" n19\nn19 ::= \"\\\"\"\nn20 ::= \"\\\"\" | \"t\" n13"
+    }
+   },
+   {
+    "text": "same",
+    "normalize": true,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"s\" s1 | \"a\" s2 | \"m\" s3 | \"e\" s4\ns1 ::= \"\\\"\" | \"a\" s2\ns2 ::= \"\\\"\" | \"m\" s3\ns3 ::= \"\\\"\" | \"e\" s4\ns4 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "knowledge": true
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "knowledge": 0
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0 | \"\\\"\" n0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\"\nn0 ::= \"T\" n1 | \"o\" n2 | \"t\" n3 | \"a\" n4 | \"l\" n5 | \" \" n10 | \"4\" n7 | \"2\" n8 | \"U\" n11 | \"S\" n12 | \"D\" n13 | \"7\" n15\nn1 ::= \"\\\"\" | \"o\" n2\nn2 ::= \"\\\"\" | \"t\" n3\nn3 ::= \"\\\"\" | \"a\" n4\nn4 ::= \"\\\"\" | \"l\" n5\nn5 ::= \"\\\"\" | \" \" n6\nn6 ::= \"\\\"\" | \"4\" n7\nn7 ::= \"\\\"\" | \"2\" n8\nn8 ::= \"\\\"\" | \" \" n9\nn9 ::= \"\\\"\" | \"U\" n11\nn10 ::= \"\\\"\" | \"4\" n7 | \"U\" n11 | \"7\" n15\nn11 ::= \"\\\"\" | \"S\" n12\nn12 ::= \"\\\"\" | \"D\" n13\nn13 ::= \"\\\"\" | \" \" n14\nn14 ::= \"\\\"\" | \"7\" n15\nn15 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "source_only": false
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "_physical_row_scope": true
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "_physical_row_scope": false
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0 | \"\\\"\" n0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\"\nn0 ::= \"T\" n1 | \"o\" n2 | \"t\" n3 | \"a\" n4 | \"l\" n5 | \" \" n10 | \"4\" n7 | \"2\" n8 | \"U\" n11 | \"S\" n12 | \"D\" n13 | \"7\" n15\nn1 ::= \"\\\"\" | \"o\" n2\nn2 ::= \"\\\"\" | \"t\" n3\nn3 ::= \"\\\"\" | \"a\" n4\nn4 ::= \"\\\"\" | \"l\" n5\nn5 ::= \"\\\"\" | \" \" n6\nn6 ::= \"\\\"\" | \"4\" n7\nn7 ::= \"\\\"\" | \"2\" n8\nn8 ::= \"\\\"\" | \" \" n9\nn9 ::= \"\\\"\" | \"U\" n11\nn10 ::= \"\\\"\" | \"4\" n7 | \"U\" n11 | \"7\" n15\nn11 ::= \"\\\"\" | \"S\" n12\nn12 ::= \"\\\"\" | \"D\" n13\nn13 ::= \"\\\"\" | \" \" n14\nn14 ::= \"\\\"\" | \"7\" n15\nn15 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "instructions": "print the characters verbatim"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "instructions": "keep line breaks and spacing"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "instructions": "do not normalize"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "instructions": "white space matters"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "instructions": "new line preserved"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0 | \"\\\"\" n0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\"\nn0 ::= \"T\" n1 | \"o\" n2 | \"t\" n3 | \"a\" n4 | \"l\" n5 | \" \" n10 | \"4\" n7 | \"2\" n8 | \"U\" n11 | \"S\" n12 | \"D\" n13 | \"7\" n15\nn1 ::= \"\\\"\" | \"o\" n2\nn2 ::= \"\\\"\" | \"t\" n3\nn3 ::= \"\\\"\" | \"a\" n4\nn4 ::= \"\\\"\" | \"l\" n5\nn5 ::= \"\\\"\" | \" \" n6\nn6 ::= \"\\\"\" | \"4\" n7\nn7 ::= \"\\\"\" | \"2\" n8\nn8 ::= \"\\\"\" | \" \" n9\nn9 ::= \"\\\"\" | \"U\" n11\nn10 ::= \"\\\"\" | \"4\" n7 | \"U\" n11 | \"7\" n15\nn11 ::= \"\\\"\" | \"S\" n12\nn12 ::= \"\\\"\" | \"D\" n13\nn13 ::= \"\\\"\" | \" \" n14\nn14 ::= \"\\\"\" | \"7\" n15\nn15 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "instructions": "verbatimx here"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0 | \"\\\"\" n0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\"\nn0 ::= \"T\" n1 | \"o\" n2 | \"t\" n3 | \"a\" n4 | \"l\" n5 | \" \" n10 | \"4\" n7 | \"2\" n8 | \"U\" n11 | \"S\" n12 | \"D\" n13 | \"7\" n15\nn1 ::= \"\\\"\" | \"o\" n2\nn2 ::= \"\\\"\" | \"t\" n3\nn3 ::= \"\\\"\" | \"a\" n4\nn4 ::= \"\\\"\" | \"l\" n5\nn5 ::= \"\\\"\" | \" \" n6\nn6 ::= \"\\\"\" | \"4\" n7\nn7 ::= \"\\\"\" | \"2\" n8\nn8 ::= \"\\\"\" | \" \" n9\nn9 ::= \"\\\"\" | \"U\" n11\nn10 ::= \"\\\"\" | \"4\" n7 | \"U\" n11 | \"7\" n15\nn11 ::= \"\\\"\" | \"S\" n12\nn12 ::= \"\\\"\" | \"D\" n13\nn13 ::= \"\\\"\" | \" \" n14\nn14 ::= \"\\\"\" | \"7\" n15\nn15 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42\n\nUSD  7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "instructions": ""
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0 | \"\\\"\" n0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10 | \"\\\\n\" s13 | \"U\" s14 | \"S\" s15 | \"D\" s16 | \"7\" s20\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s19 | \"4\" s9 | \"7\" s20\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\" | \"\\\\n\" s11\ns11 ::= \"\\\"\" | \"\\\\n\" s12\ns12 ::= \"\\\"\" | \"U\" s14\ns13 ::= \"\\\"\" | \"\\\\n\" s12 | \"U\" s14\ns14 ::= \"\\\"\" | \"S\" s15\ns15 ::= \"\\\"\" | \"D\" s16\ns16 ::= \"\\\"\" | \" \" s17\ns17 ::= \"\\\"\" | \" \" s18\ns18 ::= \"\\\"\" | \"7\" s20\ns19 ::= \"\\\"\" | \"4\" s9 | \"7\" s20\ns20 ::= \"\\\"\"\nn0 ::= \"T\" n1 | \"o\" n2 | \"t\" n3 | \"a\" n4 | \"l\" n5 | \" \" n10 | \"4\" n7 | \"2\" n8 | \"U\" n11 | \"S\" n12 | \"D\" n13 | \"7\" n15\nn1 ::= \"\\\"\" | \"o\" n2\nn2 ::= \"\\\"\" | \"t\" n3\nn3 ::= \"\\\"\" | \"a\" n4\nn4 ::= \"\\\"\" | \"l\" n5\nn5 ::= \"\\\"\" | \" \" n6\nn6 ::= \"\\\"\" | \"4\" n7\nn7 ::= \"\\\"\" | \"2\" n8\nn8 ::= \"\\\"\" | \" \" n9\nn9 ::= \"\\\"\" | \"U\" n11\nn10 ::= \"\\\"\" | \"4\" n7 | \"U\" n11 | \"7\" n15\nn11 ::= \"\\\"\" | \"S\" n12\nn12 ::= \"\\\"\" | \"D\" n13\nn13 ::= \"\\\"\" | \" \" n14\nn14 ::= \"\\\"\" | \"7\" n15\nn15 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Total  42",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "instructions": 5
+    },
+    "error_type": "TypeError",
+    "error_message": "expected string or bytes-like object"
+   },
+   {
+    "text": "Total  42",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "instructions": 5
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"T\" s1 | \"o\" s2 | \"t\" s3 | \"a\" s4 | \"l\" s5 | \" \" s8 | \"4\" s9 | \"2\" s10\ns1 ::= \"\\\"\" | \"o\" s2\ns2 ::= \"\\\"\" | \"t\" s3\ns3 ::= \"\\\"\" | \"a\" s4\ns4 ::= \"\\\"\" | \"l\" s5\ns5 ::= \"\\\"\" | \" \" s6\ns6 ::= \"\\\"\" | \" \" s7\ns7 ::= \"\\\"\" | \"4\" s9\ns8 ::= \"\\\"\" | \" \" s7 | \"4\" s9\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Invoice 42 Total 7",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "Invoice",
+      "Total",
+      "Missing"
+     ]
+    },
+    "result": {
+     "json_schema": "{\"type\": [\"string\", \"null\"], \"enum\": [\"Invoice\", \"Total\"]}"
+    }
+   },
+   {
+    "text": "Invoice 42 Total 7",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "Invoice"
+     ],
+     "nullable": false
+    },
+    "result": {
+     "json_schema": "{\"type\": \"string\", \"enum\": [\"Invoice\"]}"
+    }
+   },
+   {
+    "text": "Invoice 42 Total 7",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "",
+      "Invoice"
+     ]
+    },
+    "result": {
+     "json_schema": "{\"type\": [\"string\", \"null\"], \"enum\": [\"Invoice\"]}"
+    }
+   },
+   {
+    "text": "Invoice 42",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "Invoice",
+      "Total"
+     ]
+    },
+    "result": {
+     "json_schema": "{\"type\": [\"string\", \"null\"], \"enum\": [\"Invoice\"]}"
+    }
+   },
+   {
+    "text": "Invoice 42 Total 7",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "Invoice",
+      "Total 42"
+     ],
+     "minLength": 5
+    },
+    "result": {
+     "json_schema": "{\"type\": [\"string\", \"null\"], \"minLength\": 5, \"enum\": [\"Invoice\"]}"
+    }
+   },
+   {
+    "text": "Invoice 42 Total",
+    "normalize": false,
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "Invoice",
+      "Total"
+     ]
+    },
+    "result": {
+     "json_schema": "{\"enum\": [\"Invoice\", \"Total\", null]}"
+    }
+   },
+   {
+    "text": "Invoice 42 Total",
+    "normalize": false,
+    "spec": {
+     "type": "enum",
+     "enum": [
+      "Invoice",
+      "Total"
+     ],
+     "nullable": false
+    },
+    "result": {
+     "json_schema": "{\"enum\": [\"Invoice\", \"Total\"]}"
+    }
+   },
+   {
+    "text": "Invoice 42",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "minLength": 3
+    },
+    "result": {
+     "json_schema": "{\"type\": [\"string\", \"null\"], \"minLength\": 3}"
+    }
+   },
+   {
+    "text": "Invoice 42",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "maxLength": 100
+    },
+    "result": {
+     "json_schema": "{\"type\": [\"string\", \"null\"], \"maxLength\": 100}"
+    }
+   },
+   {
+    "text": "Invoice 42",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "pattern": "^Invoice"
+    },
+    "result": {
+     "json_schema": "{\"type\": [\"string\", \"null\"], \"pattern\": \"^Invoice\"}"
+    }
+   },
+   {
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "normalize": false,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "json_schema": "{\"type\": [\"string\", \"null\"]}"
+    }
+   },
+   {
+    "text": "Invoice 42 due 1,234.56 EUR -7",
+    "normalize": false,
+    "spec": {
+     "type": "number"
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"1234.56\" | \"7\" | \"null\""
+    }
+   },
+   {
+    "text": "USD42 3.5 plain7",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "integer": true
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"7\" | \"null\""
+    }
+   },
+   {
+    "text": "USD 42 plain 7 EUR 9",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "minimum": 8
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"9\" | \"null\""
+    }
+   },
+   {
+    "text": "USD 42 plain 7 EUR 9",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "maximum": 8
+    },
+    "result": {
+     "ebnf": "root ::= \"7\" | \"null\""
+    }
+   },
+   {
+    "text": "USD 42 plain 7 EUR 9",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "exclusiveMinimum": 7
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"9\" | \"null\""
+    }
+   },
+   {
+    "text": "USD 42 plain 7 EUR 9",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "exclusiveMaximum": 8
+    },
+    "result": {
+     "ebnf": "root ::= \"7\" | \"null\""
+    }
+   },
+   {
+    "text": "USD 42 plain 3.14 EUR 9",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "minimum": 3.5
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"9\" | \"null\""
+    }
+   },
+   {
+    "text": "Invoice 42 Total 99",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "enum": [
+      42,
+      99
+     ]
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"99\""
+    }
+   },
+   {
+    "text": "Invoice 42",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "enum": [
+      42,
+      99
+     ],
+     "nullable": false
+    },
+    "result": {
+     "ebnf": "root ::= \"42\""
+    }
+   },
+   {
+    "text": "Invoice 42",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "enum": [
+      42,
+      "x"
+     ]
+    },
+    "result": {
+     "ebnf": "root ::= \"42\""
+    }
+   },
+   {
+    "text": "Invoice 42",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "enum": [
+      42
+     ],
+     "minimum": 100
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "USD42 plain7 EUR9 USD 5 plain 6",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "instructions": "use only the supplied document text"
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"9\" | \"5\" | \"6\" | \"null\""
+    }
+   },
+   {
+    "text": "USD42 plain7 EUR9 USD 5 plain 6",
+    "normalize": false,
+    "spec": {
+     "type": "number"
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"7\" | \"9\" | \"5\" | \"6\" | \"null\""
+    }
+   },
+   {
+    "text": "USD 42 plain 7 EUR 9",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "instructions": "use only the supplied document text",
+     "source_only": true
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"7\" | \"9\" | \"null\""
+    }
+   },
+   {
+    "text": "USD 42 plain 7 EUR 9",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "instructions": "from the accompanying state text only"
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"7\" | \"9\" | \"null\""
+    }
+   },
+   {
+    "text": "Invoice 42",
+    "normalize": false,
+    "spec": {
+     "type": "boolean"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"I\" s1 | \"n\" s2 | \"v\" s3 | \"o\" s4 | \"i\" s5 | \"c\" s6 | \"e\" s7 | \" \" s8 | \"4\" s9 | \"2\" s10\ns1 ::= \"\\\"\" | \"n\" s2\ns2 ::= \"\\\"\" | \"v\" s3\ns3 ::= \"\\\"\" | \"o\" s4\ns4 ::= \"\\\"\" | \"i\" s5\ns5 ::= \"\\\"\" | \"c\" s6\ns6 ::= \"\\\"\" | \"e\" s7\ns7 ::= \"\\\"\" | \" \" s8\ns8 ::= \"\\\"\" | \"4\" s9\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "Invoice 42",
+    "normalize": false,
+    "spec": {
+     "type": "object",
+     "properties": {
+      "x": {
+       "type": "text"
+      }
+     }
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"I\" s1 | \"n\" s2 | \"v\" s3 | \"o\" s4 | \"i\" s5 | \"c\" s6 | \"e\" s7 | \" \" s8 | \"4\" s9 | \"2\" s10\ns1 ::= \"\\\"\" | \"n\" s2\ns2 ::= \"\\\"\" | \"v\" s3\ns3 ::= \"\\\"\" | \"o\" s4\ns4 ::= \"\\\"\" | \"i\" s5\ns5 ::= \"\\\"\" | \"c\" s6\ns6 ::= \"\\\"\" | \"e\" s7\ns7 ::= \"\\\"\" | \" \" s8\ns8 ::= \"\\\"\" | \"4\" s9\ns9 ::= \"\\\"\" | \"2\" s10\ns10 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "",
+    "normalize": false,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\""
+    }
+   },
+   {
+    "text": "",
+    "normalize": false,
+    "spec": {
+     "type": "number"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\""
+    }
+   },
+   {
+    "text": "Invoice 42",
+    "normalize": false,
+    "spec": {
+     "instructions": "use the document"
+    },
+    "error_type": "KeyError",
+    "error_message": "'type'"
+   },
+   {
+    "text": "",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "nullable": false
+    },
+    "error_type": "ValueError",
+    "error_message": "Empty source permits no non-null text value"
+   },
+   {
+    "text": "Invoice 42",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "nullable": false,
+     "enum": [
+      "Missing"
+     ]
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   }
+  ],
+  "fuzz_source": [
+   {
+    "text": ".(42)\tdue(42)-7",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "integer": true,
+     "exclusiveMinimum": 0
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"null\""
+    }
+   },
+   {
+    "text": ",3.14-70.",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "instructions": "extract the total amount"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \",\" s1 | \"3\" s2 | \".\" s10 | \"1\" s4 | \"4\" s5 | \"-\" s6 | \"7\" s7 | \"0\" s8\ns1 ::= \"\\\"\" | \"3\" s2\ns2 ::= \"\\\"\" | \".\" s3\ns3 ::= \"\\\"\" | \"1\" s4\ns4 ::= \"\\\"\" | \"4\" s5\ns5 ::= \"\\\"\" | \"-\" s6\ns6 ::= \"\\\"\" | \"7\" s7\ns7 ::= \"\\\"\" | \"0\" s8\ns8 ::= \"\\\"\" | \".\" s9\ns9 ::= \"\\\"\"\ns10 ::= \"\\\"\" | \"1\" s4"
+    }
+   },
+   {
+    "text": "EUR 9EUR 9421,234.56due,",
+    "normalize": false,
+    "spec": {
+     "type": "number"
+    },
+    "result": {
+     "ebnf": "root ::= \"9\" | \"9421\" | \"234.56\" | \"null\""
+    }
+   },
+   {
+    "text": "  1E2",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "integer": false,
+     "exclusiveMinimum": 7
+    },
+    "result": {
+     "ebnf": "root ::= \"100\" | \"null\""
+    }
+   },
+   {
+    "text": "-7",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "enum": [
+      5,
+      42,
+      99
+     ]
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "-71E27  Invoice",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "instructions": ""
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"-\" s1 | \"7\" s7 | \"1\" s3 | \"E\" s4 | \"2\" s5 | \" \" s10 | \"I\" s11 | \"n\" s12 | \"v\" s13 | \"o\" s14 | \"i\" s15 | \"c\" s16 | \"e\" s17\ns1 ::= \"\\\"\" | \"7\" s2\ns2 ::= \"\\\"\" | \"1\" s3\ns3 ::= \"\\\"\" | \"E\" s4\ns4 ::= \"\\\"\" | \"2\" s5\ns5 ::= \"\\\"\" | \"7\" s6\ns6 ::= \"\\\"\" | \" \" s8\ns7 ::= \"\\\"\" | \"1\" s3 | \" \" s8\ns8 ::= \"\\\"\" | \" \" s9\ns9 ::= \"\\\"\" | \"I\" s11\ns10 ::= \"\\\"\" | \" \" s9 | \"I\" s11\ns11 ::= \"\\\"\" | \"n\" s12\ns12 ::= \"\\\"\" | \"v\" s13\ns13 ::= \"\\\"\" | \"o\" s14\ns14 ::= \"\\\"\" | \"i\" s15\ns15 ::= \"\\\"\" | \"c\" s16\ns16 ::= \"\\\"\" | \"e\" s17\ns17 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "InvoiceInvoice",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "source_only": true
+    },
+    "result": {
+     "ebnf": "root ::= \"null\""
+    }
+   },
+   {
+    "text": "plain7EUR 9",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "integer": true,
+     "maximum": 100
+    },
+    "result": {
+     "ebnf": "root ::= \"7\" | \"9\" | \"null\""
+    }
+   },
+   {
+    "text": "x-5plain7x-5",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "nullable": true,
+     "integer": false
+    },
+    "result": {
+     "ebnf": "root ::= \"5\" | \"7\" | \"null\""
+    }
+   },
+   {
+    "text": "x-5",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "enum": [
+      5,
+      42,
+      99
+     ]
+    },
+    "result": {
+     "ebnf": "root ::= \"5\""
+    }
+   },
+   {
+    "text": "0EUR 9EUR 97x-5.",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "nullable": false,
+     "instructions": "",
+     "knowledge": true,
+     "minLength": 5
+    },
+    "result": {
+     "json_schema": "{\"type\": \"string\", \"minLength\": 5}"
+    }
+   },
+   {
+    "text": "x-5amountTotalUSDplain7",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "Invoice",
+      "Total",
+      ""
+     ]
+    },
+    "result": {
+     "json_schema": "{\"type\": [\"string\", \"null\"], \"enum\": [\"Total\"]}"
+    }
+   },
+   {
+    "text": "  \n",
+    "normalize": true,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0 | \"\\\"\" n0\ns0 ::= \" \" s1 | \"\\\\n\" s3\ns1 ::= \"\\\"\" | \" \" s2 | \"\\\\n\" s3\ns2 ::= \"\\\"\" | \"\\\\n\" s3\ns3 ::= \"\\\"\"\nn0 ::= \" \" n1\nn1 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "due\nTotal",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "enum": [
+      5,
+      42,
+      99
+     ],
+     "instructions": "from the accompanying state text only",
+     "knowledge": true
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "x-5",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "nullable": false,
+     "enum": [
+      "Invoice",
+      "Total",
+      ""
+     ],
+     "instructions": ""
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "\n x-5due",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "Invoice",
+      "Total",
+      ""
+     ],
+     "_physical_row_scope": false
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "plain7-7plain7x-5USD42",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "_physical_row_scope": true
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"p\" s1 | \"l\" s2 | \"a\" s3 | \"i\" s4 | \"n\" s5 | \"7\" s9 | \"-\" s18 | \"x\" s16 | \"5\" s19 | \"U\" s20 | \"S\" s21 | \"D\" s22 | \"4\" s23 | \"2\" s24\ns1 ::= \"\\\"\" | \"l\" s2\ns2 ::= \"\\\"\" | \"a\" s3\ns3 ::= \"\\\"\" | \"i\" s4\ns4 ::= \"\\\"\" | \"n\" s5\ns5 ::= \"\\\"\" | \"7\" s6\ns6 ::= \"\\\"\" | \"-\" s7 | \"x\" s16\ns7 ::= \"\\\"\" | \"7\" s8\ns8 ::= \"\\\"\" | \"p\" s10\ns9 ::= \"\\\"\" | \"-\" s7 | \"p\" s10 | \"x\" s16\ns10 ::= \"\\\"\" | \"l\" s11\ns11 ::= \"\\\"\" | \"a\" s12\ns12 ::= \"\\\"\" | \"i\" s13\ns13 ::= \"\\\"\" | \"n\" s14\ns14 ::= \"\\\"\" | \"7\" s15\ns15 ::= \"\\\"\" | \"x\" s16\ns16 ::= \"\\\"\" | \"-\" s17\ns17 ::= \"\\\"\" | \"5\" s19\ns18 ::= \"\\\"\" | \"7\" s8 | \"5\" s19\ns19 ::= \"\\\"\" | \"U\" s20\ns20 ::= \"\\\"\" | \"S\" s21\ns21 ::= \"\\\"\" | \"D\" s22\ns22 ::= \"\\\"\" | \"4\" s23\ns23 ::= \"\\\"\" | \"2\" s24\ns24 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "(42)",
+    "normalize": true,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"(\" s1 | \"4\" s2 | \"2\" s3 | \")\" s4\ns1 ::= \"\\\"\" | \"4\" s2\ns2 ::= \"\\\"\" | \"2\" s3\ns3 ::= \"\\\"\" | \")\" s4\ns4 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": " 1E242(42)1E2",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "enum": [
+      5,
+      42,
+      99
+     ],
+     "instructions": "from the accompanying state text only",
+     "exclusiveMaximum": 42
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "due\n",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "nullable": true,
+     "knowledge": true
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"d\" s1 | \"u\" s2 | \"e\" s3 | \"\\\\n\" s4\ns1 ::= \"\\\"\" | \"u\" s2\ns2 ::= \"\\\"\" | \"e\" s3\ns3 ::= \"\\\"\" | \"\\\\n\" s4\ns4 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "USDx-5",
+    "normalize": true,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"U\" s1 | \"S\" s2 | \"D\" s3 | \"x\" s4 | \"-\" s5 | \"5\" s6\ns1 ::= \"\\\"\" | \"S\" s2\ns2 ::= \"\\\"\" | \"D\" s3\ns3 ::= \"\\\"\" | \"x\" s4\ns4 ::= \"\\\"\" | \"-\" s5\ns5 ::= \"\\\"\" | \"5\" s6\ns6 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "\t\nTotal-7,",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "enum": [
+      5,
+      42,
+      99
+     ]
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "1,234.56Total1,234.56,USD",
+    "normalize": true,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"1\" s1 | \",\" s23 | \"2\" s3 | \"3\" s4 | \"4\" s5 | \".\" s6 | \"5\" s7 | \"6\" s8 | \"T\" s9 | \"o\" s10 | \"t\" s11 | \"a\" s12 | \"l\" s13 | \"U\" s24 | \"S\" s25 | \"D\" s26\ns1 ::= \"\\\"\" | \",\" s2\ns2 ::= \"\\\"\" | \"2\" s3\ns3 ::= \"\\\"\" | \"3\" s4\ns4 ::= \"\\\"\" | \"4\" s5\ns5 ::= \"\\\"\" | \".\" s6\ns6 ::= \"\\\"\" | \"5\" s7\ns7 ::= \"\\\"\" | \"6\" s8\ns8 ::= \"\\\"\" | \"T\" s9 | \",\" s22\ns9 ::= \"\\\"\" | \"o\" s10\ns10 ::= \"\\\"\" | \"t\" s11\ns11 ::= \"\\\"\" | \"a\" s12\ns12 ::= \"\\\"\" | \"l\" s13\ns13 ::= \"\\\"\" | \"1\" s14\ns14 ::= \"\\\"\" | \",\" s15\ns15 ::= \"\\\"\" | \"2\" s16\ns16 ::= \"\\\"\" | \"3\" s17\ns17 ::= \"\\\"\" | \"4\" s18\ns18 ::= \"\\\"\" | \".\" s19\ns19 ::= \"\\\"\" | \"5\" s20\ns20 ::= \"\\\"\" | \"6\" s21\ns21 ::= \"\\\"\" | \",\" s22\ns22 ::= \"\\\"\" | \"U\" s24\ns23 ::= \"\\\"\" | \"2\" s3 | \"U\" s24\ns24 ::= \"\\\"\" | \"S\" s25\ns25 ::= \"\\\"\" | \"D\" s26\ns26 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "(42)0",
+    "normalize": true,
+    "spec": {
+     "type": "number"
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"0\" | \"null\""
+    }
+   },
+   {
+    "text": " 7",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "enum": [
+      5,
+      42,
+      99
+     ],
+     "knowledge": true
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "1,234.56EUR 9",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "knowledge": false,
+     "_physical_row_scope": true
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"1\" s1 | \",\" s2 | \"2\" s3 | \"3\" s4 | \"4\" s5 | \".\" s6 | \"5\" s7 | \"6\" s8 | \"E\" s9 | \"U\" s10 | \"R\" s11 | \" \" s12 | \"9\" s13\ns1 ::= \"\\\"\" | \",\" s2\ns2 ::= \"\\\"\" | \"2\" s3\ns3 ::= \"\\\"\" | \"3\" s4\ns4 ::= \"\\\"\" | \"4\" s5\ns5 ::= \"\\\"\" | \".\" s6\ns6 ::= \"\\\"\" | \"5\" s7\ns7 ::= \"\\\"\" | \"6\" s8\ns8 ::= \"\\\"\" | \"E\" s9\ns9 ::= \"\\\"\" | \"U\" s10\ns10 ::= \"\\\"\" | \"R\" s11\ns11 ::= \"\\\"\" | \" \" s12\ns12 ::= \"\\\"\" | \"9\" s13\ns13 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "420",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "instructions": "from the accompanying state text only"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"4\" s1 | \"2\" s2 | \"0\" s3\ns1 ::= \"\\\"\" | \"2\" s2\ns2 ::= \"\\\"\" | \"0\" s3\ns3 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "x-5-7amountamountEUR 9due",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "enum": [
+      5,
+      42,
+      99
+     ]
+    },
+    "result": {
+     "ebnf": "root ::= \"5\""
+    }
+   },
+   {
+    "text": "\n",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "_physical_row_scope": false
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0 | \"\\\"\" n0\ns0 ::= \"\\\\n\" s1\ns1 ::= \"\\\"\"\nn0 ::= \" \" n1\nn1 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "(42)Total ",
+    "normalize": false,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"(\" s1 | \"4\" s2 | \"2\" s3 | \")\" s4 | \"T\" s5 | \"o\" s6 | \"t\" s7 | \"a\" s8 | \"l\" s9 | \" \" s10\ns1 ::= \"\\\"\" | \"4\" s2\ns2 ::= \"\\\"\" | \"2\" s3\ns3 ::= \"\\\"\" | \")\" s4\ns4 ::= \"\\\"\" | \"T\" s5\ns5 ::= \"\\\"\" | \"o\" s6\ns6 ::= \"\\\"\" | \"t\" s7\ns7 ::= \"\\\"\" | \"a\" s8\ns8 ::= \"\\\"\" | \"l\" s9\ns9 ::= \"\\\"\" | \" \" s10\ns10 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "USDamount\t",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "enum": [
+      5,
+      42,
+      99
+     ]
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": ".",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "Invoice",
+      "Total",
+      ""
+     ],
+     "maxLength": 50
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "EUR 9amountdue3.14due",
+    "normalize": false,
+    "spec": {
+     "type": "number"
+    },
+    "result": {
+     "ebnf": "root ::= \"9\" | \"3.14\" | \"null\""
+    }
+   },
+   {
+    "text": "421,234.560",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "nullable": true,
+     "enum": [
+      "Invoice",
+      "Total",
+      ""
+     ],
+     "knowledge": false
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "(42)amount-7Invoice",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "nullable": true,
+     "enum": [
+      5,
+      42,
+      99
+     ],
+     "knowledge": false
+    },
+    "result": {
+     "ebnf": "root ::= \"42\""
+    }
+   },
+   {
+    "text": ".USD",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "knowledge": false
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \".\" s1 | \"U\" s2 | \"S\" s3 | \"D\" s4\ns1 ::= \"\\\"\" | \"U\" s2\ns2 ::= \"\\\"\" | \"S\" s3\ns3 ::= \"\\\"\" | \"D\" s4\ns4 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "427\t42",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "nullable": false,
+     "_physical_row_scope": false
+    },
+    "result": {
+     "ebnf": "root ::= \"\\\"\" s0\ns0 ::= \"4\" s1 | \"2\" s2 | \"7\" s3 | \"\\\\t\" s4\ns1 ::= \"\\\"\" | \"2\" s2\ns2 ::= \"\\\"\" | \"7\" s3\ns3 ::= \"\\\"\" | \"\\\\t\" s4\ns4 ::= \"\\\"\" | \"4\" s5\ns5 ::= \"\\\"\" | \"2\" s6\ns6 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "amount\t",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "nullable": false,
+     "enum": [
+      "Invoice",
+      "Total",
+      ""
+     ],
+     "source_only": true,
+     "_physical_row_scope": true
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "42  USD(42)  ",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "instructions": "keep line breaks and spacing"
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"-42\" | \"null\""
+    }
+   },
+   {
+    "text": "-7  3.14.",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "instructions": "use only the supplied document text",
+     "knowledge": false
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0 | \"\\\"\" n0\ns0 ::= \"-\" s1 | \"7\" s2 | \" \" s5 | \"3\" s6 | \".\" s11 | \"1\" s8 | \"4\" s9\ns1 ::= \"\\\"\" | \"7\" s2\ns2 ::= \"\\\"\" | \" \" s3\ns3 ::= \"\\\"\" | \" \" s4\ns4 ::= \"\\\"\" | \"3\" s6\ns5 ::= \"\\\"\" | \" \" s4 | \"3\" s6\ns6 ::= \"\\\"\" | \".\" s7\ns7 ::= \"\\\"\" | \"1\" s8\ns8 ::= \"\\\"\" | \"4\" s9\ns9 ::= \"\\\"\" | \".\" s10\ns10 ::= \"\\\"\"\ns11 ::= \"\\\"\" | \"1\" s8\nn0 ::= \"-\" n1 | \"7\" n2 | \" \" n3 | \"3\" n4 | \".\" n9 | \"1\" n6 | \"4\" n7\nn1 ::= \"\\\"\" | \"7\" n2\nn2 ::= \"\\\"\" | \" \" n3\nn3 ::= \"\\\"\" | \"3\" n4\nn4 ::= \"\\\"\" | \".\" n5\nn5 ::= \"\\\"\" | \"1\" n6\nn6 ::= \"\\\"\" | \"4\" n7\nn7 ::= \"\\\"\" | \".\" n8\nn8 ::= \"\\\"\"\nn9 ::= \"\\\"\" | \"1\" n6"
+    }
+   },
+   {
+    "text": "0\n1,234.56",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "nullable": false,
+     "instructions": "do not normalize whitespace",
+     "source_only": true
+    },
+    "result": {
+     "ebnf": "root ::= \"0\" | \"1234.56\""
+    }
+   },
+   {
+    "text": "Invoice",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "Invoice",
+      "Total",
+      ""
+     ]
+    },
+    "result": {
+     "json_schema": "{\"type\": [\"string\", \"null\"], \"enum\": [\"Invoice\"]}"
+    }
+   },
+   {
+    "text": "USD.",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "instructions": "from the accompanying state text only"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\""
+    }
+   },
+   {
+    "text": "EUR 9\n,0.",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "nullable": false,
+     "enum": [
+      5,
+      42,
+      99
+     ]
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "(42)\t\n",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "Invoice",
+      "Total",
+      ""
+     ]
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "\nTotal",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "nullable": false
+    },
+    "result": {
+     "ebnf": "root ::= \"\\\"\" s0 | \"\\\"\" n0\ns0 ::= \"\\\\n\" s1 | \"T\" s2 | \"o\" s3 | \"t\" s4 | \"a\" s5 | \"l\" s6\ns1 ::= \"\\\"\" | \"T\" s2\ns2 ::= \"\\\"\" | \"o\" s3\ns3 ::= \"\\\"\" | \"t\" s4\ns4 ::= \"\\\"\" | \"a\" s5\ns5 ::= \"\\\"\" | \"l\" s6\ns6 ::= \"\\\"\"\nn0 ::= \" \" n1 | \"T\" n2 | \"o\" n3 | \"t\" n4 | \"a\" n5 | \"l\" n6\nn1 ::= \"\\\"\" | \"T\" n2\nn2 ::= \"\\\"\" | \"o\" n3\nn3 ::= \"\\\"\" | \"t\" n4\nn4 ::= \"\\\"\" | \"a\" n5\nn5 ::= \"\\\"\" | \"l\" n6\nn6 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "USD\t-7EUR 9dueTotal",
+    "normalize": true,
+    "spec": {
+     "type": "number"
+    },
+    "result": {
+     "ebnf": "root ::= \"7\" | \"9\" | \"null\""
+    }
+   },
+   {
+    "text": ",TotalTotal",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "knowledge": true
+    },
+    "result": {
+     "ebnf": "root ::= \"null\""
+    }
+   },
+   {
+    "text": "x-542-7.Invoice",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "enum": [
+      5,
+      42,
+      99
+     ],
+     "integer": false,
+     "maximum": 42
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "Invoice.1E2",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "nullable": false,
+     "enum": [
+      "Invoice",
+      "Total",
+      ""
+     ]
+    },
+    "result": {
+     "json_schema": "{\"type\": \"string\", \"enum\": [\"Invoice\"]}"
+    }
+   },
+   {
+    "text": "03.1442(42)(42)  ",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "source_only": true
+    },
+    "result": {
+     "ebnf": "root ::= \"3.1442\" | \"42\" | \"-42\" | \"null\""
+    }
+   },
+   {
+    "text": "1,234.56plain7amount\nx-5",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "Invoice",
+      "Total",
+      ""
+     ]
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "USD",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "nullable": false,
+     "knowledge": false
+    },
+    "result": {
+     "ebnf": "root ::= \"\\\"\" s0\ns0 ::= \"U\" s1 | \"S\" s2 | \"D\" s3\ns1 ::= \"\\\"\" | \"S\" s2\ns2 ::= \"\\\"\" | \"D\" s3\ns3 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": "due 42Invoice(42)plain7",
+    "normalize": false,
+    "spec": {
+     "type": "number",
+     "enum": [
+      5,
+      42,
+      99
+     ],
+     "integer": true
+    },
+    "result": {
+     "ebnf": "root ::= \"42\""
+    }
+   },
+   {
+    "text": "plain7Invoice",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "nullable": true,
+     "knowledge": false,
+     "exclusiveMinimum": 3.5
+    },
+    "result": {
+     "ebnf": "root ::= \"7\" | \"null\""
+    }
+   },
+   {
+    "text": "USD7Invoice1,234.56due42",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "exclusiveMaximum": 0
+    },
+    "result": {
+     "ebnf": "root ::= \"null\""
+    }
+   },
+   {
+    "text": "x-5 Total",
+    "normalize": false,
+    "spec": {
+     "type": "text"
+    },
+    "result": {
+     "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"x\" s1 | \"-\" s2 | \"5\" s3 | \" \" s4 | \"T\" s5 | \"o\" s6 | \"t\" s7 | \"a\" s8 | \"l\" s9\ns1 ::= \"\\\"\" | \"-\" s2\ns2 ::= \"\\\"\" | \"5\" s3\ns3 ::= \"\\\"\" | \" \" s4\ns4 ::= \"\\\"\" | \"T\" s5\ns5 ::= \"\\\"\" | \"o\" s6\ns6 ::= \"\\\"\" | \"t\" s7\ns7 ::= \"\\\"\" | \"a\" s8\ns8 ::= \"\\\"\" | \"l\" s9\ns9 ::= \"\\\"\""
+    }
+   },
+   {
+    "text": ",71E2",
+    "normalize": true,
+    "spec": {
+     "type": "text",
+     "enum": [
+      "Invoice",
+      "Total",
+      ""
+     ]
+    },
+    "error_type": "ValueError",
+    "error_message": "Field constraints permit no literal source value or null"
+   },
+   {
+    "text": "USD42  EUR 9-7",
+    "normalize": true,
+    "spec": {
+     "type": "number",
+     "source_only": false,
+     "integer": false
+    },
+    "result": {
+     "ebnf": "root ::= \"42\" | \"9\" | \"7\" | \"null\""
+    }
+   },
+   {
+    "text": "plain7EUR 9amount\n",
+    "normalize": false,
+    "spec": {
+     "type": "text",
+     "nullable": true,
+     "source_only": true,
+     "maxLength": 1
+    },
+    "result": {
+     "json_schema": "{\"type\": [\"string\", \"null\"], \"maxLength\": 1}"
+    }
+   }
+  ]
+ }
+}

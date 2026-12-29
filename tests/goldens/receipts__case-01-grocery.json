@@ -1,0 +1,177 @@
+{
+ "fixture": "receipts/case-01-grocery",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "merchant": {
+    "type": "text",
+    "value": "Fresh & Co Grocers",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 8,
+    "raw": "\"Fresh & Co Grocers\"",
+    "span": null,
+    "p_null": 3.331125177045632e-11,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9995652513623379,
+    "log_probability": -0.0004348431682501541,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "date": {
+    "type": "date",
+    "p_null": 0.0065250396728515625,
+    "guess": "2026-12-05",
+    "confidence": 0.9647955854256169,
+    "value": "2026-12-05"
+   },
+   "time": {
+    "type": "time",
+    "value": "17:32:00",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 8,
+    "raw": "\"17:32\"",
+    "span": null,
+    "p_null": 1.8188888317363051e-09,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9996364078352798,
+    "log_probability": -0.0003636582803778765,
+    "confidence_method": "ar_sequence_probability",
+    "printed_value": "17:32",
+    "normalization_method": "printed_temporal_v1"
+   },
+   "subtotal": {
+    "type": "number",
+    "value": 7.45,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "7.45",
+    "span": null,
+    "p_null": 5.711907382013219e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9994525306778433,
+    "log_probability": -0.0005476192382047884,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "total": {
+    "type": "number",
+    "value": 7.45,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "7.45",
+    "span": null,
+    "p_null": 6.079429825008902e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9993088210908196,
+    "log_probability": -0.0006914178834449558,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "payment_method": {
+    "type": "enum",
+    "value": "cash",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 4,
+    "raw": "\"cash\"",
+    "span": null,
+    "p_null": 1.1058057310257275e-08,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9924196607686762,
+    "log_probability": -0.0076092160259122466,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "items": {
+    "type": "list",
+    "value": [
+     "Apples, 1kg bag",
+     "Whole milk, 2L",
+     "Country bread"
+    ],
+    "confidences": [
+     0.9971173403109551,
+     0.9989306349843011,
+     0.999797729399607
+    ],
+    "confidence": 0.9958495860651742,
+    "valid": true,
+    "complete": true,
+    "p_null": 3.689471110858428e-07,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     3.689471110858428e-07,
+     8.673213852983394e-09,
+     2.4860124627704053e-09
+    ],
+    "log_probability": -0.004159050808759446,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     null,
+     null,
+     null
+    ]
+   },
+   "change": {
+    "type": "number",
+    "value": 2.55,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "2.55",
+    "span": null,
+    "p_null": 5.931018772659866e-06,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9355705513910276,
+    "log_probability": -0.06659872040768278,
+    "confidence_method": "ar_sequence_probability"
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 6,
+   "image_tokens": 384,
+   "schema_tokens": 1907,
+   "input_tokens": 6977,
+   "output_tokens": 65,
+   "passes": 10
+  }
+ },
+ "error": null,
+ "wall_seconds": 6.84,
+ "usage": {
+  "state_tokens": 6,
+  "image_tokens": 384,
+  "schema_tokens": 1907,
+  "input_tokens": 6977,
+  "output_tokens": 65,
+  "passes": 10
+ },
+ "shim": {
+  "native": 330,
+  "fallback": 4960,
+  "fallback_shapes": {
+   "(4096, 8192)": 640,
+   "(4096, 4096)": 1120,
+   "(4096, 32)": 960,
+   "(4096, 12288)": 1280,
+   "(12288, 4096)": 640,
+   "(4096, 1024)": 320
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "2b63534b2c23493dc8bb9ad89cd90b55b7527b59da86c63c761ebeff85b2f67d",
+  "expanded_request_sha256": "8183e5f32a7beb118ffdb32279abbcb43515d42622dbd12f2ec0ebeb3ae03aeb"
+ }
+}

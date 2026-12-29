@@ -1,0 +1,10 @@
+{
+  "state": "text",
+  "fields": {
+    "count": {
+      "type": "number",
+      "integer": true,
+      "decimals": 2
+    }
+  }
+}

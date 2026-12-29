@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-data-uri-gif",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\nimages.0\n  image must be an embedded base64 data URI [type=invalid_image, input_value='data:image/gif;base64,R0...AAAAAABAAEAAAICRAEAOw==', input_type=str]"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "invalid_image",
+  "error_message": "image must be an embedded base64 data URI"
+ },
+ "hashes": {
+  "request_file_sha256": "7ec5e3dc75bf625e3577729ad32b70af6fa5b508066dcb68066eb325d2bc5b0a",
+  "expanded_request_sha256": "e718e8a76050a1530b57bc1aae5153d082f3baeab2bdf299f8ef75ebeff21bb4"
+ }
+}

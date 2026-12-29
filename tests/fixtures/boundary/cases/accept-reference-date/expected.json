@@ -1,0 +1,15 @@
+{
+  "fixture": "boundary/cases/accept-reference-date",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "contract_sources": [
+    "clairic_runtime/api.py",
+    "clairic_runtime/clair_schema.py"
+  ],
+  "ground_truth": {
+    "signed": "2026-12-12"
+  },
+  "basis": "2026-12-15 minus three days is 2026-12-12; reference_date is the ISO anchor for relative date instructions."
+}

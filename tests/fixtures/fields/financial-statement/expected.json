@@ -1,0 +1,35 @@
+{
+  "fixture": "fields/financial-statement",
+  "doc_style": "financial-statement",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "revenue": 4820000,
+    "cogs": 2955000,
+    "gross_profit": 1865000,
+    "operating_expenses": 1204500,
+    "operating_profit": 660500,
+    "net_profit": 512700,
+    "opinion": "unqualified",
+    "fiscal_year_end": "2025-12-31",
+    "assets": {
+      "current": 2310000,
+      "noncurrent": 4150000,
+      "total": 6460000
+    },
+    "monthly_revenue": [
+      412000,
+      438500,
+      451200
+    ]
+  },
+  "basis": "Printed numbers verbatim; compute chain: 4820000-2955000=1865000; 1865000-1204500=660500; 660500-147800=512700; 2310000+4150000=6460000.",
+  "contract_sources": [
+    "clairic_runtime/clair_schema.py",
+    "clairic_runtime/contracts.py",
+    "HF Cloudflare/clairic-flash README.md (input format)"
+  ],
+  "note": "growth_estimate (estimate) and revenue_forecast (forecast -> 2 estimate steps) stay with the oracle."
+}

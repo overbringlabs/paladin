@@ -1,0 +1,16 @@
+{
+  "fixture": "boundary/cases/accept-image-exact-4mib",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py"
+  ],
+  "ground_truth": {
+    "merchant": "Fresh & Co Grocers",
+    "total": 7.45
+  },
+  "basis": "pad-4mib.png is the case-01-grocery receipt padded with an invisible tEXt chunk to exactly 4,194,304 decoded bytes; the visible pixels are unchanged, so the ground truth is the case-01 render.",
+  "note": "Decoded size == MAX_IMAGE_BYTES passes: the per-image limit rejects only > 4 MiB."
+}

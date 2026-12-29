@@ -1,0 +1,9 @@
+{
+  "state": "text",
+  "fields": {
+    "when": {
+      "type": "date",
+      "knowledge": true
+    }
+  }
+}

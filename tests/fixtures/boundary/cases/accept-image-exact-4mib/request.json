@@ -1,0 +1,20 @@
+{
+  "state": "Read the attached receipt image.",
+  "images": [
+    {
+      "content_type": "image/png",
+      "$file": "payloads/pad-4mib.png"
+    }
+  ],
+  "fields": {
+    "merchant": {
+      "type": "text",
+      "instructions": "The merchant name."
+    },
+    "total": {
+      "type": "number",
+      "decimals": 2,
+      "instructions": "The printed total."
+    }
+  }
+}

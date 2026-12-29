@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-knowledge-on-date",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "field when: unknown options ['knowledge']"
+  },
+  "contract_sources": [
+    "clairic_runtime/contracts.py"
+  ],
+  "note": "knowledge is allowed on text, number and list specs only."
+}

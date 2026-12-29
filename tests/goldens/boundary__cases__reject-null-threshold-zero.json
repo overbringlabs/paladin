@@ -1,0 +1,34 @@
+{
+ "fixture": "boundary/cases/reject-null-threshold-zero",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ClairRequestError",
+    "message": "field when needs null_threshold in (0, 1]"
+   },
+   {
+    "type": "ValueError",
+    "message": "field when needs null_threshold in (0, 1]"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "validation_error",
+  "error_message": "field when needs null_threshold in (0, 1]"
+ },
+ "hashes": {
+  "request_file_sha256": "9edf6193a9dcd160299524c7532d45c78122b5645e55c9ff95e489079d4b804e",
+  "expanded_request_sha256": "f99579b5ac74a873fdb079bc994763c1b53df59c3310ae4be2aade3c54f16557"
+ }
+}

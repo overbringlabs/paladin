@@ -1,0 +1,3855 @@
+{
+ "meta": {
+  "module": "source_rows",
+  "reference": "/tmp/clairic-ref/clairic_runtime/source_rows.py",
+  "reference_sha256": "c71cc7d14fda9a14872d0ea3d817299923233c01b59fe608fb92887beac091aa",
+  "helper_reference": "/tmp/clairic-ref/clairic_runtime/schema.py",
+  "helper_reference_sha256": "ba7711325c54e3cade0d671db3d7a13a91a4c6ab19d272aa1d1f5c9a6d194149",
+  "fuzz_seed": 20261215,
+  "python": "3.10.13",
+  "generated": "2026-12-15",
+  "generator": "tests/heuristics/gen_source_rows.py",
+  "consumer": "tests/test-source-rows.cpp"
+ },
+ "sections": {
+  "table_html": [
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<TABLE><TR><TH>x</TH></TR><TR><TD>1</TD></TR></TABLE>",
+    "expected": 1
+   },
+   {
+    "input": "<table ><tr><th>a</th></tr><tr><td>b</td></tr></table >",
+    "expected": 1
+   },
+   {
+    "input": "<table>\n<tr><th>h</th></tr>\n<tr><td>1</td></tr>\n</table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>a</th><th>b</th></tr><tr><td>1</td><td>2</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr></table>",
+    "expected": 0
+   },
+   {
+    "input": "<table><tr><th scope=\"col\">h</th></tr><tr><td>1</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td colspan=\"1\">1</td><td rowspan='1'>2</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>a&amp;b</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#65;</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#49;</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#x31;</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#x0031;</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#9786;</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#0;</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#x110000;</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#xd800;</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><!-- c -->x</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><?pi x?></td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><script>var a=1;</script>b</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><style>p{color:red}</style></td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><script>a</script junk>b</script></td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><![CDATA[x]]></td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><![cdata[y]]</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><div>x</div></td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><ul><li>x</li></ul></td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><p>x</p></td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>a</td></tr></table>text after",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><br/></td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>a<br>b</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>a\ndiv</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><td>a</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>a</th><td>b</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>a</th></tr><tr><td><table><tr><th>b</th></tr></table></td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>a</th></tr><tr><td>b</td></tr>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>a</th></tr></table><table><tr><th>b</th></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table></table></table>",
+    "expected": null
+   },
+   {
+    "input": "<table/>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>1</td></tr></table >",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th scope=\"row\">h</th></tr><tr><td>1</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th scope=\"ROWGROUP\">h</th></tr><tr><td>1</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><td scope=\"row\">h</td></tr><tr><td>1</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th scope=\"\">h</th></tr><tr><td>1</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td rowspan=\"2\">1</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td ROWSPAN=\"3\">1</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td rowspan>1</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td rowspan=\"1\">1</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td colspan=\"0\">1</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td rowspan = \"2\">1</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th h='1'>h</th></tr><tr><td>1</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><!-- unterminated</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><?pi",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><!bogus",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><!DOCTYPE html",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td></>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td></x",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td></1x></td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td></ td attr=\">\"></td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&x</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#;</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#x;</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>a&b</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#65</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td>&#x41</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr><tr><td><td>nested-open</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>h</th></tr <tr><td>1</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr<th>h</th></tr><tr><td>1</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<td>x</td>",
+    "expected": null
+   },
+   {
+    "input": "text <table-ish> more",
+    "expected": null
+   },
+   {
+    "input": "<table\t><tr><th>h</th></tr><tr><td>1</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table\n><tr><th>h</th></tr><tr><td>1</td></tr></table>",
+    "expected": 1
+   }
+  ],
+  "table_delimited": [
+   {
+    "input": "Item,Price\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanana,5",
+    "expected": 2
+   },
+   {
+    "input": "Item\tPrice\nApple\t3\n",
+    "expected": 1
+   },
+   {
+    "input": "Item;Price\nApple;3\n",
+    "expected": 1
+   },
+   {
+    "input": "Item|Price\nApple|3\n",
+    "expected": 1
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanana,5\nCherry,7\n",
+    "expected": 3
+   },
+   {
+    "input": "Item,Price\nApple,3\n",
+    "expected": 1
+   },
+   {
+    "input": "name,qty\nwidget,12\ngadget,7\ndoohickey,3\n",
+    "expected": 3
+   },
+   {
+    "input": "Item,Price\nApple,3.50\nBanana,5.00\n",
+    "expected": 2
+   },
+   {
+    "input": "Item , Price \n Apple , 3 \n",
+    "expected": 1
+   },
+   {
+    "input": "a,b\n1,2\n",
+    "expected": 1
+   },
+   {
+    "input": "a,b\n1,2\nc,d\n",
+    "expected": 2
+   },
+   {
+    "input": "1,Price\nApple,3\n",
+    "expected": null
+   },
+   {
+    "input": "Item,\nApple,3\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,x\nBanana,y\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3,Extra\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\n\"unterminated,3\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\n\"a\"x,3\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\n\"a\" b,3\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\na\rb,3\n",
+    "expected": null
+   },
+   {
+    "input": "Item\nApple\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price",
+    "expected": null
+   },
+   {
+    "input": "",
+    "expected": null
+   },
+   {
+    "input": "\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\n\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,\"3,50\"\n",
+    "expected": 1
+   },
+   {
+    "input": "Item,Price\n\"Apple \"Inc\",3\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\n\"Apple\"\"Inc\",3\n",
+    "expected": 1
+   },
+   {
+    "input": "Item,Price\r\nApple,3\r\n",
+    "expected": 1
+   },
+   {
+    "input": "Item,Price\rApple,3\n",
+    "expected": null
+   },
+   {
+    "input": "Item;Price, X\nApple;3\n",
+    "expected": 1
+   },
+   {
+    "input": "Item,Price;X\nApple,3;Y\n",
+    "expected": 1
+   },
+   {
+    "input": "a\tb\nc,d\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanana,5\nExtra,Column\n",
+    "expected": 3
+   },
+   {
+    "input": "\ta,b\n1,2\n",
+    "expected": 1
+   }
+  ],
+  "fixture_states": [
+   {
+    "input": "Read the attached receipt image.",
+    "expected": null
+   },
+   {
+    "input": "text",
+    "expected": null
+   },
+   {
+    "input": "A short note about European capitals.",
+    "expected": null
+   },
+   {
+    "input": "Read the attached document.",
+    "expected": null
+   },
+   {
+    "input": "The contract was signed three days before the reference date.",
+    "expected": null
+   },
+   {
+    "input": "Invoice 2026-1183 issued 2026-11-28 at 14:05. Amount due 404.60 EUR. Payments received: 200.00, 204.60.",
+    "expected": null
+   },
+   {
+    "input": "Weekly operations report, week 50, Rivertown plant, covering 2026-12-07 to 2026-12-13.\nPlant manager: Dana Whitfield.\nOutput: 12,450 units against a target between 11,000 and 14,000.\nDowntime: 3 hours 20 minutes on line 2, on Tuesday.\nThe last inspection passed on 2026-12-12 at 15:40.\nLines inspected and passed: 2026-12-08, 2026-12-10, 2026-12-12.\nDay shift runs 06:00 to 14:00; the night shift runs 22:00 to 06:00.\nOvertime was approved for the week.\nQuality rating: A.\nScrap estimate for next week: between 1.5% and 3%.\nForecast the weekly output for week 51 and week 52.\nRevenue this week: 268,400 EUR. Expenses: 191,250 EUR.\nThe maintenance contract renews on 2027-01-15.\n",
+    "expected": null
+   },
+   {
+    "input": "Meridian Textiles AS - income statement, fiscal year 2025, audited.\nRevenue 4,820,000 EUR. Cost of goods sold 2,955,000 EUR. Gross profit 1,865,000 EUR.\nOperating expenses 1,204,500 EUR. Operating profit 660,500 EUR.\nTax 147,800 EUR. Net profit 512,700 EUR.\nAudit opinion: unqualified.\nBalance sheet at 2025-12-31: current assets 2,310,000 EUR, non-current assets 4,150,000 EUR, total assets 6,460,000 EUR, equity 3,905,000 EUR, liabilities 2,555,000 EUR.\nRevenue guidance for the next quarter: growth between 2% and 8% over the prior-year quarter.\nMonthly revenue for October, November and December 2025: 412,000; 438,500; 451,200 EUR.\nForecast the monthly revenue for January and February 2026.\n",
+    "expected": null
+   },
+   {
+    "input": "Invoice from Northwind Supply. Issued 2026-09-02.\nBill to: Acme Retail GmbH, 12 Market Street, Berlin.\nInvoice number: NW-2026-0917. Terms: net 30.\nItems:\n- Wireless keyboard, 3 at 45.00 each, 135.00\n- USB-C hub, 2 at 60.00 each, 120.00\n- Laptop stand, 1 at 85.00, 85.00\nSubtotal: 340.00 EUR\nVAT 19%: 64.60 EUR\nTotal due: 404.60 EUR\nDue date: 2026-10-02.\n",
+    "expected": null
+   },
+   {
+    "input": "Quotation from Bluepeak Components for the Acme order dated 2026-11-03.\nUnit prices: sensor array 120.00 EUR x 4 = 480.00 EUR; controller board 75.50 EUR x 6 = 453.00 EUR; cable set 12.25 EUR x 10 = 122.50 EUR.\nA 10% discount applies to the goods total.\nShipping is a flat 18.40 EUR.\nVAT 19% applies to the discounted goods plus shipping.\n",
+    "expected": null
+   },
+   {
+    "input": "RECEIPT - Daily Crumb Bakery, 14 Harrow Lane\nDate: 2026-12-01  Time: 08:45\nRegister 2, Transaction 0173\nSourdough loaf 7.50\nButter croissant 3.20\nOrange juice 4.85\nSubtotal 15.55\nVAT 7% 1.09\nTotal 16.64\nPaid by card. Change: 0.00\nThe ovens ran 26 hours that day; the bakery opened at 06:00.\n",
+    "expected": null
+   },
+   {
+    "input": "Northline Rail - winter maintenance schedule, effective 2026-12-14.\nInspection dates: 2026-12-20, 2026-12-27, 2027-01-03, 2027-01-10, 2027-01-17, 2027-01-24.\nTrain 402 departs Kings Cross 07:12, arrives York 08:41. The journey takes 1 hour 29 minutes.\nTrain 418 departs 09:05 and arrives York the same day at 10:52.\nSignal engineers on duty per night: between 6 and 9.\nThe next full closure begins 2027-02-01 and lasts 96 hours.\nNight shift starts 22:00 and ends 06:00.\nOn-time performance target: 92%. Service status: planned.\n",
+    "expected": null
+   },
+   {
+    "input": "Ferry manifest, port of Kinsale, sailing 2026-12-11.\nVEHICLE        CLASS      WEIGHT_KG  FEE_EUR\nCar            standard    1450      32.00\nVan            standard    2300      48.50\nMotorcycle     light        260      18.00\nBus            heavy       11800     95.00\nFees total 193.50 EUR.\n",
+    "expected": null
+   },
+   {
+    "input": "<p>Payroll extract, week 50 of 2026.</p>\n<table>\n<tr><th>name</th><th>hours</th><th>rate</th><th>pay</th></tr>\n<tr><td>Ana Silva</td><td>38</td><td>21.50</td><td>817.00</td></tr>\n<tr><td>Bo Chen</td><td>41</td><td>19.75</td><td>809.75</td></tr>\n<tr><td>Cira Adams</td><td>36</td><td>24.00</td><td>864.00</td></tr>\n</table>\n<p>Week ends 2026-12-13.</p>\n",
+    "expected": 3
+   },
+   {
+    "input": "Stock table, warehouse 4, counted 2026-12-10.\n| sku | name | qty | unit_price | amount |\n| A-101 | steel bolt m8 | 1200 | 0.35 | 420.00 |\n| A-102 | steel nut m8 | 2400 | 0.22 | 528.00 |\n| B-201 | copper pipe 1m | 85 | 14.90 | 1266.50 |\n| B-202 | pvc elbow | 310 | 1.15 | 356.50 |\nAmounts total 2571.00.\n",
+    "expected": null
+   }
+  ],
+  "list_bounds": [
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "Extract one item per row of the table"
+     }
+    },
+    "has_images": false,
+    "expected": {
+     "items": 3
+    }
+   },
+   {
+    "input": "Item,Note\na,1\nb,2\nc,3\n",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "Extract one item per row"
+     }
+    },
+    "has_images": false,
+    "expected": {
+     "items": 3
+    }
+   },
+   {
+    "input": "no tables here\njust text\n",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "extract one item per row"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "Extract one item per row"
+     }
+    },
+    "has_images": true,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "number",
+      "instructions": "one item per row"
+     }
+    },
+    "has_images": false,
+    "expected": {
+     "items": 3
+    }
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "date",
+      "instructions": "one item per row"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "instructions": "one item per row"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "string",
+      "items": "text",
+      "instructions": "one item per row"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "items": "text",
+      "instructions": "one item per row"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "list one item per row"
+     }
+    },
+    "has_images": false,
+    "expected": {
+     "items": 3
+    }
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "Extract one line item per row of the receipt table"
+     }
+    },
+    "has_images": false,
+    "expected": {
+     "items": 3
+    }
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "ONE  ITEM  PER   ROW"
+     }
+    },
+    "has_images": false,
+    "expected": {
+     "items": 3
+    }
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "one item per row, not the total"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "Never list multiple items per row"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "two items per row"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "three items per row"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "one item per row don't aggregate"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "per row items"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "one row per item"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": ""
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "one item per row",
+      "total": {
+       "type": "number"
+      }
+     }
+    },
+    "has_images": false,
+    "expected": {
+     "items": 3
+    }
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "a": {
+      "type": "list",
+      "items": "text",
+      "instructions": "one per row"
+     },
+     "b": {
+      "type": "list",
+      "items": "number",
+      "instructions": "ONE  PER   ROW"
+     }
+    },
+    "has_images": false,
+    "expected": {
+     "a": 3,
+     "b": 3
+    }
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "one item per row",
+      "knowledge": true
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "one item per row",
+      "knowledge": false
+     }
+    },
+    "has_images": false,
+    "expected": {
+     "items": 3
+    }
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "one item per row",
+      "knowledge": "yes"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "one item per row",
+      "knowledge": 0
+     }
+    },
+    "has_images": false,
+    "expected": {
+     "items": 3
+    }
+   },
+   {
+    "input": "<table><tr><th>Item</th></tr><tr><td>a</td></tr><tr><td>b</td></tr><tr><td>c</td></tr></table>",
+    "fields": {},
+    "has_images": false,
+    "expected": {}
+   },
+   {
+    "input": "",
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text",
+      "instructions": "one item per row"
+     }
+    },
+    "has_images": false,
+    "expected": {}
+   }
+  ],
+  "bounded": [
+   {
+    "predictions": {
+     "items.item1": {
+      "value": "x",
+      "valid": true,
+      "complete": true
+     },
+     "items.item2": {
+      "value": null,
+      "valid": true,
+      "complete": true
+     },
+     "items.item3": {
+      "value": "y",
+      "valid": true,
+      "complete": true
+     }
+    },
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "items": 2
+    },
+    "expected": {
+     "items.item1": {
+      "value": "x",
+      "valid": true,
+      "complete": true
+     },
+     "items.item2": {
+      "value": null,
+      "valid": true,
+      "complete": true
+     },
+     "items.item3": {
+      "value": null,
+      "valid": true,
+      "complete": true,
+      "span": null,
+      "confidence": 1.0,
+      "log_probability": 0.0,
+      "confidence_method": "source_structure",
+      "grounding_method": "source_row_bound"
+     }
+    }
+   },
+   {
+    "predictions": {
+     "items.item3": {
+      "value": null,
+      "valid": true,
+      "complete": true
+     }
+    },
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "items": 2
+    },
+    "expected": {
+     "items.item3": {
+      "value": null,
+      "valid": true,
+      "complete": true
+     }
+    }
+   },
+   {
+    "predictions": {
+     "items.item3": {
+      "value": null,
+      "valid": false,
+      "complete": true
+     }
+    },
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "items": 2
+    },
+    "expected": {
+     "items.item3": {
+      "value": null,
+      "valid": true,
+      "complete": true,
+      "span": null,
+      "confidence": 1.0,
+      "log_probability": 0.0,
+      "confidence_method": "source_structure",
+      "grounding_method": "source_row_bound"
+     }
+    }
+   },
+   {
+    "predictions": {
+     "items.item3": {
+      "value": null
+     }
+    },
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "items": 2
+    },
+    "expected": {
+     "items.item3": {
+      "value": null
+     }
+    }
+   },
+   {
+    "predictions": {
+     "items.item9": {
+      "value": "x",
+      "valid": true,
+      "complete": true
+     }
+    },
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "items": 8
+    },
+    "expected": {
+     "items.item9": {
+      "value": "x",
+      "valid": true,
+      "complete": true
+     }
+    }
+   },
+   {
+    "predictions": {
+     "items.item1": {
+      "value": "x",
+      "valid": true,
+      "complete": true
+     }
+    },
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "items": 2
+    },
+    "expected": {
+     "items.item1": {
+      "value": "x",
+      "valid": true,
+      "complete": true
+     }
+    }
+   },
+   {
+    "predictions": {
+     "items.item1": {
+      "value": "x",
+      "valid": true,
+      "complete": true
+     }
+    },
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "items": 0
+    },
+    "expected": {
+     "items.item1": {
+      "value": null,
+      "valid": true,
+      "complete": true,
+      "span": null,
+      "confidence": 1.0,
+      "log_probability": 0.0,
+      "confidence_method": "source_structure",
+      "grounding_method": "source_row_bound"
+     }
+    }
+   },
+   {
+    "predictions": {
+     "items.item1": {
+      "value": "x",
+      "valid": true,
+      "complete": true
+     }
+    },
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {},
+    "expected": {
+     "items.item1": {
+      "value": "x",
+      "valid": true,
+      "complete": true
+     }
+    }
+   },
+   {
+    "predictions": {
+     "a.item1": {
+      "value": "x",
+      "valid": true,
+      "complete": true
+     },
+     "a.item2": {
+      "value": "y",
+      "valid": true,
+      "complete": true
+     },
+     "b.item1": {
+      "value": "z",
+      "valid": true,
+      "complete": true
+     }
+    },
+    "fields": {
+     "a.item1": {
+      "type": "text"
+     },
+     "a.item2": {
+      "type": "text"
+     },
+     "b.item1": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "a": 1,
+     "b": 1
+    },
+    "expected": {
+     "a.item1": {
+      "value": "x",
+      "valid": true,
+      "complete": true
+     },
+     "a.item2": {
+      "value": null,
+      "valid": true,
+      "complete": true,
+      "span": null,
+      "confidence": 1.0,
+      "log_probability": 0.0,
+      "confidence_method": "source_structure",
+      "grounding_method": "source_row_bound"
+     },
+     "b.item1": {
+      "value": "z",
+      "valid": true,
+      "complete": true
+     }
+    }
+   },
+   {
+    "predictions": {
+     "items.item3": {
+      "value": "y",
+      "valid": true,
+      "complete": true,
+      "custom": 5
+     }
+    },
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "items": 2
+    },
+    "expected": {
+     "items.item3": {
+      "value": null,
+      "valid": true,
+      "complete": true,
+      "custom": 5,
+      "span": null,
+      "confidence": 1.0,
+      "log_probability": 0.0,
+      "confidence_method": "source_structure",
+      "grounding_method": "source_row_bound"
+     }
+    }
+   },
+   {
+    "predictions": {
+     "items.item3": {
+      "value": "y",
+      "valid": false,
+      "complete": true
+     }
+    },
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "items": 2
+    },
+    "expected": {
+     "items.item3": {
+      "value": null,
+      "valid": true,
+      "complete": true,
+      "span": null,
+      "confidence": 1.0,
+      "log_probability": 0.0,
+      "confidence_method": "source_structure",
+      "grounding_method": "source_row_bound"
+     }
+    }
+   },
+   {
+    "predictions": {
+     "items.item3": {
+      "value": "y",
+      "valid": true,
+      "complete": false
+     }
+    },
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "items": 2
+    },
+    "expected": {
+     "items.item3": {
+      "value": null,
+      "valid": true,
+      "complete": true,
+      "span": null,
+      "confidence": 1.0,
+      "log_probability": 0.0,
+      "confidence_method": "source_structure",
+      "grounding_method": "source_row_bound"
+     }
+    }
+   },
+   {
+    "predictions": {},
+    "fields": {
+     "items": {
+      "type": "list",
+      "items": "text"
+     },
+     "items.item1": {
+      "type": "text"
+     },
+     "items.item2": {
+      "type": "text"
+     },
+     "items.item3": {
+      "type": "text"
+     }
+    },
+    "bounds": {
+     "items": 2
+    },
+    "expected": {}
+   }
+  ],
+  "item_name": [
+   {
+    "parent": "items",
+    "index": 1,
+    "expected": "items.item1"
+   },
+   {
+    "parent": "items",
+    "index": 0,
+    "expected": "items.item0"
+   },
+   {
+    "parent": "items",
+    "index": 12,
+    "expected": "items.item12"
+   },
+   {
+    "parent": "items",
+    "index": -1,
+    "expected": "items.item-1"
+   },
+   {
+    "parent": "aaaaaaaaaa",
+    "index": 1,
+    "expected": "aaaaaaaaaa.item1"
+   },
+   {
+    "parent": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "index": 1,
+    "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.item1"
+   },
+   {
+    "parent": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "index": 1,
+    "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.item1"
+   },
+   {
+    "parent": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "index": 1,
+    "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_111bb261.item1"
+   },
+   {
+    "parent": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "index": 1,
+    "expected": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_7ce10097.item1"
+   },
+   {
+    "parent": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "index": 3,
+    "expected": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_09ecb6eb.item3"
+   },
+   {
+    "parent": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "index": 123456789,
+    "expected": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.item123456789"
+   },
+   {
+    "parent": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "index": 123456789,
+    "expected": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz_5a383411.item123456789"
+   },
+   {
+    "parent": "parent-name.with.dots",
+    "index": 2,
+    "expected": "parent-name.with.dots.item2"
+   }
+  ],
+  "fuzz_html": [
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1td></3r><r><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td><<tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2\u0000</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><t\t><td>b</td><td>2</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><ttr><th>Item</th'<th>Price</th></tr><tr><td>a</td></><td>1</td></tr>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Ite<th>Item</th1<th>Price</th></tr><tr><td>a</td><td>1</td></tr><&amp;tr><td>b</td><",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th<![bogus z]]>><th>Price</th></trtr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item<th>Itemh><th>Price</th>></tr><tr><td>a</td><td>1</td></tr><tr><td>b</t<td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item<th>Item</th><th>Prh><th>Price</th></t></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><em</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td<span</td><td>1</td></tr><tr><td>b<td><td>2</td><></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><t</1x>d>a</td><tdrowspan = 2>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><trth>Item</th><th>Price<h></tr><tr><td>a</td><td>1</td></tr><tr><</ ttextd>td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></tabl>",
+    "expected": null
+   },
+   {
+    "input": "",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price<Price</th></tr><tr><td>a</td><td>1</t/td></tr><tr><td>b</td\r<td>2</td></tr></tabl",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>/</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Priceh></tr><tr><td>a</tda</td><td>1</td></tr><tr><td>b</td><td>2</td>tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr>\ntd>a</td<td>1</",
+    "expected": null
+   },
+   {
+    "input": "<ta\u0000ble><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td>tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><t/><td>b</td><td>2</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr<th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>btr><td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price/th></tr><tr>",
+    "expected": null
+   },
+   {
+    "input": "<table><ttable><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td><td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th><rice</th></tr><tr><td>a</td>>a</td><td>1</td></tr><tr",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Im</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</t<td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<t able><tr><th>Item</th>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr>\nIt",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></tbble>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</<TABLE>th></tr><tr><td>a</td><td>1\r/td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2\n/td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</m</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</t",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Ite>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th>&#49;<th>Price</th>a\u001cb</tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></ttr</ta",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Ite</th><th>Price</th></tr><tr>d>a</td><td>1</td></tr><tr><td>b<td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></r><tr><td>a</td><td>1</td</th>></tr><tr><td>b</td><t1>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<tablle><tr><th>Item</th><th>ice</th></tr><tr><td>a</td><td<td x>>1</td></tr><tr><td>b</td><td>2<\ttd></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>le>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>\rtem</th",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>I\ntem</th><th> rice</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</",
+    "expected": null
+   },
+   {
+    "input": "<table>2tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</tdtd><td><td>1</td></tr><tr><td>b</td><td>2</td1</tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table<TABLE>><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><t'>1</td></tr><tr><td>b</td><td>2td><td>2</td><tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<tablle><tr><th>Item</th><th>Pric",
+    "expected": null
+   },
+   {
+    "input": "<table>><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td<!-- u",
+    "expected": null
+   },
+   {
+    "input": "<tabe><tr><th>Item</th><th>Price</th></tr><tr><1td>a</td><td>1</td></",
+    "expected": null
+   },
+   {
+    "input": "<table>><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1//td></tr><tr><td>b</td><td>2</td></tr><</table>",
+    "expected": null
+   },
+   {
+    "input": "<table><<th>Item</th><th>Price</th></tr><tr><<td>a</td><td>\"</td></tr><tr><td>b</td><td>2</td></tr><",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</tt",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>PPrice</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr>tr>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td>/tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</ td>/td>>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</thh>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></t able>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th1Item</th><th>Price</th></tr><tr><td>a</td><td>1</td><//r><tr><t</td<td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr>tr><tr><td>a</td><td>1</td></tr></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Pr</span>ice</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b<td><td>2</ttd>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><thtr><th",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th><><tr><td>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>PricÂ e</th></<td />tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<tab",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr></ td><th>Item</th><th>Price</th></tr><t",
+    "expected": null
+   },
+   {
+    "input": "<table><t><t",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><trr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><t<!bogus>d>1</td></tr><tr><td>b</td><td>2</t<th scope=\"rowgroup\">d></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>\t2</td></",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item<Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</<th>Price</th></tr><tr><td>a</td><td>1</td></tr>3tr><td>b</td><td>2</td></tr></ta></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th/tr><th/tr><tr><td",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</t<tabled><tdd>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</thb<th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2d></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Ite/th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tra,b><td>b</td><td>2</td></tr/td></t",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><",
+    "expected": null
+   },
+   {
+    "input": "<tab<tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><t'>2</td></tr/table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><t</td><td>1</td></",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tra<tr><td>a</td><td>1</td></tr<!bogus>>atr><td>b</td><td>&x2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<",
+    "expected": null
+   },
+   {
+    "input": "<table>e><tr><th>Item</th><th>Price</th><",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1<td rowspan=\"2\"></td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>P",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><tc>I<!bogus>tem</th><th>Price</th></tr><tr><td>a</td</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>e>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><t<td>h>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item2/th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td>d>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><t</ td>d>a</a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><h>Price</th></tr><tr><td>a</td><td>1",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><t<li>h>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</thtr><tr><td>a</td><td>1</td></tr><tr><td>b<d><tb>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr>e><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></ta,br><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</h><th>Price</th></tr>ctr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<tablITEMSe><tr><th>Item</th><<TABLE>thth>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td",
+    "expected": null
+   },
+   {
+    "input": "<tae><tr><th>Item</th><th>Price</th></tr><t/tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td><td\nrowspan=2></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<<ta",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</></tr><tr><td>b</d><td>2</td></tr></tab<td\r>le>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Ite</th><th>Price</th></tr><tr><t<p>d>a</td><td>1</td></tr><tr><td>b</td><td>2</td>d>2</td></tr>table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td><//td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr<<tr><td>a</td><td>1</",
+    "expected": null
+   },
+   {
+    "input": "<t",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><tda\u001cb>a</td><td>1</td></tr>><td>b</td><td>2</td></tr></table>",
+    "expected": 1
+   },
+   {
+    "input": "<table><><tr>>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr>&#49;<tr><td2b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1<</td></tr><tr><t<<>b</td><td>2</td></tr></tabl",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><tr><Item,Priceth>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></tabl</table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>\n</td><td>2</</td >td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><ttr><th>Item</th><<th>Price</th></tr><trd>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th>ath>Price</th></tr><tr><tdr><td>a</td><td>/td",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr>",
+    "expected": null
+   },
+   {
+    "input": "<table<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Itea\u001cbm",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2<btd></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></t",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><thtr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><h>Item</th><<!DOCTYPE html>th>Price</th></tr><th scope=\"rowgroup\"><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</e</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><t&#;h>Item</th><th>Price</th></tr><tr><t><td>3</td>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</t<span>d><td>2</td></t",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Prih>Price</th></><tr><td>a</td><td>1</td></tr><tr><td>b</td><t",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><tr ><th>2rice</th></tr><cr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table",
+    "expected": null
+   },
+   {
+    "input": "<ta</ td>ble>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><<br>td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><\rh>Item\rh>Item</th<th>Price</th></tr><tr><td>a</td><td>1</td></",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price<table ></th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></trtr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>P\"ice</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</&#65;td><td>2<>td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><t'>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</ttd>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>It<td>em</th><th>Price</th><tr><tr><td>a</td><t1</td></t",
+    "expected": null
+   },
+   {
+    "input": "<table><table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</\ttd><td>2<atd></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><br><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><trtd>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr>td>a</td><td>1</td></tr><tr><td>b</td><tb>2</td></tr></></table>",
+    "expected": 2
+   },
+   {
+    "input": "<tab e><tr><th>Item</th><th>Price",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item<",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Pricth></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th><r><tr><td<!DOCTYPE html>>a</td><t</td >d>1</td></tr><tr><td>b</td><td>2</td<div>></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><</tr>tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></t\n></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>3</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<tableÂ ><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr",
+    "expected": null
+   },
+   {
+    "input": "<ta<!DOCTYPE html>ble><tr><th>Item</th><th>Pricice<h></tr><tr><td>a</td><td>1</td><'tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": null
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><\rd>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "<table><tr><th>Item</th><th>Price</th></tr><tr><td>a</td><td>1</td></tr><tr><td>b</td><td>/td></tr></table>",
+    "expected": 2
+   },
+   {
+    "input": "</1x>\t<th scope=\"rowgroup\"><tablea\nb&&#49;\n<div>\t<style>\t<td ROWSPAN=1></>\n",
+    "expected": null
+   },
+   {
+    "input": "<td\nrowspan=2>\t>\n<tabl> </table></p>\r\n\n<table> &#49;\t</tr> <tabl>\t</style> ",
+    "expected": null
+   },
+   {
+    "input": "a\u001cb</p></table>\u0000 &#65; <br/>",
+    "expected": null
+   },
+   {
+    "input": "<style><style><span>\t<td rowspan><div>\n\n\na\nb\n<td rowspan>\n\u0000<script> \u0000\n</th> ",
+    "expected": null
+   },
+   {
+    "input": "<th scope=\"rowgroup\"><td\r>\n<td\nrowspan=2>\t</b>",
+    "expected": null
+   },
+   {
+    "input": "<td>\t",
+    "expected": null
+   },
+   {
+    "input": "<TABLE>\t<li>\t<tabl>\t<td colspan='3'>\t",
+    "expected": null
+   },
+   {
+    "input": "<th scope=\"rowgroup\">\t<!-- comment -->  \t</b> \ta,btext\n</1x> a\nb\n<!-- comment -->",
+    "expected": null
+   },
+   {
+    "input": "<td ROWSPAN=1> Â \n<br/> &#49;ITEMS<b>&#65;<th>\n\u0000",
+    "expected": null
+   },
+   {
+    "input": "<![bogus z]]><table/>&amp;\n</ td>\t&\n",
+    "expected": null
+   },
+   {
+    "input": "ITEMS>&#; <td\nrowspan=2> <table\t>\t<TABLE>\t",
+    "expected": null
+   },
+   {
+    "input": "\u001c\n<br/>\t<br/>\r\n</b> <td ROWSPAN=1> \r\n <script> &x ",
+    "expected": null
+   },
+   {
+    "input": "&amp;\n<table\t>\n</b></><ul> ",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\t\u0000</1x>",
+    "expected": null
+   },
+   {
+    "input": "\u001c\t&#; 1 &notin;\na\u001cb\t<![cdata[y]]>\u0000<?xml version=\"1.0\"?><table > &#49;<th scope=\"rowgroup\"><table\t> ",
+    "expected": null
+   },
+   {
+    "input": "<td />ITEMS\t\n<TABLE>\t",
+    "expected": null
+   },
+   {
+    "input": "<span><br>a,b<p><td>\n<li> ",
+    "expected": null
+   },
+   {
+    "input": "text\n<td rowspan=\"2\"><\r\n\t<table><script> <li> \r\n",
+    "expected": null
+   },
+   {
+    "input": "Â \n</table>\n<td\r>\n<\t</style><td scope=\"row\">\t<!-- comment -->",
+    "expected": null
+   },
+   {
+    "input": "</td >\n<style><b> </ td>\n<![bogus z]]>\t<script>Â \t <![bogus z]]>rowspan = 2",
+    "expected": null
+   },
+   {
+    "input": "<li><td>\n<!DOCTYPE html><td><br>\ntext\t</><td>\t<table\t>\t<TABLE> <table\t>rowspan = 2\n",
+    "expected": null
+   },
+   {
+    "input": "<div><td rowspan=\"2\">",
+    "expected": null
+   },
+   {
+    "input": "a\u001cb<!-- unterminated\t</b> \n<style>\n&x<li>\t<span>\t",
+    "expected": null
+   },
+   {
+    "input": "<td\nrowspan=2>rowspan = 2 <td><table\t</1x>\n",
+    "expected": null
+   },
+   {
+    "input": "<![CDATA[x]]></table> <table ></td>\n<TABLE>\t<td rowspan>\r\nItem,Price</td> \u0000</script>\nrowspan = 2",
+    "expected": null
+   },
+   {
+    "input": "<th>\t</td>a\nb<tr >",
+    "expected": null
+   },
+   {
+    "input": "</span>\n</ td><b> <br>\t",
+    "expected": null
+   },
+   {
+    "input": "<td></td>\n</ td>\n<table\t<br> <table\t><td rowspan=\"2\">\n</td> a\u001cb\n",
+    "expected": null
+   },
+   {
+    "input": "a\nb\ta\nb <tr >\n<!-- comment --> <?xml version=\"1.0\"?></td> &amp;\n<p>\n<table/></b>\t<!doctype html>\t1\n",
+    "expected": null
+   },
+   {
+    "input": "<td ROWSPAN=1>\n</tr>&#49;Â \n<table>rowspan = 2\t",
+    "expected": null
+   },
+   {
+    "input": "&\n</style><td/>\n&#49;\tITEMS&notin;<ul>\t<table\t>",
+    "expected": null
+   },
+   {
+    "input": "ITEMS\t<TABLE>>\n\u0000\n&#;<\t\r\n </td >\n</script> <!-- unterminated",
+    "expected": null
+   },
+   {
+    "input": "<td rowspan><![bogus z]]></td>\t<td\nrowspan=2>\n<td>\u001c <![CDATA[x]]><br>Item,Price<?xml version=\"1.0\"?><!bogus>\n</script>",
+    "expected": null
+   },
+   {
+    "input": "\u001c\n</tr> \r\n<br/>\t<ul>",
+    "expected": null
+   },
+   {
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\t<td rowspan=\"2\">\t<b><style>\t<table\t>rowspan = 2\n<td scope=\"row\"><![bogus z]]>\t</tr>",
+    "expected": null
+   },
+   {
+    "input": "<td rowspan=\"2\"> aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa <script><![CDATA[x]]> <td/>\n<td />\n<br><td scope=\"row\">\n",
+    "expected": null
+   },
+   {
+    "input": "&amp;<![cdata[y]]> </ td>\n&amp;\t<li></p>\nItem,Price<\n<table\t<?pi\n<td\r>\t",
+    "expected": null
+   },
+   {
+    "input": "<!-- unterminated\t<style> <\t\r\n>\n<![CDATA[x]]></1x>\ntext\n<td rowspan>\t</1x><![CDATA[x]]>",
+    "expected": null
+   },
+   {
+    "input": "<td x><span>\t</th>\t&#65;\t</ td><?pi<tr>\n",
+    "expected": null
+   },
+   {
+    "input": "<td colspan='3'><td rowspan=\"2\">\n",
+    "expected": null
+   },
+   {
+    "input": "\r\n</tr>&\n<div>\trowspan = 2",
+    "expected": null
+   },
+   {
+    "input": "</ td>\t<td> ",
+    "expected": null
+   },
+   {
+    "input": "<td rowspan=\"2\">\n<&amp; <table\t>\n<tr> <table\t><div>&x\ttext rowspan = 2\n",
+    "expected": null
+   },
+   {
+    "input": "<table> &x <span>Â ",
+    "expected": null
+   },
+   {
+    "input": "</td>\n\u001c\n</ td> ",
+    "expected": null
+   },
+   {
+    "input": "\n\n<!-- comment -->",
+    "expected": null
+   },
+   {
+    "input": "<td colspan='3'> <!bogus>\n<td rowspan=\"2\">\t><style> <td scope=\"row\">\t<?piITEMS\n<td rowspan>\t</span>\t",
+    "expected": null
+   },
+   {
+    "input": "<p>\t</style><!-- comment -->\n<table/>",
+    "expected": null
+   },
+   {
+    "input": "<td/>&x ",
+    "expected": null
+   },
+   {
+    "input": "text<td colspan='3'>Â \t<tr>\ttext\t",
+    "expected": null
+   },
+   {
+    "input": "<ul>\ta,b ",
+    "expected": null
+   },
+   {
+    "input": "</tr>a,b\n\u0000</p><table>\n<style></script>\n<script><table ",
+    "expected": null
+   },
+   {
+    "input": "<td>\ttext",
+    "expected": null
+   },
+   {
+    "input": " </table>\ntext\t<td\r><div> \r\n\t\n&notin; <\tITEMS<table\t>\t",
+    "expected": null
+   },
+   {
+    "input": "<li>\t\n\n<ul></td><table >\t",
+    "expected": null
+   },
+   {
+    "input": "<table >&\t",
+    "expected": null
+   },
+   {
+    "input": "</1x>\t</table>\n</1x><td x>\t&#;<![cdata[y]]>\n<table\t>\t> ",
+    "expected": null
+   },
+   {
+    "input": "<![CDATA[x]]> <!DOCTYPE html><td scope=\"row\">\nItem,Price\n</style>rowspan = 2 <![cdata[y]]> ",
+    "expected": null
+   },
+   {
+    "input": "<tr ><table>\t\t&",
+    "expected": null
+   },
+   {
+    "input": "<!DOCTYPE html><tr>1 <?pi<table\t&#65; <!DOCTYPE html>\t<td/>\n<td>\t",
+    "expected": null
+   },
+   {
+    "input": "</ td></span> <table ></ td>text\n<!DOCTYPE html><!-- unterminated ",
+    "expected": null
+   },
+   {
+    "input": "</th>\t<span></1x>\t</td >\t",
+    "expected": null
+   },
+   {
+    "input": "</table>\n<!doctype html>\nITEMS<!-- comment --><![CDATA[x]]>",
+    "expected": null
+   },
+   {
+    "input": "<td rowspan> <?pi<tr ><span></1x>\n</td>\n",
+    "expected": null
+   },
+   {
+    "input": "\u001c\n<td\nrowspan=2>\t<div>a\u001cb </b>&amp;\t",
+    "expected": null
+   },
+   {
+    "input": "&\n</table></1x> \r\n <b>\n<td x> ",
+    "expected": null
+   },
+   {
+    "input": "<td scope=\"row\">\n</th>ITEMS\t<?pi",
+    "expected": null
+   },
+   {
+    "input": "&#; <p>",
+    "expected": null
+   },
+   {
+    "input": "ITEMS\n<th>\t",
+    "expected": null
+   },
+   {
+    "input": "a\nb<div> <span>\t",
+    "expected": null
+   },
+   {
+    "input": "<![bogus z]]></tr>\t&#65; </span>a\u001cb\t<table\t> \u001c </b><TABLE>",
+    "expected": null
+   },
+   {
+    "input": "<td />\nItem,Price <table>Item,Price\t<!doctype html><?pi\t\n",
+    "expected": null
+   },
+   {
+    "input": "<td x> <td/> <tabl><br/>\t<td\nrowspan=2>\n",
+    "expected": null
+   },
+   {
+    "input": "<span><span>\t<td><td/>\n<td ROWSPAN=1>\t",
+    "expected": 1
+   },
+   {
+    "input": "<![cdata[y]]>\u0000",
+    "expected": null
+   },
+   {
+    "input": "a,b</span>Item,Price\t<br>\n>",
+    "expected": null
+   },
+   {
+    "input": "\n </p>\n<TABLE>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<br/>\n\t <!-- comment -->\n<th>\t</script>\t<![cdata[y]]>",
+    "expected": null
+   },
+   {
+    "input": "<tr> <?xml version=\"1.0\"?> \n\n<td/>",
+    "expected": null
+   },
+   {
+    "input": "<td colspan='3'><td rowspan=\"2\"> <tr >",
+    "expected": null
+   },
+   {
+    "input": "<?pi<td rowspan=\"2\">\t<td><?pi</script>a\u001cb<td>\t\t<b> aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<!DOCTYPE html> ",
+    "expected": null
+   },
+   {
+    "input": "a,b<\n<script>text\n\n \n1\n</span> ",
+    "expected": null
+   },
+   {
+    "input": "<br><?xml version=\"1.0\"?>\n<td x> <td ROWSPAN=1>\t</b></b><TABLE>&#65;\n\n\n",
+    "expected": null
+   },
+   {
+    "input": "&x\t\t &notin; <!DOCTYPE html> <?pi<![cdata[y]]> <table >",
+    "expected": null
+   },
+   {
+    "input": "<th scope=\"rowgroup\"></tr><td> \u001c<ul>Â <td>\n",
+    "expected": null
+   },
+   {
+    "input": "<td colspan='3'> <![bogus z]]><td colspan='3'>\t</b><td ROWSPAN=1>\t<![CDATA[x]]>\t<th scope=\"rowgroup\">",
+    "expected": null
+   },
+   {
+    "input": "<!bogus> &amp;<![bogus z]]>\n&#;\n<!doctype html>\t<tr><td ROWSPAN=1>\t<td/>\t</span><b>\n</>&#49;\t",
+    "expected": null
+   },
+   {
+    "input": "</1x></1x> ",
+    "expected": null
+   },
+   {
+    "input": "<b></ td>",
+    "expected": null
+   },
+   {
+    "input": "1<th>\n<li>\n<!DOCTYPE html><TABLE>\t",
+    "expected": null
+   },
+   {
+    "input": "<li>\n</script><td colspan='3'>",
+    "expected": null
+   },
+   {
+    "input": "<td /> rowspan = 2</td >\n<?pi <td></style> \u0000</script> &#; </p><span>",
+    "expected": null
+   },
+   {
+    "input": "<div> <td/>\n< </td>\n<b> <td rowspan> <ul> <td/>",
+    "expected": null
+   },
+   {
+    "input": "</td>&#49; <table ><tabl> <th>",
+    "expected": null
+   },
+   {
+    "input": "a\nba,b<?pi",
+    "expected": null
+   },
+   {
+    "input": "<table ><table\t><td />&notin;",
+    "expected": null
+   },
+   {
+    "input": "&#65;\t\n\t\t\n<!DOCTYPE html>\t</>\n",
+    "expected": null
+   },
+   {
+    "input": "&notin;\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\t<![bogus z]]></span></td>\n<td scope=\"row\"><table/>\t<!-- unterminated</style>\n",
+    "expected": null
+   },
+   {
+    "input": "<br> </script>",
+    "expected": null
+   },
+   {
+    "input": "</script> </b></table>",
+    "expected": null
+   },
+   {
+    "input": "<![CDATA[x]]> <![cdata[y]]>\t<p>\t<table/>",
+    "expected": null
+   },
+   {
+    "input": "</tr>ITEMS\n",
+    "expected": null
+   },
+   {
+    "input": "1\n\n<!-- unterminated",
+    "expected": null
+   },
+   {
+    "input": "&#65; </table>\n<td ROWSPAN=1>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n<script>\n<![cdata[y]]>\n<?xml version=\"1.0\"?><p> <td scope=\"row\">&x",
+    "expected": null
+   },
+   {
+    "input": "<TABLE><b>></span><?xml version=\"1.0\"?> ",
+    "expected": null
+   },
+   {
+    "input": "<tr >\n</p><tr>\t<![bogus z]]>\u001c<table><table\t>\n<td scope=\"row\"> </b>",
+    "expected": null
+   },
+   {
+    "input": "<table\t>\t&x<script> <!doctype html> <p>&amp;<TABLE>Â  </span><table >",
+    "expected": null
+   },
+   {
+    "input": "<td rowspan=\"2\">\n<?xml version=\"1.0\"?>\n</tr> <table >rowspan = 2\t",
+    "expected": null
+   },
+   {
+    "input": "<td rowspan>\ta\nb<td scope=\"row\"> <span>\t</th>&x\n&amp;</script>\n<![CDATA[x]]></table>\n",
+    "expected": null
+   },
+   {
+    "input": "<!-- unterminated<script>\n<th><?pi\t&<br>\n<p>",
+    "expected": null
+   },
+   {
+    "input": "<th><td>\t<table<td\r>\t\ta\u001cb<li> <td\nrowspan=2> <th scope=\"rowgroup\"><!-- unterminated &#65;\n<![CDATA[x]]>",
+    "expected": null
+   },
+   {
+    "input": " \n\u001c\t<li>\t</table> <th> a\u001cb\n<table/>",
+    "expected": null
+   },
+   {
+    "input": "<td rowspan>Item,Price\t&x\t</tr><!doctype html> a,b</tr>\t",
+    "expected": null
+   },
+   {
+    "input": ">\n<b>\t<br/>\n<?xml version=\"1.0\"?> rowspan = 2<td> <td ROWSPAN=1>",
+    "expected": null
+   },
+   {
+    "input": "</span>\n<![CDATA[x]]>\na,b<br/>\n<table >\t&#65;",
+    "expected": null
+   },
+   {
+    "input": "</tr><th>\t\t",
+    "expected": null
+   },
+   {
+    "input": "</td > </td><table/>\n",
+    "expected": null
+   },
+   {
+    "input": "text<td\r> <b>\n<tr ><td scope=\"row\">\t</style><div><table <td>\t",
+    "expected": null
+   },
+   {
+    "input": "a,baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expected": null
+   },
+   {
+    "input": "</>\n&x\n<![cdata[y]]> </script> <ul>\n><TABLE>",
+    "expected": null
+   },
+   {
+    "input": "\u0000 </p><table/> <![CDATA[x]]> <tabl></span>\t<td/><td scope=\"row\"> <?xml version=\"1.0\"?></span>\t<![CDATA[x]]>ITEMS\t",
+    "expected": null
+   },
+   {
+    "input": "  <th scope=\"rowgroup\"> <td>\t</th>\t<tr>\t<td>\t",
+    "expected": null
+   },
+   {
+    "input": "\n\na\u001cb<script> <td\r> <![CDATA[x]]>\n<![cdata[y]]>\n",
+    "expected": null
+   },
+   {
+    "input": " <tr>rowspan = 2\n&ITEMS\r\n\n</p>\t\t",
+    "expected": null
+   },
+   {
+    "input": "<TABLE><tr><td\r>\t<div>\n</style></ td><?pi\t<td x> <br/>\t</style>\n</><style>",
+    "expected": null
+   },
+   {
+    "input": "<tabl> Â  <span> <div>&notin;\n<li>1\t</script>\n</p>\t<td\r>\t",
+    "expected": null
+   },
+   {
+    "input": "<td><td/>&#65;<td />\n<span>\n</td>\n&  &#;\t<![bogus z]]>\t<!bogus>\t",
+    "expected": null
+   },
+   {
+    "input": "</ td> <tr >\n<br>\n</th>\t<!bogus></tr>&x\t&amp; <td>\na\nb<!bogus>\t",
+    "expected": null
+   },
+   {
+    "input": "<?xml version=\"1.0\"?></style> <td> ",
+    "expected": null
+   },
+   {
+    "input": "<!-- comment --><td\r> <table\t><![bogus z]]>\t<td> Item,Price\n&x<TABLE>\r\n\t</td >\n<td ROWSPAN=1>\t",
+    "expected": null
+   },
+   {
+    "input": "& <tr>\n</td >\t</td>\t<div> \t<br>\t<?xml version=\"1.0\"?>\t\u0000\t<td\r> ",
+    "expected": null
+   },
+   {
+    "input": "<td colspan='3'><td ROWSPAN=1>\t<tr >>rowspan = 2</1x><th><style><p>\n",
+    "expected": null
+   },
+   {
+    "input": "a\u001cb <span>Item,Price\t",
+    "expected": null
+   },
+   {
+    "input": "</ td>\n<th><script><ul>\n<th scope=\"rowgroup\"></td> rowspan = 2\t<tr >\t",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\n<b>\t",
+    "expected": null
+   },
+   {
+    "input": "</1x></th>\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<td />\n</td > <p><!-- unterminated\n</style> </p>\n",
+    "expected": null
+   },
+   {
+    "input": "\r\n </p>\n\n\n&x\t</td>\t<!-- unterminated&notin;\t<table<td\nrowspan=2>\n",
+    "expected": null
+   },
+   {
+    "input": "rowspan = 2\n</td></th>>\n</script><div></style>",
+    "expected": null
+   },
+   {
+    "input": "a\nb<script></p> <td/>\t<td rowspan=\"2\"></ td><br/>&#49;<td x>&notin;\n<table >\t",
+    "expected": null
+   },
+   {
+    "input": "<td ROWSPAN=1>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\t\n\n<td rowspan=\"2\"> <div><td ROWSPAN=1><TABLE>\n<th> a,b </script> <p>",
+    "expected": null
+   },
+   {
+    "input": "\r\n\t<script>\n\u001c<td ROWSPAN=1><\t<![CDATA[x]]>\t>\nItem,Pricetext \u001c<li>\t&#65;",
+    "expected": null
+   },
+   {
+    "input": "</span>\t<span> </th>\t&x</></script> <tabl>\t>\t<li><script>\t1 ",
+    "expected": null
+   },
+   {
+    "input": "Â \t<tr><td/> a,b</1x>\n</tr><tr >\n",
+    "expected": null
+   },
+   {
+    "input": "<tabl><b>\n<td\nrowspan=2> Â  \u001c<b>\t<![cdata[y]]><td/>\n</tr><!bogus>\n&#;\t<table/>",
+    "expected": null
+   },
+   {
+    "input": "a,b<![cdata[y]]>\n<script><ul>\n",
+    "expected": null
+   },
+   {
+    "input": "</td>\n<table>\t</table> ",
+    "expected": null
+   },
+   {
+    "input": "\n<?pi\t<th>\tÂ \n&amp; <!-- comment --> </>\n\r\n\nÂ \t<td rowspan>",
+    "expected": null
+   },
+   {
+    "input": "\n<b><p>\t</1x>\t</p>\n</script>> <td /><td><?pi\n",
+    "expected": null
+   },
+   {
+    "input": "<table>a\u001cb<br/>text<!DOCTYPE html>\n <!bogus>\t<![CDATA[x]]> ",
+    "expected": null
+   },
+   {
+    "input": "</table>\t<!-- unterminated\n <td colspan='3'>",
+    "expected": null
+   },
+   {
+    "input": "</td > </ td>\t",
+    "expected": null
+   }
+  ],
+  "fuzz_csv": [
+   {
+    "input": "Icem,Price\nApple,3>\nBanana",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanan",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanana,",
+    "expected": 2
+   },
+   {
+    "input": "Itete",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApplonee,",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple\t3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Itam,Pri\"quoted\"ce\nApple,3\nBa",
+    "expected": null
+   },
+   {
+    "input": "Item,Pci",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApplpple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "I",
+    "expected": null
+   },
+   {
+    "input": "Item,Pri3e\n1pple,3\nBana\"esc\"\"ape\"na,",
+    "expected": null
+   },
+   {
+    "input": "Item,Prem,Price\nApple,3\nBanana,",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nAp'le,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Itea,Price\nApple,,33Banana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBa",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,le,3\n",
+    "expected": null
+   },
+   {
+    "input": "ItteITEMSm,Price\nApple,3\nBna,5\n",
+    "expected": 2
+   },
+   {
+    "input": "m,,",
+    "expected": null
+   },
+   {
+    "input": "Item,PricApple,Baanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nAppl/,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Itemm,Price\nApple,3\nBanana,5<",
+    "expected": 2
+   },
+   {
+    "input": "Ite1m,Price\nArice\nApple,3\nBanana",
+    "expected": null
+   },
+   {
+    "input": "Item,Pri/e\nAp\nA/e\nAp1Apple,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Itemem,Price\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nAce\nApple,3\npple,3\nBana\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Pricem,Price\nApple\nApple,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Pice\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nAp2le,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "It3m,Price\nApple23\nBanBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanana,5\n5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price Item \nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Pric x e\nApple,3\nBanana,5",
+    "expected": 2
+   },
+   {
+    "input": "",
+    "expected": null
+   },
+   {
+    "input": "Item,Proneroneice\nApple,3\nn",
+    "expected": null
+   },
+   {
+    "input": "Item,<rice\nApple,3\nB",
+    "expected": null
+   },
+   {
+    "input": "<Item,Price\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,P,Price\nppl\n,",
+    "expected": null
+   },
+   {
+    "input": "ItemItem,Pric1\nAe,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanana,5",
+    "expected": 2
+   },
+   {
+    "input": "Itemxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,Price\nApple,3\nBanana,5,5\n",
+    "expected": null
+   },
+   {
+    "input": "It<m,Price\nApp",
+    "expected": null
+   },
+   {
+    "input": "I1tem,Price\nApp",
+    "expected": null
+   },
+   {
+    "input": "Item,",
+    "expected": null
+   },
+   {
+    "input": "Item,P\"ice\nApp,3>Banana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,c\n100Banae,3\nBanana,5\n",
+    "expected": 3
+   },
+   {
+    "input": "",
+    "expected": null
+   },
+   {
+    "input": "\u001cItem,Price\nAp",
+    "expected": null
+   },
+   {
+    "input": "Iem,Price\nApple,ITEMS3\nBanana,>5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nA2ple,3\nBanana3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "IN/AteN/Atem,Price\nApplb,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,\u001cPrice0\nApple,3Banana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Iteem,Price\nApple",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBananBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Pri",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApprice\nApple23\nB>nana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Ite\u001cm",
+    "expected": null
+   },
+   {
+    "input": "Ittem,Item,PriAppl",
+    "expected": null
+   },
+   {
+    "input": "Item,P>ice\nApple,3\nBanana,",
+    "expected": 2
+   },
+   {
+    "input": "Item,PriApple,3\nB3\nBanan",
+    "expected": null
+   },
+   {
+    "input": "Ite",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApp\rle,pp\rle,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanana,",
+    "expected": 2
+   },
+   {
+    "input": "Item,Pr\tce\nApple,3Banana",
+    "expected": 1
+   },
+   {
+    "input": "<Item,Price\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\n1anana,",
+    "expected": 2
+   },
+   {
+    "input": "I",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApp3ce\nApp3\nBItemanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,ana0nle,ana01na,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nA\"quoted\"ITEMSN/Ap",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\u001c\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nApple,3\nBna,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nApple,3\n,3\nBanana,5\n",
+    "expected": 3
+   },
+   {
+    "input": "I,Price\nApple,3\nBananb,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nApp",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nAppl",
+    "expected": null
+   },
+   {
+    "input": "Item,\rPririce\nApple,3\nBbnan\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApp\"e,3\nBananana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nAppl\"esc\"\"ape\"e,2\"Banana,5\n",
+    "expected": null
+   },
+   {
+    "input": "I,Price\n100Apple,3\nBanaN/Ana,/\n",
+    "expected": 2
+   },
+   {
+    "input": "atem,",
+    "expected": null
+   },
+   {
+    "input": "Item,PricIteme\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nAce\nApple,3\nBaPriceN/Anana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBna,5\n",
+    "expected": 2
+   },
+   {
+    "input": "II",
+    "expected": null
+   },
+   {
+    "input": "I-5tem,Price\nAp>le,3\nBanana\r5\n",
+    "expected": null
+   },
+   {
+    "input": "I,Priconee",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nAp\nle,3\nB/nnana,5\n",
+    "expected": null
+   },
+   {
+    "input": "ItItem,Price\nApple,",
+    "expected": null
+   },
+   {
+    "input": "Item,Pr>ice\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Ita\tbem,Price\nice\nApple,3\nBanan>a,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nAppl3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nAice\nApple,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,a,b3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "",
+    "expected": null
+   },
+   {
+    "input": "Item,Pr Ite\" ice\nApple",
+    "expected": null
+   },
+   {
+    "input": "Item,Pric0e\nApple,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "It>m,Pe\nApp0le,3\nBanana",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,N/A3\nBe,3\nBanana,",
+    "expected": 3
+   },
+   {
+    "input": "Item,PriITEMSce\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "I'em,PricApple,a",
+    "expected": null
+   },
+   {
+    "input": "I tt tt",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanana,anana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Im,Price\nApple Banana\"5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanana,5\nna,5\n",
+    "expected": 3
+   },
+   {
+    "input": "\"tem,Price\nApp'le,3\u001c\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Pe\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nle,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanan",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nrice\npple,3\nBanana,5a,b\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\ntwoAe,3\nBN/Aanan\t,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item, rice\nApple,\nBanana,5\n,5\n",
+    "expected": 3
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nAppice\nApple,3\nB",
+    "expected": null
+   },
+   {
+    "input": "Item,Pr",
+    "expected": null
+   },
+   {
+    "input": "It,Price\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,ce\nApple,3\nBaanan",
+    "expected": null
+   },
+   {
+    "input": "Item,Pric",
+    "expected": null
+   },
+   {
+    "input": "Item,Priem,Pr",
+    "expected": null
+   },
+   {
+    "input": "I,Price\nApple,3\nBan,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\ne\nApple,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item&,Price\nApple,\nBanan<a,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nApple,3\nBa0nana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Iterice\nApple,3",
+    "expected": null
+   },
+   {
+    "input": "I",
+    "expected": null
+   },
+   {
+    "input": "Item,em,PriItemc\"quoted100\"e\nApple,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "\"tem,PricPrice\nApple,3\nBaple,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "a;bItem,Price\nApple,3\nBanana\"5\n",
+    "expected": null
+   },
+   {
+    "input": "I,Priq\"rce\nApple,3\nBa\tana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Pr/",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanan\n",
+    "expected": null
+   },
+   {
+    "input": "",
+    "expected": null
+   },
+   {
+    "input": "Item,P\"i\"esc\"\"ape\"",
+    "expected": null
+   },
+   {
+    "input": "Item,23Pce\nApple,3\nBana,5\"",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3e,3",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nAp",
+    "expected": null
+   },
+   {
+    "input": "Item,Pric\nApple,3pple,3\nBa,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Itemi",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nAppl",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nBanan,5\n\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApp\u001cle,3\nBan\"na,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Price\nApa,bple,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "IITEMSI2em,Price\nApple,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "ItItemem,Pc",
+    "expected": null
+   },
+   {
+    "input": "Item,P'ice\nApple,3\nBanana,5\n5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\nApple,3\nB",
+    "expected": null
+   },
+   {
+    "input": "Item,Prcc\"quoteda\"e\nApple,3\nBanana,5\n",
+    "expected": 2
+   },
+   {
+    "input": "Item,Prem,Pric0ece\nApple,3\nBanana,5\n",
+    "expected": null
+   },
+   {
+    "input": "Item,Price\n,Price\nApple,3\nBanana,,",
+    "expected": null
+   },
+   {
+    "input": "I'em,Pr'em,Pric",
+    "expected": null
+   },
+   {
+    "input": "23\rITEMS,a;b\ra,\"\"quoted\"\"\r\" Item \",-5,a\rItem",
+    "expected": null
+   },
+   {
+    "input": "Item\t\"quoted\"\t100\r\nItem\t\"one\"\tone\r\nN/A\ta,b\tItem\t\"\"quoted\"\"\r\n x \tPrice\r\n x \ta\tb\tPrice\r\n",
+    "expected": null
+   },
+   {
+    "input": "\"100\"| Item | Item |-5\n0|\"quoted\"\n x | x |1\nITEMS|\"quoted\"\n",
+    "expected": null
+   },
+   {
+    "input": "<table>a,b;a|b\r\"Item\"",
+    "expected": null
+   },
+   {
+    "input": "N/A\t23\t\"1\"\t\r\nPrice\t\u001c\r\n x \tITEMS>\r\n\r\n\"Price\"\t\" Item \"\r\n23\tITEMS\t\"two\"\r\n",
+    "expected": null
+   },
+   {
+    "input": "100\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\"esc\"\"ape\"\t1\r\" Item \"\t\"one\"\ra;b\t\"q\"r\"\t-5\r\"N/A\"\t9.5\tItem\t1\r",
+    "expected": null
+   },
+   {
+    "input": "9.5\n-5|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx|a|b\na|0|\"esc\"\"ape\"| Item '\n\"Price\"|\"-5\"\n\"a\"| Item |\"0\"\nN/A|100<",
+    "expected": null
+   },
+   {
+    "input": "<table>\"esc\"\"ape\";23;\" Item \";Item\r\na\tb\r\n0;\"esc\"\"ape\";\"quoted\";\"N/A\"\r\na,b; x ;\"\"esc\"\"ape\"\"\r\n Item ;a,b;\"quoted\";\"esc\"\"ape\"\r\na,b;\"23\";\"esc\"\"ape\"\r\n",
+    "expected": null
+   },
+   {
+    "input": "23|\"Item\"|two|a;b\na;b\nq\"r|N/A|a,b|\"0\"\n\"\"esc\"\"ape\"\"|\"23\"|a\nPrice\n",
+    "expected": null
+   },
+   {
+    "input": "N/A;one;one",
+    "expected": null
+   },
+   {
+    "input": "<table>0\na;100\n23; Item \n23\n",
+    "expected": null
+   },
+   {
+    "input": "\"one\"\n\"-5\"\t1\ta;b\t100\n\t-5\ttwo\n",
+    "expected": null
+   },
+   {
+    "input": "23;\"-5\";one;\"esc\"\"ape\"\na|b;\"quoted\"\n Item ;\"23\";Item;a,b\n9.5;two;\"-5\";\u001c\u0000\n\"esc\"\"ape\";100\n",
+    "expected": null
+   },
+   {
+    "input": "<table>-5\r\na\tb;1\r\n\u001c;two; x ;\"ITEMS\"\r\n\"0\";1; Item \r\n\"9.5\"\r\n23;N/A;\"23\";\"esc\"\"ape\"\r\n",
+    "expected": null
+   },
+   {
+    "input": "100\na|b\na|\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"|a,b\nITEMS\na,b|100|\" Item \"\n",
+    "expected": null
+   },
+   {
+    "input": "\"\";-5;\"a\tb\";\"esc\"\"ape\">\r\na;b\r\n",
+    "expected": null
+   },
+   {
+    "input": "\"esc\"\"ape\",\"1\",\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\u0000\r\n",
+    "expected": null
+   },
+   {
+    "input": " x \ra\tb\r\"23\";a;b;\"a;b\";two\r;N/A;\"-5\"\r\"a;b\";\"quoted\"\r",
+    "expected": null
+   },
+   {
+    "input": "a\tb,1\rone,-5,\r\"Price\",-5,a\tb",
+    "expected": null
+   },
+   {
+    "input": "<table>a;b;a|b;N/A;a\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;9.5;Item\n9.5;23\na;b;23;a,b;a\tb\n\"0\";ITEMS;0'\n",
+    "expected": null
+   },
+   {
+    "input": "ITEMS|a,b|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n\"\"\r\n",
+    "expected": null
+   },
+   {
+    "input": "\"100\"\n\"quoted\"\na;b|a\tb\n1>",
+    "expected": null
+   },
+   {
+    "input": "<table>;\"1\";\"a|b\"\na|b;ITEMS \n Item ;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "expected": null
+   },
+   {
+    "input": "\"quoted\";a\tb\na;b\na|b;\"a,b\";q\"r;\"100\"\r\n-5\n\"q\"r\";Price;\"quoted\"\n\"\";a|b\n",
+    "expected": null
+   },
+   {
+    "input": "1\r\nItem,\"quoted\",one,9.5",
+    "expected": null
+   },
+   {
+    "input": "\" x \"|\"quoted\"|ITEMS\ra;b|9.5\rITEMS\r",
+    "expected": null
+   },
+   {
+    "input": "one&\r\u001c\t100\t\"quoted\"",
+    "expected": null
+   },
+   {
+    "input": "<table>\"a;b\"\rPrice\r,\"esc\"\"ape\"\rN/A,\u001c\r\"quoted\",-5,\"N/A\"\r",
+    "expected": null
+   },
+   {
+    "input": "0\t\"\"\r\na\r\n",
+    "expected": null
+   },
+   {
+    "input": "a;-5;100\r\nq\"r;\"Item\"; x ;\"\"esc\"\"ape\"\"\r\n Item \r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;a\tb\r\n23;100\r\n1;q\"r;Price; x \r\n",
+    "expected": null
+   },
+   {
+    "input": "\"one\";23\r\n\"a;b\";\u001c\r\n\"a,b\"; Item \r\n\"ITEMS\";a\tb\r\n",
+    "expected": null
+   },
+   {
+    "input": "\"\"quoted\"\"\t\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\tPrice\r\"-5\"\ta;b\t\"esc\"\"ape\"\r\"quoted\"\tITEMS\tPrice\r-5\rone\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t9.5",
+    "expected": null
+   },
+   {
+    "input": "<table>a;b\r\n\"a\"|\"\u001c\"|\"a\"\r\nPrice|-5\r\n",
+    "expected": null
+   },
+   {
+    "input": "-5\r\"two\";a;b;\"Price\";\"\u001c\"\r\"Price\"&\rone\r\"esc\"\"ape\"\r\"esc\"\"ape\"",
+    "expected": null
+   },
+   {
+    "input": "<table>Item\na;b;a|b;23;\"9.5\"\n x \n",
+    "expected": null
+   },
+   {
+    "input": "\"Price\"\rITEMS\t\" Item \"\tPrice\ta\tb\rITEMS\t Item \t\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\t0\r\"esc\"\"ape\"\t\tITEMS\ra\t\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\t\"\"\r",
+    "expected": null
+   },
+   {
+    "input": "<table>a,\"esc\"\"ape\"",
+    "expected": null
+   },
+   {
+    "input": "\"\"quoted\"\"|two\r\n|0\r\n\"two\"| Item |\"a,b\"\r\n\"quoted\"|N/A| x \r\n",
+    "expected": null
+   },
+   {
+    "input": "\"esc\"\"ape\";\"esc\"\"ape\";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\none;q\"r;\"Price\";",
+    "expected": null
+   },
+   {
+    "input": "a,b\t\"ITEMS\"\n",
+    "expected": null
+   },
+   {
+    "input": "N/A\t\"-5\"\t9.5\r\n\"\"esc\"\"ape\"\"\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t\"quoted\"\ta|b\r\n\"\"quoted\"\"\r\n0\t0\t1\t\"a\tb\"\r\nItem\ttwo\tq\"r\tPrice",
+    "expected": null
+   },
+   {
+    "input": "|\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"|two|100\n Item |\"esc\"\"ape\"|Item|N/A\ntwo|\"Item\"|\u001c",
+    "expected": null
+   },
+   {
+    "input": "N/A\t23\tq\"r\t23\r\nN/A\t\t Item \tItem\r\na,b\t\t\"\"esc\"\"ape\"\"<\r\n0\r\n\r\n",
+    "expected": null
+   },
+   {
+    "input": "Price|N/A| x |a\rone\rtwo|N/A\ra\tb|100|100|N/A\r0\r\"Price\"|\" Item \"|a\tb|a\tb\r",
+    "expected": null
+   },
+   {
+    "input": "100\rItem,Item,q\"r,\rone,two,1,\"ITEMS\"\r",
+    "expected": null
+   },
+   {
+    "input": "<table>\"Item\",0,Price, Item \n\u001c,Item,a,\"q\"r\"\n1,0,23,\"\"\n1\n",
+    "expected": null
+   },
+   {
+    "input": "\u001c\ra\tb;\"a;b\";a\r0;100;\"\";\" Item \"\r9.5\r x ;\"esc\"\"ape\"",
+    "expected": null
+   },
+   {
+    "input": "<table>q\"r,\"\"quoted\"\"\ra;b\rPrice, Item , x \r",
+    "expected": null
+   },
+   {
+    "input": "N/A\ra,\"a|b\",one,\"\u001c\"\r\"quoted\",q\"r",
+    "expected": null
+   },
+   {
+    "input": "\"ITEMS\",\u001c, x \n1\n x ,a,b,a\tb\n1,a\tb\na,b,\"two\"\n",
+    "expected": null
+   },
+   {
+    "input": "<table>a,b; Item ;one;-5\r\na|b\r\n\"one\";\"two\";\r\nN/A;\"esc\"\"ape\">\r\n\"N/A\";1;\"Item\"\r\n",
+    "expected": null
+   },
+   {
+    "input": "a,b\t\"a\"\tq\"r\t\"\"quoted\"\"\r\n x \t\"two\"\t\u001c\t\"Item\"\r\ntwo\r\none\t\"a\tb\"\t-5\t\"a\"\r\n",
+    "expected": null
+   },
+   {
+    "input": "|a'\r\n",
+    "expected": null
+   },
+   {
+    "input": " Item \rN/A;N/A;one;Item\rq\"r;a\rq\"r\rone;\"a|b\";9.5\r",
+    "expected": null
+   },
+   {
+    "input": " Item ,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\"9.5\",ITEMS,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\"esc\"\"ape\", Item ,23\nN/A,-5,a;b,two\r\n",
+    "expected": null
+   },
+   {
+    "input": "<table>\"quoted\"\t\"\"\ta,b\n\"1\"\n",
+    "expected": null
+   },
+   {
+    "input": "1,\"one\"\r\n\"esc\"\"ape\"\r\na,b,a,b,0,\"quoted\"\r\n-5\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n",
+    "expected": null
+   },
+   {
+    "input": "<table>1\n9.5;\"Price\"\n100;two;a|b;\"Price\"\n100\n",
+    "expected": null
+   },
+   {
+    "input": "Price,23\n\"\"esc\"\"ape\"\", x \n Item ,\" Item \",a,b\nN/A\n0,a,\u001c \n23",
+    "expected": null
+   },
+   {
+    "input": "<table>||\"Price\"|\"\"\r|N/A\r",
+    "expected": null
+   },
+   {
+    "input": "\"9.5\"\r",
+    "expected": null
+   },
+   {
+    "input": "q\"r;\" Item \"\n x ;\u001c;100\n\"\"quoted\"\"\n",
+    "expected": null
+   },
+   {
+    "input": "\"Price\";0\r",
+    "expected": null
+   },
+   {
+    "input": "100;\"Price\">\nITEMS;\"23\";N/A\n;ITEMS;1;1\na;b;\u001c;9.5;\"esc\"\"ape\"\n",
+    "expected": null
+   },
+   {
+    "input": "\"\"quoted\"\"\tITEMS\r\"esc\"\"ape\"\r\ta\t-5",
+    "expected": null
+   },
+   {
+    "input": "Item,Item,a|b\r\n",
+    "expected": null
+   },
+   {
+    "input": "100;a,b\n\"a\tb\";\"a,b\"\n\u001c;\" x \";N/A;one\nITEMS;q\"r \na;b;100;\"quoted\";\"esc\"\"ape\"\n",
+    "expected": null
+   },
+   {
+    "input": "two\n-5\n",
+    "expected": null
+   },
+   {
+    "input": "<table>two\t\u001c\tN/A\tITEMS\r\"a,b\"\t1\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\tN/A\r-5\t Item \r\"Price\"\tPrice\t\"one\"\r",
+    "expected": null
+   },
+   {
+    "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\na\tb\t\ta\t\" Item \"\r\nq\"r\tItem\r\na;b\t\u001c\ttwo\ta;b\r\n\"esc\"\"ape\"\t Item \txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n",
+    "expected": null
+   },
+   {
+    "input": "ITEMS\r\na|23|q\"r|9.5\r\n\"\"|Item>\r\n\"100\"|0|a;b\r\n",
+    "expected": null
+   },
+   {
+    "input": "\"-5\"\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx| Item |two|a\n",
+    "expected": null
+   },
+   {
+    "input": "<table>0,0\n,\"quoted\"",
+    "expected": null
+   },
+   {
+    "input": "\"\"\ta,b\t\"a\"\t\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\r\n\"Item\"\u001c\r\n\u001c\tITEMS\t1\r\na|b\t0\ttwo",
+    "expected": null
+   },
+   {
+    "input": "a,b\t x \tItem\n0\t\"esc\"\"ape\"\tN/A\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\na,b\t\"esc\"\"ape\">\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t\"quoted\"\t\"quoted\"\n",
+    "expected": null
+   },
+   {
+    "input": "q\"r, Item ,-5\r\nN/A,-5<\r\n\"quoted\",,\"esc\"\"ape\"\r\nN/A,\"esc\"\"ape\"",
+    "expected": null
+   },
+   {
+    "input": "ITEMS|0|Price|\ra,b|0\rPrice|0\rITEMS|a;b|9.5\r\u001c|q\"r| Item |q\"r\r x |Price\r",
+    "expected": null
+   },
+   {
+    "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,0,a\tb\r",
+    "expected": null
+   },
+   {
+    "input": "\"esc\"\"ape\",\"23\",1,a\tb\r23,23\rITEMS,9.5,a|b\ra|b\r\"a|b\",\"a\tb\",xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,ITEMS\r",
+    "expected": null
+   },
+   {
+    "input": "1\n\"0\"\n23\nPrice;\"esc\"\"ape\";\"\u001c\";\"\"\n\"esc\"\"ape\";a;b;a|b\n",
+    "expected": null
+   },
+   {
+    "input": "-5\n\"\u001c\";\"a|b\";\"esc\"\"ape\";q\"r\n100\n100;q\"r;q\"r;1\n\"a,b\";\"\u001c\";\u001c;a|b",
+    "expected": null
+   },
+   {
+    "input": "<table>ITEMS\r\na\r\n x ,\"-5\",\"esc\"\"ape\"",
+    "expected": null
+   },
+   {
+    "input": "Item,a\tb,\"1\",100\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,a\r\na;b,Price\n",
+    "expected": null
+   },
+   {
+    "input": "Price|100|two\n\"esc\"\"ape\"|\"N/A\"\na|b\n",
+    "expected": null
+   },
+   {
+    "input": "<table>\"esc\"\"ape\"\r\n\"one\"\t\u001c\t\"esc\"\"ape\"\r\ntwo\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t x \r\n\r\n\"quoted\"\ttwo\r\n9.5\t\"100\"\t\"quoted\"\t x ",
+    "expected": null
+   },
+   {
+    "input": "<table>0;\"\"\r9.5;0;Item;\"esc\"\"ape\"\ra\tb;\"Price\";a,b\rone;\" Item \";\" x \";0",
+    "expected": null
+   },
+   {
+    "input": "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\"Item\";\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\"1\"\r\n",
+    "expected": null
+   },
+   {
+    "input": "a;b,\" Item \"\r\n100,100,\"a,b\"\r\n\u001c&\r\n\"a|b\" ",
+    "expected": null
+   },
+   {
+    "input": "9.5|a;b|a|\"Price\"\r\n",
+    "expected": null
+   },
+   {
+    "input": "23\r",
+    "expected": null
+   },
+   {
+    "input": "<table>\"esc\"\"ape\",\"a;b\",\"esc\"\"ape\"\r\n9.5, x ,\" Item \",one\r\n1\r\n1,\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",a\r\na,\" x \"\r\n\u001c,a\r\n",
+    "expected": null
+   },
+   {
+    "input": "<table>one\t1\t\"100\"\tItem'\n\"\"quoted\"\"\u0000\nq\"r\t100\tPrice\t-5\n",
+    "expected": null
+   },
+   {
+    "input": "a;b\r",
+    "expected": null
+   },
+   {
+    "input": "a,b\rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,\"one\"\r\"100\",\"a\"\rtwo,\" Item \",\"\"quoted\"\",a,b\r\"23\"\r\"1\",\"9.5\",one,9.5",
+    "expected": null
+   },
+   {
+    "input": "a,a,\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",two\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n1\n\"ITEMS\",\"Item\"\na;b,100,\"-5\",\"quoted\"\n",
+    "expected": null
+   },
+   {
+    "input": "\"a,b\"\t\"\"esc\"\"ape\"\"\r\"a\"\r\"100\"\t\"a\tb\"\rPrice\tq\"r\t\"esc\"\"ape\"\t\"100\"\r\"\"esc\"\"ape\"\"\tPrice\t\u001c\ta\r x \ta\r",
+    "expected": null
+   },
+   {
+    "input": "\"esc\"\"ape\";\"a\tb\";a,b;\" Item \"\n23;-5\n\"q\"r\";a;b;Price\n\" Item \";23;a|b;23&\n",
+    "expected": null
+   },
+   {
+    "input": "N/A,\"one\",a|b\r",
+    "expected": null
+   },
+   {
+    "input": "Price\r\"N/A\";0;100'\r",
+    "expected": null
+   },
+   {
+    "input": "a,b| x |\"Price\"\n\"0\"|0|N/A| Item \nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx|\"esc\"\"ape\"\n|-5\nN/A|\n",
+    "expected": null
+   },
+   {
+    "input": "a\tb|one|\"Item\"|\"q\"r\"\r\n9.5|\" Item \"\r\n",
+    "expected": null
+   },
+   {
+    "input": "a;b|a|a\tb|\r\n\"23\"|a\tb\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx|\"9.5\"\r\n100|a,b|\u001c\r\na\tb|\"\u001c\"|9.5\r\n",
+    "expected": null
+   },
+   {
+    "input": "a|a|a\tb|a\tb\r\"\"esc\"\"ape\"\"|9.5|q\"r\r",
+    "expected": null
+   },
+   {
+    "input": "<table>Price\t100\t\"-5\"\t\"a\"\n\"N/A\"\tN/A\ta|b\n",
+    "expected": null
+   },
+   {
+    "input": "two,\u001c\r\"quoted\",a,one,\u001c\r1,one,\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\u001c\r\"100\"",
+    "expected": null
+   },
+   {
+    "input": "<table> Item ;\"quoted\";100;\"Price\"\u0000\na;b;Price;q\"r;\"a,b\"\n",
+    "expected": null
+   },
+   {
+    "input": "<table>\"\"esc\"\"ape\"\"; Item ;a;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;;a\rITEMS<\r\"a;b\";\"ITEMS\"; x \r\u001c; x ;ITEMS;9.5\r100\r",
+    "expected": null
+   },
+   {
+    "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,0,0,Price\r\n,-5\r\n,a\tb,\"esc\"\"ape\"",
+    "expected": null
+   },
+   {
+    "input": "\"Price\"\r\ra\tb;Item\r0;a|b;\"esc\"\"ape\";\"\"quoted\"\"\r",
+    "expected": null
+   },
+   {
+    "input": "100\r\n\"23\"; x ;\"quoted\";\u001c\r\n",
+    "expected": null
+   },
+   {
+    "input": "\"a,b\"|N/A\n9.5\none|23|\"a;b\"\u0000\n\"\u001c\"|\"q\"r\"|23|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\"\"quoted\"\"|9.5\na,b|\"23\"|0|\n",
+    "expected": null
+   },
+   {
+    "input": "a\tb|a,b|\" Item \"|a\r x |xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\rItem&\r-5|a|b\rtwo|N/A||a\ra\r",
+    "expected": null
+   },
+   {
+    "input": "23\rone|\"esc\"\"ape\"\rITEMS| x \rItem|\"Item\"|ITEMS\r",
+    "expected": null
+   },
+   {
+    "input": "a,b\n\u001c||-5\nITEMS\n\"a,b\"|\"23\"|one|\"quoted\"\nItem|\u001c>\n",
+    "expected": null
+   },
+   {
+    "input": "<table>a,b|N/A|Item|a;b\r\n9.5| Item \r\nN/A|\"a;b\"",
+    "expected": null
+   },
+   {
+    "input": "\"Price\";\"two\"; x ;two\r\n\"esc\"\"ape\";a,b\r\nItem\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; Item ;one\r\na;b;;two;a\r\n\"quoted\";a,b;0\r\n",
+    "expected": null
+   },
+   {
+    "input": "<table>-5\r\n\"100\",\"Item\"\r\na|b,\"N/A\"\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,\"quoted\"\r\n23,0,Item",
+    "expected": null
+   },
+   {
+    "input": "\r\"-5\"|-5|\"1\"|\"esc\"\"ape\"\u001c\ra\tb|two|Price|23",
+    "expected": null
+   },
+   {
+    "input": "a;b;-5;23\rone\ra;b\r\"esc\"\"ape\";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "expected": null
+   },
+   {
+    "input": "0|\"\"\r1|a|\"quoted\"\r0|a\ra;b|one\r",
+    "expected": null
+   },
+   {
+    "input": "1|100\r\"\"|\" Item \"|0|a;b\r",
+    "expected": null
+   },
+   {
+    "input": "\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"|\"1\"|a,b\u0000\n1|Item|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx|100\n",
+    "expected": null
+   },
+   {
+    "input": " Item |\u001c|\u001c\r\na,b|\r\n",
+    "expected": null
+   },
+   {
+    "input": "\"one\"\rITEMS||a;b|\"a\"\r",
+    "expected": null
+   },
+   {
+    "input": " x \tITEMS\n\"quoted\"\t\u001c\na\t\"100\"\t0\nq\"r\n\u001c\t\"23\"\t100\n",
+    "expected": null
+   },
+   {
+    "input": " Item \r\n\"quoted\"\ta,b\r\n Item \t100\r\na;b\tITEMS",
+    "expected": null
+   },
+   {
+    "input": "<table>\"\"quoted\"\";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; x ; Item \na;-5\u001c\na;9.5; x ;a\n\" x \"\na;-5; x \na|b;\u001c;a|b",
+    "expected": null
+   },
+   {
+    "input": "<table>q\"r|1|\"100\"|\"a,b\"\rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx|\"quoted\"|a;b\rtwo\r\"100\"|ITEMS\rone|\"1\" ",
+    "expected": null
+   },
+   {
+    "input": "<table>one|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx|23|\"quoted\"\r0|\"\"quoted\"\"|\"Item\"\r\"-5\"|\"esc\"\"ape\"|\"a\tb\"\r",
+    "expected": null
+   },
+   {
+    "input": "\"two\"|\"one\"|Price\r\n",
+    "expected": null
+   },
+   {
+    "input": "\"esc\"\"ape\",ITEMS\r\n",
+    "expected": null
+   },
+   {
+    "input": "\"a\tb\"",
+    "expected": null
+   },
+   {
+    "input": "\"a\"|\"ITEMS\"| Item '\r\na|b|\"N/A\"|\"esc\"\"ape\"|a;b\r\n Item |N/A\r\n\"\"quoted\"\"\r\n\"ITEMS\"|\"9.5\" ",
+    "expected": null
+   },
+   {
+    "input": "<table>Price;\"Price\";a|b\r\n\"0\";a;b;a|b\r\n23;Price;\"N/A\"\r\n\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\r\n",
+    "expected": null
+   },
+   {
+    "input": "one;;a;a;b\r\nN/A;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;\"100\"\r\none;a|b;\"a\";a\tb\r\na;b;100\r\n",
+    "expected": null
+   },
+   {
+    "input": "9.5;a\r\nITEMS;\"-5\";N/A\u0000\r\nItem; x \r\nITEMS",
+    "expected": null
+   },
+   {
+    "input": "a\tb;\u001c\nN/A;a,b\none;-5; x ;\"Item\"\na;b;a;b\n",
+    "expected": null
+   },
+   {
+    "input": " Item |\"\"| Item \n",
+    "expected": null
+   },
+   {
+    "input": "\u001c| Item |\u001c|Item\n\"ITEMS\"|two|a|b|\"a|b\"\n100||a\tb| x \none|\"1\"|Item\n",
+    "expected": null
+   },
+   {
+    "input": "a|b,a\tb\r",
+    "expected": null
+   },
+   {
+    "input": "<table>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'\r-5\r-5,a,a,b\r\"\"esc\"\"ape\"\"",
+    "expected": null
+   },
+   {
+    "input": ";\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"; x ;two\r\n-5;a|b\r\n\"one\";\"100\"\r\n\"esc\"\"ape\";23;a|b\r\n",
+    "expected": null
+   },
+   {
+    "input": "\"quoted\";\"-5\"\r\ntwo;-5;a,b;\"9.5\"\r\n1\r\n\"quoted\";23\r\n",
+    "expected": null
+   },
+   {
+    "input": "ITEMS;\"esc\"\"ape\";0\r\nN/A;\"\"esc\"\"ape\"\";Item\r\n\"\";-5;\"0\"\r\n100;N/A;\"\";-5\r\na|b;ITEMS;Item\r\n\"Item\";a;b\r\n",
+    "expected": null
+   },
+   {
+    "input": "\"0\"|two|\"a\"\r\nN/A\r\n\"esc\"\"ape\"\r\n",
+    "expected": null
+   },
+   {
+    "input": "<table>a\tb|100|\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+    "expected": null
+   },
+   {
+    "input": "<table>\"Price\"\ta\t\"100\"\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\na|b\t\"quoted\"\t\"N/A\"\tPrice\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t\" x \"\t\"23\"\n9.5\ntwo\n\"ITEMS\"",
+    "expected": null
+   },
+   {
+    "input": "\"esc\"\"ape\";9.5\rPrice\rone\r9.5;\"N/A\"\ra|b;Price;two'\r",
+    "expected": null
+   },
+   {
+    "input": "<table>N/A;23;0;one\r\n\"-5\";0;q\"r\r\n\"100\";\"esc\"\"ape\";\"a\tb\";N/A\r\n\"a\"\r\n Item ;\"a|b\"\r\n\"9.5\";\"a,b\"\r\n",
+    "expected": null
+   },
+   {
+    "input": "<table>\"esc\"\"ape\";N/A\nPrice\nItem;one;one\n;ITEMS;one\n",
+    "expected": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-pixels-over",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\nimages.0\n  image dimensions are too large [type=invalid_image, input_value={'content_type': 'image/p...1SZx8AAAAASUVORK5CYII='}, input_type=dict]"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "invalid_image",
+  "error_message": "image dimensions are too large"
+ },
+ "hashes": {
+  "request_file_sha256": "1686974f9883758ab75b048e0382963db00433f302eabeda589598ee4a6ac32d",
+  "expanded_request_sha256": "a7bd845038f5404e8c8fcd757c736c0b910216e0cabf4da2afaab5b1278563be"
+ }
+}

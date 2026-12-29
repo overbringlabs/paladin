@@ -1,0 +1,12 @@
+{
+  "fixture": "boundary/cases/reject-source-only-text-list",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "field names: source_only lists require date or number items"
+  },
+  "contract_sources": [
+    "clairic_runtime/contracts.py"
+  ]
+}

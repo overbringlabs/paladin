@@ -1,0 +1,36 @@
+{
+  "fixture": "seed-pr33729/case-parse",
+  "source": "llama.cpp PR #33729 tests/test-server-component.cpp, test_extraction_request",
+  "expect": {"parse": "accept"},
+  "queries": [
+    {"index": 0, "name": "when", "row": 0, "row_asserted_in_pr": false},
+    {"index": 1, "name": "days", "row": -1, "row_asserted_in_pr": true},
+    {"index": 2, "name": "sales.1", "row": 1, "row_asserted_in_pr": false},
+    {"index": 3, "name": "sales.2", "row": 2, "row_asserted_in_pr": false},
+    {"index": 4, "name": "ratio", "row": 3, "row_asserted_in_pr": false},
+    {"index": 5, "name": "days.item1", "row": 4, "row_asserted_in_pr": false},
+    {"index": 6, "name": "days.item2", "row": 5, "row_asserted_in_pr": false},
+    {"index": 7, "name": "days.item3", "row": 6, "row_asserted_in_pr": true}
+  ],
+  "assertions": {
+    "n_queries": 8,
+    "query_order_rule": "the fields in order, the steps of the forecast in its place, then the items of the list",
+    "list_has_no_row": -1,
+    "last_row": 6,
+    "compute_spec_type": "number",
+    "sales.1_instructions": "Forecast Units sold 2 days after the last observation.",
+    "days.item3_instructions": "Item 3 of days, following requested order and duplicate policy. All days. Return null if this item does not exist."
+  },
+  "derivation_notes": [
+    "rows: server-extraction.cpp assigns a row to every query whose spec type is not 'list', in query order (n_rows++); list fields keep row -1. Only the two rows named above are asserted verbatim in the PR test; the rest follow from that rule.",
+    "compute maps to the prompt spec type 'number' (PR: query[\"type\"] = \"number\" for compute).",
+    "forecast_instructions: 'Units sold.\\n' is whitespace-normalized and its trailing period dropped -> 'Units sold'; step 2, interval 'day' -> 'Forecast Units sold 2 days after the last observation.'",
+    "list item instructions template: 'Item {i} of {name}, following requested order and duplicate policy. {instructions} Return null if this item does not exist.'",
+    "max_items 2 yields max_items + 1 item queries ('one more query than items, the list ends at the first item without a value')."
+  ],
+  "contract_sources": [
+    "llama.cpp PR #33729 tests/test-server-component.cpp",
+    "llama.cpp PR #33729 tools/server/server-extraction.cpp",
+    "HF Cloudflare/clairic-flash clairic_runtime/clair_schema.py (forecast_instructions, list budget)"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-images-5",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "too_many_images",
+    "error_message": "request exceeds the image count limit"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py",
+    "clairic_runtime/api.py"
+  ]
+}

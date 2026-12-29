@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-unknown-key",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "field amount has unknown key 'decimal'; did you mean 'decimals'?"
+  },
+  "contract_sources": [
+    "clairic_runtime/clair_schema.py"
+  ],
+  "note": "check_field_keys rejects misspelled options instead of dropping them."
+}

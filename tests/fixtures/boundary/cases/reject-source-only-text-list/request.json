@@ -1,0 +1,10 @@
+{
+  "state": "text",
+  "fields": {
+    "names": {
+      "type": "list",
+      "items": "text",
+      "source_only": true
+    }
+  }
+}

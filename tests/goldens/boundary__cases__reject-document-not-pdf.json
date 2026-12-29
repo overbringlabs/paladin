@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-document-not-pdf",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\ndocuments.0\n  Value error, document content type must be application/pdf [type=value_error, input_value={'content_type': 'image/p...2QtgAAAABJRU5ErkJggg=='}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "validation_error",
+  "error_message": "document content type must be application/pdf"
+ },
+ "hashes": {
+  "request_file_sha256": "325b1c2bbae77a8807cfaa8e279334fd02f60fb1654728e1f07c8c6017525ed9",
+  "expanded_request_sha256": "b4188d1afe7cd641c40403d2cbb99119454299da369099b724d2223f1003b243"
+ }
+}

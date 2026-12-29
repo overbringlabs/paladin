@@ -1,0 +1,39 @@
+{
+  "state": "Quotation from Bluepeak Components for the Acme order dated 2026-11-03.\nUnit prices: sensor array 120.00 EUR x 4 = 480.00 EUR; controller board 75.50 EUR x 6 = 453.00 EUR; cable set 12.25 EUR x 10 = 122.50 EUR.\nA 10% discount applies to the goods total.\nShipping is a flat 18.40 EUR.\nVAT 19% applies to the discounted goods plus shipping.\n",
+  "fields": {
+    "goods_total": {
+      "type": "compute",
+      "decimals": 2,
+      "instructions": "The sum of the three printed line amounts."
+    },
+    "discount": {
+      "type": "compute",
+      "decimals": 2,
+      "instructions": "Ten percent of the goods total."
+    },
+    "goods_after_discount": {
+      "type": "compute",
+      "decimals": 2,
+      "instructions": "The goods total minus the discount."
+    },
+    "shipping": {
+      "type": "number",
+      "decimals": 2,
+      "instructions": "The printed flat shipping."
+    },
+    "vat": {
+      "type": "compute",
+      "decimals": 2,
+      "instructions": "Nineteen percent of the discounted goods plus shipping, rounded half up."
+    },
+    "grand_total": {
+      "type": "compute",
+      "decimals": 2,
+      "instructions": "The discounted goods plus shipping plus VAT."
+    },
+    "issued": {
+      "type": "date",
+      "instructions": "The order date."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-name-too-long",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "invalid field name 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
+  },
+  "contract_sources": [
+    "clairic_runtime/clair_schema.py"
+  ],
+  "note": "FIELD_NAME caps names at 64 characters."
+}

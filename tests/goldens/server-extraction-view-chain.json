@@ -1,0 +1,2811 @@
+{
+ "meta": {
+  "generator": "tests/heuristics/gen_server_extraction_view_chain.py",
+  "generated_by": "gen_server_extraction_view_chain.py",
+  "python": "3.10.13",
+  "ref_dir": "/tmp/clairic-ref",
+  "ref_hashes": {
+   "__init__.py": "bfd671e97cfb610bea6b961889b93f6bf40c656fdbe715793e4731ed760eba4a",
+   "api.py": "b57355c1280d254f639bdb051a536da8dc42c871bb695178223ec11e8590f304",
+   "ar.py": "67e1562c186b96f4cdd7e022eef07fd7391180cf9d70378c8babceeb3cc765c7",
+   "attention_metadata.py": "16fcbb4ef61b8e163b16c09cc4eb986895ac5a0b2384cd565cbd1392445624cf",
+   "backend.py": "48df6bed44c5fb31334ca1b1375d9a21015023658c78090cdf7de7373d0d6977",
+   "batch_completion.py": "16c3e75ee819c67eef7d8255e043ca82266a07d283d0af2242b9c2c81a222d4a",
+   "clair_schema.py": "ead32504fcef00ff6bba036328519ff92a59892e29cbc28391fcfb70ab0cef1c",
+   "contracts.py": "0ee649c015e5ee36e84f0d75e70e9dfdde654d6dfad201ee5c1c0ac3899be3b3",
+   "decoder_capture.py": "9c780290cc3f8f3200b95f2080bd587a1126f047e18ce6d9796a682ba2790fed",
+   "decoder_graph.py": "ca06448061d5477bfbef9e753ef6216633b7bf0bfc88d1b3b9d6b966e1162f6e",
+   "documents.py": "58c9437b67292bbc5742970e8ca8ebd172acfacbfb1baac09bbaeb27a650adfa",
+   "embedded.py": "096f097e861d17b873f018d71ee026a504b447eb8d4e377dd666e891e38b4b0e",
+   "entity_scope.py": "715236b921792f9b3e86e882a732b5ce2d4c08d2cd4f133e978a17c8cb521e53",
+   "errors.py": "5b3385768125d2aebfa4c120e256ba2368af5d6188b17f72a39292783cb20df2",
+   "financial_scope.py": "2b8a39f1d4eb3bf540b873ac52f3dccc72404781251c00040af823a9b1951180",
+   "gdn_pool.py": "c4cdf5ebaeda1550d3bc5f7ace29b687efaf86fb448aa52f8b25e26993bec8cf",
+   "grounding.py": "4c12758b8ca39b658f322b05689d0f7f57664aab120d9576661aa3ac00f3b24a",
+   "html_rows.py": "697c823cb30506411c057854c502cb57bd54c1f8cd5faca4557ef8a3d0555ec2",
+   "identifier_scope.py": "3995f88f632c3512c4d25a2b1214c585de5d6174e978b62ec03de90cfdd4c0be",
+   "identifier_spelling.py": "d6d13af999021740e164eaa6fe751fffbd6993b03936590b0158361cd689378e",
+   "image_financial_lines.py": "6e108ce7b1031b96913736a5cf2dfa865e92f06eca03820d4d699dd8b1a2682a",
+   "image_focus.py": "d62c8aa2373b581ff645edfc2939aaa8bc974dfcd3491221f671030b4cacc168",
+   "image_identifier.py": "6a5792266ce93e88007f4eb0e6f3bcba6ee99d713cc1a8cc6d7fe5294cd5b905",
+   "image_party_names.py": "6575622a4d9ea890d4151bc7715e2213947b4f257187f9ef461053f5370fe518",
+   "image_ragged_rows.py": "95b0322571b8ca9fe5e4e0eec60822425cde3e36056645ceac27a80fcaa65e41",
+   "image_rows.py": "257f94e246b1d7377ff17bfdaa5ada6f24f684aac14519fbf5d7065600bcddd6",
+   "image_table_rows.py": "7cda8e28e1230042cb1a9d881b68a42c674059cfb1aaa961cd87acab1a0eb58e",
+   "kernels.py": "64a0118c08e6de9169c954ea2486987349b10ccb43dd8870d90ac6ecaf292fc5",
+   "large.py": "6338179bbc6aab8bb016852bf0db967fdb812b4e4018642b77c2beb25cb57b68",
+   "lists.py": "9fb7757f270bf20ae4724e5a9c746757230a7a81270daaef410171345adc4754",
+   "math.py": "f03280cd5342465c15e29f19e647c1528ca9bf90a42eeb84641576c57f2a9a4d",
+   "media.py": "7b7d30276c743c0c5158d89502dfc8d877f531603ec04221e48e41f58231f782",
+   "media_cache.py": "80b830c262c2dd654f9624a4354a6edeb5f5d04372b8882576269cf4b3a4e367",
+   "media_state_prompt.py": "c408c88a34e91d38a6b7ad58374a3cb262a31d218ca14801ab7c72edf95cd594",
+   "model.py": "48ab5a6cd9f7c6928901a07c610d664de09df4f1c52a7c6f291549f170e3a82f",
+   "native.py": "c652acdf043397533b2044e154ee8810811507d0875e5893214fef5d81fc98e4",
+   "normalization.py": "1ac5488a3ba908376afe27777be82c3069300cfd06e0861970195f5dd220f1d5",
+   "ordinary_list_completion.py": "05cdf93f7384c7e6835cfb970af49d6c7957ace1fcd6df7af94d99643cd9baae",
+   "orientation.py": "85fe917c56f14a84a80b628500424ffd36357a3cf48bffa16f51f903ca0db49f",
+   "pdf_number_focus.py": "15640accec8e8b67c6b942aea6da47a09c795b7861b10c8993e0c12fd043b5b1",
+   "po_image_supplement.py": "864e6c6c9599ec8da89c86b3237f669a961cca26e40e3506fb893df4c7a8c04d",
+   "printed_numbers.py": "c75b0f0e582aed65d7eb6d6441ef7312c7af00737f6cab8e54b3b47596a32c00",
+   "printed_temporal.py": "9115612ff96f1fcb1f964cbd781d6deb3fc606f0c25190257eb852c7be05dee5",
+   "readout.py": "908f09143a7e7e87c4f5b66d35b75efca2617f0597323d78c8a5eb4ab9b914f0",
+   "receipt_hybrid_inventory.py": "d879d28b4e4c3e0e5f1e33af331d61a5b180338424d1915dd33a96387413cede",
+   "receipt_totals.py": "a776fa454f96cac24b1ecebcb79048a4d1863c7878c6d2493aba131f2b0efdc2",
+   "recurrent_metadata.py": "50f1626f25e654e72113aa629ec4e37ec3f37dd3fb281fa3322c364de1fa3462",
+   "row_omission.py": "cff1279caf75c58b2cf2e59be2ded8567218eed581541ca3d915c6875e4800e9",
+   "schema.py": "ba7711325c54e3cade0d671db3d7a13a91a4c6ab19d272aa1d1f5c9a6d194149",
+   "settings.py": "12dd985d9e68ffca7e59260632ef96ea85817e833312720092fb3206f81f6e77",
+   "source_dates.py": "9a89975b5875cba3d690a3d20b3028ccfb7fde5f5a6b8ac84bda5d2c89643d3c",
+   "source_rows.py": "c71cc7d14fda9a14872d0ea3d817299923233c01b59fe608fb92887beac091aa",
+   "source_sums.py": "176792d91570d4a058562efbf44a5d29d57c9c2f5706c15331e04273b4b4a127",
+   "table_rows.py": "35bc287d52cb637f6029949a2634536af721afd25e661a275cdc4f3d69d0402a",
+   "text_ar.py": "2c279e607a3b69dbfce4dc5c9c7162c60f3fba7d057198580e0681c9fd419963",
+   "text_list_completion.py": "a9b2388077a69d36d58728fedb5c2714a8daba4b45ccf99f0bbf99b4c6663a19",
+   "vision_cache.py": "9ff578f08fb19b16bfb2c8fc2dec63e595875ff74057cebe70ac69acac117762"
+  },
+  "pins": {
+   "DATE_ROLE_GUIDANCE": true,
+   "SOURCE_ROW_ELIGIBILITY": false,
+   "LOCAL_SOURCE_SCOPE": true,
+   "FINANCIAL_SERVICE_GUIDANCE": true,
+   "FINANCIAL_FEE_GUIDANCE": false,
+   "LITERAL_IMAGE_PAYMENT_ROWS": false,
+   "PRESERVE_IMAGE_ENTITY_NAMES": false,
+   "FOCUS_SPARSE_IMAGES": true,
+   "EXPLICIT_TEMPORAL_READS": true,
+   "SPELL_VISUAL_PO_REFERENCES": true,
+   "COMPACT_LIST_PROMPTS": true
+  },
+  "marker": "PARALLEL_AR_CONTENT_4A61DB",
+  "eos_id": 500,
+  "excluded": [
+   "task ids / prefixes / tails / eos / item.text (the media battery pins the template + grid + usage surface)",
+   "_cache_salt / _ar_task_salts / _ar_media_groups / _ar_prefix / _ar_group_prefixes (the salt deviation)",
+   "predictions / forecasts",
+   "record[\"input\"] (the chat-template surface)",
+   "task_view_grids (the grid rule is pinned by the media battery; grids derive from the rasters + the rule)",
+   "the document branch (no PDF fixtures; the document path lands with the live probes)"
+  ]
+ },
+ "cases": [
+  {
+   "name": "table_rows_itr",
+   "body": {
+    "state": "Invoice 4711 dated 2026-11-30. Supplier: Northwind Traders. Currency: EUR.",
+    "fields": {
+     "line_items": {
+      "type": "list",
+      "items": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       }
+      },
+      "instructions": "Extract the line items. Return one object per table row with description and amount."
+     }
+    },
+    "images": [
+     {
+      "content_type": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAZAAAABoCAIAAABQazFbAAACCklEQVR4nO3cMW4CQRREQa/le3D/Y3ESyBz3BAi9VVXkyMaN9PSjuV6v1w9Awe+3PwDASrCADMECMgQLyBAsIEOwgAzBAjIEC8gQLCDjhsG6ruvbHwHfwgFb7W4YLOCuBAvI+Pvcr348Hv8/P5/Pz/2h27Pkzla74lYuLCBDsIAMwQIyBAvIECwg47rfE8nXdcN/Kse3sLPVzoUFZAgWkOEWBTJcWECGYAEZggVkCBaQIVhAhmAd8DLkzlY7W+0EC8gQLCDDi6MBltzZalfcyoUFZAgWkCFYQIZgARmCBWR4XuaAlyF3ttrZaufCAjIEC8hwiwIZLiwgQ7CADMECMgQLyBAsIEOwDngZcmerna12ggVkCBaQ4cXRAEvubLUrbuXCAjIEC8gQLCBDsIAMwQIyPC9zwMuQO1vtbLVzYQEZggVkuEWBDBcWkCFYQIZgARmCBWQIFpAhWAe8DLmz1c5WO8ECMgQLyPDiaIAld7baFbdyYQEZggVkCBaQIVhAhmABGZ6XOeBlyJ2tdrbaubCADMECMtyiQIYLC8gQLCBDsIAMwQIyBAvIEKwDXobc2Wpnq51gARmCBWR4cTTAkjtb7YpbubCADMECMgQLyBAsIEOwgAzPyxzwMuTOVjtb7VxYQIZgARluUSDDhQVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWS8AbGaityahGVtAAAAAElFTkSuQmCC"
+     }
+    ]
+   },
+   "flags": {},
+   "expected": {
+    "task_names": [
+     "line_items.item1",
+     "line_items.item2",
+     "line_items.item3",
+     "line_items.item4"
+    ],
+    "task_has_media": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "has_head": false,
+    "answer_fields": [
+     [
+      "line_items",
+      "list"
+     ]
+    ],
+    "record": {
+     "fields": {
+      "line_items": {
+       "type": "list",
+       "items": {
+        "type": "object",
+        "properties": {
+         "description": {
+          "type": "text"
+         },
+         "amount": {
+          "type": "number",
+          "decimals": 2
+         }
+        }
+       },
+       "instructions": "Extract the line items. Return one object per table row with description and amount.",
+       "nullable": true
+      },
+      "line_items.item1": {
+       "type": "object",
+       "nullable": true,
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Check whether the single data row below the column header matches the requested scope. Return null for an excluded row. Otherwise return the complete printed row. Extract the line items. Return one object per table row with description and amount. Missing cells are null. Do not count or select a different row.",
+       "_physical_row_scope": true
+      },
+      "line_items.item2": {
+       "type": "object",
+       "nullable": true,
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Check whether the single data row below the column header matches the requested scope. Return null for an excluded row. Otherwise return the complete printed row. Extract the line items. Return one object per table row with description and amount. Missing cells are null. Do not count or select a different row.",
+       "_physical_row_scope": true
+      },
+      "line_items.item3": {
+       "type": "object",
+       "nullable": true,
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Check whether the single data row below the column header matches the requested scope. Return null for an excluded row. Otherwise return the complete printed row. Extract the line items. Return one object per table row with description and amount. Missing cells are null. Do not count or select a different row.",
+       "_physical_row_scope": true
+      },
+      "line_items.item4": {
+       "type": "object",
+       "nullable": true,
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Check whether the single data row below the column header matches the requested scope. Return null for an excluded row. Otherwise return the complete printed row. Extract the line items. Return one object per table row with description and amount. Missing cells are null. Do not count or select a different row.",
+       "_physical_row_scope": true
+      }
+     },
+     "_meta": {
+      "category": "extraction",
+      "construction": "evidence-v1",
+      "extraction_contract": {
+       "fields": {
+        "line_items.item1": {
+         "parent": "line_items",
+         "index": 1
+        },
+        "line_items.item2": {
+         "parent": "line_items",
+         "index": 2
+        },
+        "line_items.item3": {
+         "parent": "line_items",
+         "index": 3
+        },
+        "line_items.item4": {
+         "parent": "line_items",
+         "index": 4
+        },
+        "line_items": {
+         "geometric_row_fields": [
+          "line_items.item1",
+          "line_items.item2",
+          "line_items.item3",
+          "line_items.item4"
+         ]
+        }
+       }
+      },
+      "printed_temporal": {},
+      "printed_numbers": {}
+     },
+     "_ar_constraints": {
+      "line_items": {
+       "json_schema": "{\"type\": [\"array\", \"null\"], \"minItems\": 1, \"maxItems\": 33, \"items\": {\"type\": \"object\", \"properties\": {\"label\": {\"type\": \"string\"}}, \"required\": [\"label\"], \"additionalProperties\": false}}"
+      },
+      "line_items.item1": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item2": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item3": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item4": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      }
+     },
+     "_ar_source": null,
+     "_ar_sources_keys": [],
+     "_list_source_bounds": {},
+     "_source_row_names": {},
+     "_source_row_inputs": {},
+     "_source_row_gates": [],
+     "_first_item_list_gating": true
+    },
+    "task_view": {
+     "line_items.item1": [
+      {
+       "width": 800,
+       "height": 96,
+       "sha256": "6ff40d560012dc8eba3db4606998c20c9ea3e56ecc85e9cca6d80384db5a5b62"
+      }
+     ],
+     "line_items.item2": [
+      {
+       "width": 800,
+       "height": 96,
+       "sha256": "6ff40d560012dc8eba3db4606998c20c9ea3e56ecc85e9cca6d80384db5a5b62"
+      }
+     ],
+     "line_items.item3": [
+      {
+       "width": 800,
+       "height": 96,
+       "sha256": "6ff40d560012dc8eba3db4606998c20c9ea3e56ecc85e9cca6d80384db5a5b62"
+      }
+     ],
+     "line_items.item4": [
+      {
+       "width": 800,
+       "height": 96,
+       "sha256": "6ff40d560012dc8eba3db4606998c20c9ea3e56ecc85e9cca6d80384db5a5b62"
+      }
+     ]
+    },
+    "originals": [
+     {
+      "width": 400,
+      "height": 104
+     }
+    ]
+   }
+  },
+  {
+   "name": "ragged_rows_irr",
+   "body": {
+    "state": "Invoice 4711 dated 2026-11-30. Supplier: Northwind Traders. Currency: EUR.",
+    "fields": {
+     "line_items": {
+      "type": "list",
+      "items": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "quantity": {
+         "type": "number"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       }
+      },
+      "instructions": "Extract the billed line items. Return one object per table row. Quantity and amount are printed per row."
+     }
+    },
+    "images": [
+     {
+      "content_type": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAZAAAABECAIAAAAgBfQWAAABW0lEQVR4nO3cMW4CQRREQY/le3D/Y3ESyBz3Bgi9VVVEBKiDpx/Neb1ePwAFv9/+AwArwQIyBAvIECwgQ7CADMECMgQLyBAsIEOwgAzBuuCc8+2/kGGrna12ggVkCBaQ8fe5r348Hv+fn8/n537o9iy5s9W9ubCADMECMgQLyBAsIEOwgIzjieTdOeZa2Wpnq50LC8gQLCDDLQpkuLCADMECMgQLyBAsIEOwgAzBusDLkDtb7Wy1EywgQ7CADC+OBlhyZ6t7c2EBGYIFZAgWkCFYQIZgARmel7nAy5A7W+1stXNhARmCBWS4RYEMFxaQIVhAhmABGYIFZAgWkCFYF3gZcmerna12ggVkCBaQ4cXRAEvubHVvLiwgQ7CADMECMgQLyBAsIMPzMhd4GXJnq52tdi4sIEOwgAy3KJDhwgIyBAvIECwgQ7CADMECMgQLyBAsIEOwgAzBAjLeteNLjqqRrzAAAAAASUVORK5CYII="
+     }
+    ]
+   },
+   "flags": {},
+   "expected": {
+    "task_names": [
+     "ragged_gate_60e6c83c6712fc5b",
+     "line_items.item1",
+     "ragged_gate_4f43bfec0209dc50",
+     "line_items.item2",
+     "ragged_gate_9e2e91692103dea9",
+     "line_items.item3"
+    ],
+    "task_has_media": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "has_head": false,
+    "answer_fields": [
+     [
+      "line_items",
+      "list"
+     ]
+    ],
+    "record": {
+     "fields": {
+      "line_items": {
+       "type": "list",
+       "items": {
+        "type": "object",
+        "properties": {
+         "description": {
+          "type": "text"
+         },
+         "quantity": {
+          "type": "number"
+         },
+         "amount": {
+          "type": "number",
+          "decimals": 2
+         }
+        }
+       },
+       "instructions": "Extract the billed line items. Return one object per table row. Quantity and amount are printed per row.",
+       "nullable": true
+      },
+      "line_items.item1": {
+       "type": "object",
+       "nullable": false,
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "quantity": {
+         "type": "number"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Image 1 is the complete source document. Image 2 isolates one physical row from image 1. Classify and read only the target row in image 2. Use image 1 to identify the table column labels. A column header is not a billed item. Do not select a neighboring row or count row positions. Read the complete printed target row as an object. Whether it belongs in the requested list is decided separately. Always return an object with every requested cell. Missing cells and absent columns are null. Do not relabel an Amount column as Unit price. Never compute missing values.",
+       "_physical_row_scope": true
+      },
+      "line_items.item2": {
+       "type": "object",
+       "nullable": false,
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "quantity": {
+         "type": "number"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Image 1 is the complete source document. Image 2 isolates one physical row from image 1. Classify and read only the target row in image 2. Use image 1 to identify the table column labels. A column header is not a billed item. Do not select a neighboring row or count row positions. Read the complete printed target row as an object. Whether it belongs in the requested list is decided separately. Always return an object with every requested cell. Missing cells and absent columns are null. Do not relabel an Amount column as Unit price. Never compute missing values.",
+       "_physical_row_scope": true
+      },
+      "line_items.item3": {
+       "type": "object",
+       "nullable": false,
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "quantity": {
+         "type": "number"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Image 1 is the complete source document. Image 2 isolates one physical row from image 1. Classify and read only the target row in image 2. Use image 1 to identify the table column labels. A column header is not a billed item. Do not select a neighboring row or count row positions. Read the complete printed target row as an object. Whether it belongs in the requested list is decided separately. Always return an object with every requested cell. Missing cells and absent columns are null. Do not relabel an Amount column as Unit price. Never compute missing values.",
+       "_physical_row_scope": true
+      },
+      "ragged_gate_60e6c83c6712fc5b": {
+       "type": "boolean",
+       "nullable": false,
+       "instructions": "Image 1 is the complete source document. Image 2 isolates one physical row from image 1. Classify and read only the target row in image 2. Use image 1 to identify the table column labels. A column header is not a billed item. Do not select a neighboring row or count row positions. Is the target row a billed product or service row? Return false for the column header, totals, tax, fees, or payment rows. Extract the billed line items. Return one object per table row. Quantity and amount are printed per row.",
+       "_physical_row_scope": true
+      },
+      "ragged_gate_4f43bfec0209dc50": {
+       "type": "boolean",
+       "nullable": false,
+       "instructions": "Image 1 is the complete source document. Image 2 isolates one physical row from image 1. Classify and read only the target row in image 2. Use image 1 to identify the table column labels. A column header is not a billed item. Do not select a neighboring row or count row positions. Is the target row a billed product or service row? Return false for the column header, totals, tax, fees, or payment rows. Extract the billed line items. Return one object per table row. Quantity and amount are printed per row.",
+       "_physical_row_scope": true
+      },
+      "ragged_gate_9e2e91692103dea9": {
+       "type": "boolean",
+       "nullable": false,
+       "instructions": "Image 1 is the complete source document. Image 2 isolates one physical row from image 1. Classify and read only the target row in image 2. Use image 1 to identify the table column labels. A column header is not a billed item. Do not select a neighboring row or count row positions. Is the target row a billed product or service row? Return false for the column header, totals, tax, fees, or payment rows. Extract the billed line items. Return one object per table row. Quantity and amount are printed per row.",
+       "_physical_row_scope": true
+      }
+     },
+     "_meta": {
+      "category": "extraction",
+      "construction": "evidence-v1",
+      "extraction_contract": {
+       "fields": {
+        "line_items.item1": {
+         "parent": "line_items"
+        },
+        "line_items.item2": {
+         "parent": "line_items"
+        },
+        "line_items.item3": {
+         "parent": "line_items"
+        },
+        "line_items": {
+         "ragged_row_fields": [
+          [
+           "ragged_gate_60e6c83c6712fc5b",
+           "line_items.item1"
+          ],
+          [
+           "ragged_gate_4f43bfec0209dc50",
+           "line_items.item2"
+          ],
+          [
+           "ragged_gate_9e2e91692103dea9",
+           "line_items.item3"
+          ]
+         ],
+         "ragged_row_max_items": 32
+        },
+        "ragged_gate_60e6c83c6712fc5b": {
+         "parent": "line_items"
+        },
+        "ragged_gate_4f43bfec0209dc50": {
+         "parent": "line_items"
+        },
+        "ragged_gate_9e2e91692103dea9": {
+         "parent": "line_items"
+        }
+       }
+      },
+      "printed_temporal": {},
+      "printed_numbers": {}
+     },
+     "_ar_constraints": {
+      "line_items": {
+       "json_schema": "{\"type\": [\"array\", \"null\"], \"minItems\": 1, \"maxItems\": 33, \"items\": {\"type\": \"object\", \"properties\": {\"label\": {\"type\": \"string\"}}, \"required\": [\"label\"], \"additionalProperties\": false}}"
+      },
+      "line_items.item1": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"quantity\": {\"type\": [\"number\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"quantity\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item2": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"quantity\": {\"type\": [\"number\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"quantity\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item3": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"quantity\": {\"type\": [\"number\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"quantity\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "ragged_gate_60e6c83c6712fc5b": {
+       "json_schema": "{\"type\": \"boolean\"}"
+      },
+      "ragged_gate_4f43bfec0209dc50": {
+       "json_schema": "{\"type\": \"boolean\"}"
+      },
+      "ragged_gate_9e2e91692103dea9": {
+       "json_schema": "{\"type\": \"boolean\"}"
+      }
+     },
+     "_ar_source": null,
+     "_ar_sources_keys": [],
+     "_list_source_bounds": {},
+     "_source_row_names": {},
+     "_source_row_inputs": {},
+     "_source_row_gates": [
+      "ragged_gate_60e6c83c6712fc5b",
+      "ragged_gate_4f43bfec0209dc50",
+      "ragged_gate_9e2e91692103dea9"
+     ],
+     "_first_item_list_gating": true
+    },
+    "task_view": {
+     "ragged_gate_60e6c83c6712fc5b": [
+      {
+       "width": 400,
+       "height": 68,
+       "sha256": "d83c094ffd98f9ba3b95ca0a30237e2294ad397e920644e84e6ae108ef3ca115"
+      },
+      {
+       "width": 800,
+       "height": 36,
+       "sha256": "b56c95d8de24295d9ba6884def503c99a8fda85fbe28c5395d91e966bd93770e"
+      }
+     ],
+     "line_items.item1": [
+      {
+       "width": 400,
+       "height": 68,
+       "sha256": "d83c094ffd98f9ba3b95ca0a30237e2294ad397e920644e84e6ae108ef3ca115"
+      },
+      {
+       "width": 800,
+       "height": 36,
+       "sha256": "b56c95d8de24295d9ba6884def503c99a8fda85fbe28c5395d91e966bd93770e"
+      }
+     ],
+     "ragged_gate_4f43bfec0209dc50": [
+      {
+       "width": 400,
+       "height": 68,
+       "sha256": "d83c094ffd98f9ba3b95ca0a30237e2294ad397e920644e84e6ae108ef3ca115"
+      },
+      {
+       "width": 800,
+       "height": 36,
+       "sha256": "b56c95d8de24295d9ba6884def503c99a8fda85fbe28c5395d91e966bd93770e"
+      }
+     ],
+     "line_items.item2": [
+      {
+       "width": 400,
+       "height": 68,
+       "sha256": "d83c094ffd98f9ba3b95ca0a30237e2294ad397e920644e84e6ae108ef3ca115"
+      },
+      {
+       "width": 800,
+       "height": 36,
+       "sha256": "b56c95d8de24295d9ba6884def503c99a8fda85fbe28c5395d91e966bd93770e"
+      }
+     ],
+     "ragged_gate_9e2e91692103dea9": [
+      {
+       "width": 400,
+       "height": 68,
+       "sha256": "d83c094ffd98f9ba3b95ca0a30237e2294ad397e920644e84e6ae108ef3ca115"
+      },
+      {
+       "width": 800,
+       "height": 36,
+       "sha256": "b56c95d8de24295d9ba6884def503c99a8fda85fbe28c5395d91e966bd93770e"
+      }
+     ],
+     "line_items.item3": [
+      {
+       "width": 400,
+       "height": 68,
+       "sha256": "d83c094ffd98f9ba3b95ca0a30237e2294ad397e920644e84e6ae108ef3ca115"
+      },
+      {
+       "width": 800,
+       "height": 36,
+       "sha256": "b56c95d8de24295d9ba6884def503c99a8fda85fbe28c5395d91e966bd93770e"
+      }
+     ]
+    },
+    "originals": [
+     {
+      "width": 400,
+      "height": 68
+     }
+    ]
+   }
+  },
+  {
+   "name": "financial_lines_ifl",
+   "body": {
+    "state": "Invoice 4711 dated 2026-11-30. Supplier: Northwind Traders. Currency: EUR.",
+    "fields": {
+     "charge_rows": {
+      "type": "list",
+      "items": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       }
+      },
+      "instructions": "Only billed goods rows. Exclude tax. Exclude fees. Exclude payments."
+     }
+    },
+    "images": [
+     {
+      "content_type": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAZAAAABECAIAAAAgBfQWAAABKElEQVR4nO3dsQ3DMAwAwTjwHtp/LE2idKnVGMYLd1UqO2DxYEVfa60PQMH37T8AsEuwgAzBAjIEC8gQLCBDsIAMwQIyBAvIECwg437u0WOM/+8553MvOp5J7jOrs9mwgAzBAjIEC8gQLCBDsIAMwQIyBAvIECwgQ7CADMECMgQLyLh8NQeosGEBGYIFZAgWkCFYQIZgARkujgaY5D6zOpsNC8gQLCBDsIAMwQIyBAvIECwgQ7CADMECMgQLyBAsIEOwgAwXR4EMGxaQIVhAhmABGYIFZAgWkOHiaIBJ7jOrs9mwgAzBAjIEC8gQLCBDsIAMwQIyBAvIECwgQ7CADMECMgQLyHBxFMiwYQEZggVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARk/fGEnf2OJzvwAAAAASUVORK5CYII="
+     }
+    ]
+   },
+   "flags": {},
+   "expected": {
+    "task_names": [
+     "financial_line_34",
+     "financial_line_35",
+     "financial_line_36",
+     "financial_line_37"
+    ],
+    "task_has_media": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "has_head": false,
+    "answer_fields": [
+     [
+      "charge_rows",
+      "list"
+     ]
+    ],
+    "record": {
+     "fields": {
+      "charge_rows": {
+       "type": "list",
+       "items": {
+        "type": "object",
+        "properties": {
+         "description": {
+          "type": "text"
+         },
+         "amount": {
+          "type": "number",
+          "decimals": 2
+         }
+        }
+       },
+       "instructions": "Only billed goods rows. Exclude tax. Exclude fees. Exclude payments."
+      },
+      "financial_line_34": {
+       "type": "text",
+       "nullable": false,
+       "instructions": "Copy the complete single printed line verbatim, including all words, prefixes, punctuation and numbers. Do not extract a name or normalize any part. Return only the complete line. Copy the complete printed value verbatim, including every digit, punctuation and suffix. Do not shorten, sanitize or canonicalize it.",
+       "_physical_row_scope": true
+      },
+      "financial_line_35": {
+       "type": "text",
+       "nullable": false,
+       "instructions": "Copy the complete single printed line verbatim, including all words, prefixes, punctuation and numbers. Do not extract a name or normalize any part. Return only the complete line. Copy the complete printed value verbatim, including every digit, punctuation and suffix. Do not shorten, sanitize or canonicalize it.",
+       "_physical_row_scope": true
+      },
+      "financial_line_36": {
+       "type": "text",
+       "nullable": false,
+       "instructions": "Copy the complete single printed line verbatim, including all words, prefixes, punctuation and numbers. Do not extract a name or normalize any part. Return only the complete line. Copy the complete printed value verbatim, including every digit, punctuation and suffix. Do not shorten, sanitize or canonicalize it.",
+       "_physical_row_scope": true
+      },
+      "financial_line_37": {
+       "type": "enum",
+       "enum": [
+        true,
+        null
+       ],
+       "nullable": true,
+       "instructions": "Decide whether at least one printed row satisfies this requested list scope. Only billed goods rows. Exclude tax. Exclude fees. Exclude payments. Return true if any matching printed row exists; return null only if there are no matching rows. A matching row with amount zero or a negative amount is present. Check the row's own label; a neighboring tax or fee does not remove an eligible service row. This asks only whether a matching row exists, not its value or row count.",
+       "_physical_row_scope": true
+      }
+     },
+     "_meta": {
+      "category": "extraction",
+      "construction": "evidence-v1",
+      "extraction_contract": {
+       "fields": {
+        "charge_rows": {}
+       }
+      },
+      "printed_temporal": {},
+      "printed_numbers": {}
+     },
+     "_ar_constraints": {
+      "financial_line_34": {
+       "json_schema": "{\"type\": \"string\"}"
+      },
+      "financial_line_35": {
+       "json_schema": "{\"type\": \"string\"}"
+      },
+      "financial_line_36": {
+       "json_schema": "{\"type\": \"string\"}"
+      },
+      "financial_line_37": {
+       "json_schema": "{\"enum\": [true, null]}"
+      }
+     },
+     "_ar_source": null,
+     "_ar_sources_keys": [],
+     "_list_source_bounds": {},
+     "_source_row_names": {},
+     "_source_row_inputs": {},
+     "_source_row_gates": [],
+     "_first_item_list_gating": true
+    },
+    "task_view": {
+     "financial_line_34": [
+      {
+       "width": 800,
+       "height": 36,
+       "sha256": "1afe302b1ebab52328fb3bc5e22bc00d6028854914b723c0cdc6db9d48934f51"
+      }
+     ],
+     "financial_line_35": [
+      {
+       "width": 800,
+       "height": 36,
+       "sha256": "1afe302b1ebab52328fb3bc5e22bc00d6028854914b723c0cdc6db9d48934f51"
+      }
+     ],
+     "financial_line_36": [
+      {
+       "width": 800,
+       "height": 36,
+       "sha256": "1afe302b1ebab52328fb3bc5e22bc00d6028854914b723c0cdc6db9d48934f51"
+      }
+     ]
+    },
+    "originals": [
+     {
+      "width": 400,
+      "height": 68
+     }
+    ]
+   }
+  },
+  {
+   "name": "identifier_iir",
+   "body": {
+    "state": "Invoice 4711 dated 2026-11-30. Supplier: Northwind Traders. Currency: EUR.",
+    "fields": {
+     "invoice_number": {
+      "type": "text",
+      "instructions": "Extract the invoice number printed on the document."
+     }
+    },
+    "images": [
+     {
+      "content_type": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAUAAAADICAIAAAAWZq/8AAACk0lEQVR4nO3dwYnFMAxAwfWSFtx/gS7CvwcnEB6ZuQt0eeiosff+A5r+314AOCdgCBMwhAkYwgQMYQKGMAFDmIAhTMAQJmAIEzCECRjCBAxhAoYwAUOYgCFMwBAmYAgTMIRdd4bnnE/tAZ+11jqedYEhTMAQJmAIEzCECRjCBAxhAoYwAUOYgCFMwBAmYAgb/gNDlwsMYQKGMAFDmIAhTMAQJmAIEzCECRjCBAxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChjABQ5iAIUzAECZgCBMwhAkYwgQMYQKGMAFD2HVneM751B7wWWut41kXGMIEDGEChjABQ5iAIUzAECZgCBMwhAkYwgQMYQKGsLH3fnsH4JALDGEChjABQ5iAIUzAECZgCBMwhAkYwgQMYQKGMAFDmIAhTMAQJmAIEzCECRjCBAxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChjABQ9h1Z3jO+dQe8FlrreNZFxjCBAxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChrCx9357B+CQCwxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChjABQ5iAIUzAECZgCBMwhAkYwgQMYQKGMAFDmIAhTMAQJmAIEzCECRjCBAxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChjABQ5iAIUzAECZgCBMwhAkYwgQMYQKGMAFDmIAhTMAQJmAIEzCECRjCBAxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChjABQ5iAIUzAECZgCBMwhAkYwgQMYQKGMAFDmIAhTMAQJmAIEzCECRjCBAxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChjABQ5iAIUzAECZgCBMwhP0Ako4Wh0BmOZYAAAAASUVORK5CYII="
+     }
+    ]
+   },
+   "flags": {},
+   "expected": {
+    "task_names": [
+     "invoice_number"
+    ],
+    "task_has_media": [
+     true
+    ],
+    "has_head": false,
+    "answer_fields": [
+     [
+      "invoice_number",
+      "text"
+     ]
+    ],
+    "record": {
+     "fields": {
+      "invoice_number": {
+       "type": "text",
+       "instructions": "Extract the invoice number printed on the document. Copy the complete printed value verbatim, including every digit, punctuation and suffix. Do not shorten, sanitize or canonicalize it."
+      }
+     },
+     "_meta": {
+      "category": "extraction",
+      "construction": "evidence-v1",
+      "extraction_contract": {
+       "fields": {}
+      },
+      "printed_temporal": {},
+      "printed_numbers": {}
+     },
+     "_ar_constraints": {
+      "invoice_number": {
+       "json_schema": "{\"type\": [\"string\", \"null\"]}"
+      }
+     },
+     "_ar_source": null,
+     "_ar_sources_keys": [],
+     "_list_source_bounds": {},
+     "_source_row_names": {},
+     "_source_row_inputs": {},
+     "_source_row_gates": [],
+     "_first_item_list_gating": true
+    },
+    "task_view": {
+     "invoice_number": [
+      {
+       "width": 320,
+       "height": 200,
+       "sha256": "76ea5197f216899c93221b8143db70edfb9cd7edcf41391326e10c2781dc6041"
+      },
+      {
+       "width": 960,
+       "height": 240,
+       "sha256": "57e54601ca3c7e77f016c63acc305cb14ac1ba56975c21bd56a50b793fcc9f23"
+      }
+     ]
+    },
+    "originals": [
+     {
+      "width": 320,
+      "height": 200
+     }
+    ]
+   }
+  },
+  {
+   "name": "party_names_ipn",
+   "body": {
+    "state": "Invoice 4711 dated 2026-11-30. Supplier: Northwind Traders. Currency: EUR.",
+    "fields": {
+     "seller_name": {
+      "type": "text",
+      "instructions": "The seller's name as printed on the document."
+     }
+    },
+    "images": [
+     {
+      "content_type": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAASwAAADICAIAAADdvUsCAAACZElEQVR4nO3dwQnDMBQFwTikBfVfoIqQe4gFi/DMXeDL8m/P11rrA3S+9QfA24kQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoTY78njMcau74CjzTn/fusSQkyEEBMhxEQIMRFCTIQQEyHERAgxEULs8lcmaLmEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBCzMQMb2JiBg4kQYiKEmAghJkKIiRBiIoSYCCEmQojZmIGYSwgxEUJMhBATIcRECDERQkyEEBMhxEQIMRszsIGNGTiYCCEmQoiJEGIihJgIISZCiIkQYiKEmI0ZiLmEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBATIcRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEUJMhBC7AX3VFofVbRTOAAAAAElFTkSuQmCC"
+     }
+    ]
+   },
+   "flags": {},
+   "expected": {
+    "task_names": [
+     "seller_name"
+    ],
+    "task_has_media": [
+     true
+    ],
+    "has_head": false,
+    "answer_fields": [
+     [
+      "seller_name",
+      "text"
+     ]
+    ],
+    "record": {
+     "fields": {
+      "seller_name": {
+       "type": "text",
+       "instructions": "The seller's name as printed on the document. The first image is the complete document. The second image enlarges its first printed lines. Use both views of the same source to read the complete requested name; preserve every digit in the name. Copy the complete printed value verbatim, including every digit, punctuation and suffix. Do not shorten, sanitize or canonicalize it."
+      }
+     },
+     "_meta": {
+      "category": "extraction",
+      "construction": "evidence-v1",
+      "extraction_contract": {
+       "fields": {}
+      },
+      "printed_temporal": {},
+      "printed_numbers": {}
+     },
+     "_ar_constraints": {
+      "seller_name": {
+       "json_schema": "{\"type\": [\"string\", \"null\"]}"
+      }
+     },
+     "_ar_source": null,
+     "_ar_sources_keys": [],
+     "_list_source_bounds": {},
+     "_source_row_names": {},
+     "_source_row_inputs": {},
+     "_source_row_gates": [],
+     "_first_item_list_gating": true
+    },
+    "task_view": {
+     "seller_name": [
+      {
+       "width": 600,
+       "height": 188,
+       "sha256": "97d948c7eee3069cf4e16f047d28527519f2894614f58b08ec01489f46ccbe4f"
+      },
+      {
+       "width": 900,
+       "height": 282,
+       "sha256": "b8dd9af5de03c9711578a8f491de86600400eda63977f88b785b28ddb87235ea"
+      }
+     ]
+    },
+    "originals": [
+     {
+      "width": 300,
+      "height": 200
+     }
+    ]
+   }
+  },
+  {
+   "name": "state_variant_skip",
+   "body": {
+    "state": "Invoice 4711 dated 2026-11-30. Supplier: Northwind Traders. Currency: EUR.",
+    "fields": {
+     "line_items": {
+      "type": "list",
+      "items": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       }
+      },
+      "instructions": "Extract the line items. Return one object per table row with description and amount."
+     },
+     "supplier_name": {
+      "type": "text",
+      "instructions": "The supplier's name, from the accompanying state text only."
+     }
+    },
+    "images": [
+     {
+      "content_type": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAZAAAABoCAIAAABQazFbAAACCklEQVR4nO3cMW4CQRREQa/le3D/Y3ESyBz3BAi9VVXkyMaN9PSjuV6v1w9Awe+3PwDASrCADMECMgQLyBAsIEOwgAzBAjIEC8gQLCDjhsG6ruvbHwHfwgFb7W4YLOCuBAvI+Pvcr348Hv8/P5/Pz/2h27Pkzla74lYuLCBDsIAMwQIyBAvIECwg47rfE8nXdcN/Kse3sLPVzoUFZAgWkOEWBTJcWECGYAEZggVkCBaQIVhAhmAd8DLkzlY7W+0EC8gQLCDDi6MBltzZalfcyoUFZAgWkCFYQIZgARmCBWR4XuaAlyF3ttrZaufCAjIEC8hwiwIZLiwgQ7CADMECMgQLyBAsIEOwDngZcmerna12ggVkCBaQ4cXRAEvubLUrbuXCAjIEC8gQLCBDsIAMwQIyPC9zwMuQO1vtbLVzYQEZggVkuEWBDBcWkCFYQIZgARmCBWQIFpAhWAe8DLmz1c5WO8ECMgQLyPDiaIAld7baFbdyYQEZggVkCBaQIVhAhmABGZ6XOeBlyJ2tdrbaubCADMECMtyiQIYLC8gQLCBDsIAMwQIyBAvIEKwDXobc2Wpnq51gARmCBWR4cTTAkjtb7YpbubCADMECMgQLyBAsIEOwgAzPyxzwMuTOVjtb7VxYQIZgARluUSDDhQVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWS8AbGaityahGVtAAAAAElFTkSuQmCC"
+     }
+    ]
+   },
+   "flags": {},
+   "expected": {
+    "task_names": [
+     "supplier_name",
+     "line_items.item1",
+     "line_items.item2",
+     "line_items.item3",
+     "line_items.item4"
+    ],
+    "task_has_media": [
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "has_head": false,
+    "answer_fields": [
+     [
+      "line_items",
+      "list"
+     ],
+     [
+      "supplier_name",
+      "text"
+     ]
+    ],
+    "record": {
+     "fields": {
+      "line_items": {
+       "type": "list",
+       "items": {
+        "type": "object",
+        "properties": {
+         "description": {
+          "type": "text"
+         },
+         "amount": {
+          "type": "number",
+          "decimals": 2
+         }
+        }
+       },
+       "instructions": "Extract the line items. Return one object per table row with description and amount.",
+       "nullable": true
+      },
+      "supplier_name": {
+       "type": "text",
+       "instructions": "The supplier's name, from the accompanying state text only. Copy the complete printed value verbatim, including every digit, punctuation and suffix. Do not shorten, sanitize or canonicalize it."
+      },
+      "line_items.item1": {
+       "type": "object",
+       "nullable": true,
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Check whether the single data row below the column header matches the requested scope. Return null for an excluded row. Otherwise return the complete printed row. Extract the line items. Return one object per table row with description and amount. Missing cells are null. Do not count or select a different row.",
+       "_physical_row_scope": true
+      },
+      "line_items.item2": {
+       "type": "object",
+       "nullable": true,
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Check whether the single data row below the column header matches the requested scope. Return null for an excluded row. Otherwise return the complete printed row. Extract the line items. Return one object per table row with description and amount. Missing cells are null. Do not count or select a different row.",
+       "_physical_row_scope": true
+      },
+      "line_items.item3": {
+       "type": "object",
+       "nullable": true,
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Check whether the single data row below the column header matches the requested scope. Return null for an excluded row. Otherwise return the complete printed row. Extract the line items. Return one object per table row with description and amount. Missing cells are null. Do not count or select a different row.",
+       "_physical_row_scope": true
+      },
+      "line_items.item4": {
+       "type": "object",
+       "nullable": true,
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Check whether the single data row below the column header matches the requested scope. Return null for an excluded row. Otherwise return the complete printed row. Extract the line items. Return one object per table row with description and amount. Missing cells are null. Do not count or select a different row.",
+       "_physical_row_scope": true
+      }
+     },
+     "_meta": {
+      "category": "extraction",
+      "construction": "evidence-v1",
+      "extraction_contract": {
+       "fields": {
+        "line_items.item1": {
+         "parent": "line_items",
+         "index": 1
+        },
+        "line_items.item2": {
+         "parent": "line_items",
+         "index": 2
+        },
+        "line_items.item3": {
+         "parent": "line_items",
+         "index": 3
+        },
+        "line_items.item4": {
+         "parent": "line_items",
+         "index": 4
+        },
+        "line_items": {
+         "geometric_row_fields": [
+          "line_items.item1",
+          "line_items.item2",
+          "line_items.item3",
+          "line_items.item4"
+         ]
+        }
+       }
+      },
+      "printed_temporal": {},
+      "printed_numbers": {}
+     },
+     "_ar_constraints": {
+      "line_items": {
+       "json_schema": "{\"type\": [\"array\", \"null\"], \"minItems\": 1, \"maxItems\": 33, \"items\": {\"type\": \"object\", \"properties\": {\"label\": {\"type\": \"string\"}}, \"required\": [\"label\"], \"additionalProperties\": false}}"
+      },
+      "supplier_name": {
+       "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"I\" s1 | \"n\" s63 | \"v\" s3 | \"o\" s54 | \"i\" s47 | \"c\" s88 | \"e\" s20 | \" \" s15 | \"4\" s9 | \"7\" s10 | \"1\" s13 | \"d\" s22 | \"a\" s70 | \"t\" s58 | \"2\" s27 | \"0\" s37 | \"6\" s28 | \"-\" s34 | \"3\" s35 | \".\" s77 | \"S\" s40 | \"u\" s82 | \"p\" s44 | \"l\" s45 | \"r\" s56 | \":\" s91 | \"N\" s52 | \"h\" s59 | \"w\" s60 | \"T\" s67 | \"s\" s75 | \"C\" s80 | \"y\" s89 | \"E\" s94 | \"U\" s95 | \"R\" s96\ns1 ::= \"\\\"\" | \"n\" s2\ns2 ::= \"\\\"\" | \"v\" s3\ns3 ::= \"\\\"\" | \"o\" s4\ns4 ::= \"\\\"\" | \"i\" s5\ns5 ::= \"\\\"\" | \"c\" s6\ns6 ::= \"\\\"\" | \"e\" s7\ns7 ::= \"\\\"\" | \" \" s8\ns8 ::= \"\\\"\" | \"4\" s9\ns9 ::= \"\\\"\" | \"7\" s10\ns10 ::= \"\\\"\" | \"1\" s11\ns11 ::= \"\\\"\" | \"1\" s12\ns12 ::= \"\\\"\" | \" \" s14\ns13 ::= \"\\\"\" | \"1\" s32 | \" \" s14 | \"-\" s33\ns14 ::= \"\\\"\" | \"d\" s16\ns15 ::= \"\\\"\" | \"4\" s9 | \"d\" s16 | \"2\" s24 | \"S\" s40 | \"N\" s52 | \"T\" s67 | \"C\" s80 | \"E\" s94\ns16 ::= \"\\\"\" | \"a\" s17\ns17 ::= \"\\\"\" | \"t\" s18\ns18 ::= \"\\\"\" | \"e\" s19\ns19 ::= \"\\\"\" | \"d\" s21\ns20 ::= \"\\\"\" | \" \" s8 | \"d\" s21 | \"r\" s74 | \"n\" s86\ns21 ::= \"\\\"\" | \" \" s23\ns22 ::= \"\\\"\" | \"a\" s17 | \" \" s66 | \"e\" s72\ns23 ::= \"\\\"\" | \"2\" s24\ns24 ::= \"\\\"\" | \"0\" s25\ns25 ::= \"\\\"\" | \"2\" s26\ns26 ::= \"\\\"\" | \"6\" s28\ns27 ::= \"\\\"\" | \"0\" s25 | \"6\" s28\ns28 ::= \"\\\"\" | \"-\" s29\ns29 ::= \"\\\"\" | \"1\" s30\ns30 ::= \"\\\"\" | \"1\" s31\ns31 ::= \"\\\"\" | \"-\" s33\ns32 ::= \"\\\"\" | \" \" s14 | \"-\" s33\ns33 ::= \"\\\"\" | \"3\" s35\ns34 ::= \"\\\"\" | \"1\" s30 | \"3\" s35\ns35 ::= \"\\\"\" | \"0\" s36\ns36 ::= \"\\\"\" | \".\" s38\ns37 ::= \"\\\"\" | \"2\" s26 | \".\" s38\ns38 ::= \"\\\"\" | \" \" s39\ns39 ::= \"\\\"\" | \"S\" s40\ns40 ::= \"\\\"\" | \"u\" s41\ns41 ::= \"\\\"\" | \"p\" s42\ns42 ::= \"\\\"\" | \"p\" s43\ns43 ::= \"\\\"\" | \"l\" s45\ns44 ::= \"\\\"\" | \"p\" s43 | \"l\" s45\ns45 ::= \"\\\"\" | \"i\" s46\ns46 ::= \"\\\"\" | \"e\" s48\ns47 ::= \"\\\"\" | \"c\" s6 | \"e\" s48 | \"n\" s62\ns48 ::= \"\\\"\" | \"r\" s49\ns49 ::= \"\\\"\" | \":\" s50\ns50 ::= \"\\\"\" | \" \" s51\ns51 ::= \"\\\"\" | \"N\" s52\ns52 ::= \"\\\"\" | \"o\" s53\ns53 ::= \"\\\"\" | \"r\" s55\ns54 ::= \"\\\"\" | \"i\" s5 | \"r\" s55\ns55 ::= \"\\\"\" | \"t\" s57\ns56 ::= \"\\\"\" | \":\" s50 | \"t\" s57 | \"a\" s69 | \"s\" s75 | \"r\" s84 | \"e\" s85\ns57 ::= \"\\\"\" | \"h\" s59\ns58 ::= \"\\\"\" | \"e\" s19 | \"h\" s59\ns59 ::= \"\\\"\" | \"w\" s60\ns60 ::= \"\\\"\" | \"i\" s61\ns61 ::= \"\\\"\" | \"n\" s62\ns62 ::= \"\\\"\" | \"d\" s64\ns63 ::= \"\\\"\" | \"v\" s3 | \"d\" s64 | \"c\" s87\ns64 ::= \"\\\"\" | \" \" s65\ns65 ::= \"\\\"\" | \"T\" s67\ns66 ::= \"\\\"\" | \"2\" s24 | \"T\" s67\ns67 ::= \"\\\"\" | \"r\" s68\ns68 ::= \"\\\"\" | \"a\" s69\ns69 ::= \"\\\"\" | \"d\" s71\ns70 ::= \"\\\"\" | \"t\" s18 | \"d\" s71\ns71 ::= \"\\\"\" | \"e\" s72\ns72 ::= \"\\\"\" | \"r\" s73\ns73 ::= \"\\\"\" | \"s\" s75\ns74 ::= \"\\\"\" | \":\" s50 | \"s\" s75\ns75 ::= \"\\\"\" | \".\" s76\ns76 ::= \"\\\"\" | \" \" s78\ns77 ::= \"\\\"\" | \" \" s79\ns78 ::= \"\\\"\" | \"C\" s80\ns79 ::= \"\\\"\" | \"S\" s40 | \"C\" s80\ns80 ::= \"\\\"\" | \"u\" s81\ns81 ::= \"\\\"\" | \"r\" s83\ns82 ::= \"\\\"\" | \"p\" s42 | \"r\" s83\ns83 ::= \"\\\"\" | \"r\" s84\ns84 ::= \"\\\"\" | \"e\" s85\ns85 ::= \"\\\"\" | \"n\" s86\ns86 ::= \"\\\"\" | \"c\" s87\ns87 ::= \"\\\"\" | \"y\" s89\ns88 ::= \"\\\"\" | \"e\" s7 | \"y\" s89\ns89 ::= \"\\\"\" | \":\" s90\ns90 ::= \"\\\"\" | \" \" s92\ns91 ::= \"\\\"\" | \" \" s93\ns92 ::= \"\\\"\" | \"E\" s94\ns93 ::= \"\\\"\" | \"N\" s52 | \"E\" s94\ns94 ::= \"\\\"\" | \"U\" s95\ns95 ::= \"\\\"\" | \"R\" s96\ns96 ::= \"\\\"\" | \".\" s97\ns97 ::= \"\\\"\""
+      },
+      "line_items.item1": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item2": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item3": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item4": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      }
+     },
+     "_ar_source": null,
+     "_ar_sources_keys": [
+      "supplier_name"
+     ],
+     "_list_source_bounds": {},
+     "_source_row_names": {},
+     "_source_row_inputs": {},
+     "_source_row_gates": [],
+     "_first_item_list_gating": true
+    },
+    "task_view": {
+     "line_items.item1": [
+      {
+       "width": 800,
+       "height": 96,
+       "sha256": "6ff40d560012dc8eba3db4606998c20c9ea3e56ecc85e9cca6d80384db5a5b62"
+      }
+     ],
+     "line_items.item2": [
+      {
+       "width": 800,
+       "height": 96,
+       "sha256": "6ff40d560012dc8eba3db4606998c20c9ea3e56ecc85e9cca6d80384db5a5b62"
+      }
+     ],
+     "line_items.item3": [
+      {
+       "width": 800,
+       "height": 96,
+       "sha256": "6ff40d560012dc8eba3db4606998c20c9ea3e56ecc85e9cca6d80384db5a5b62"
+      }
+     ],
+     "line_items.item4": [
+      {
+       "width": 800,
+       "height": 96,
+       "sha256": "6ff40d560012dc8eba3db4606998c20c9ea3e56ecc85e9cca6d80384db5a5b62"
+      }
+     ]
+    },
+    "originals": [
+     {
+      "width": 400,
+      "height": 104
+     }
+    ]
+   }
+  },
+  {
+   "name": "physical_row_view_flag",
+   "body": {
+    "state": "Invoice 4711 dated 2026-11-30. Supplier: Northwind Traders. Currency: EUR.",
+    "fields": {
+     "line_items": {
+      "type": "list",
+      "items": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       }
+      },
+      "instructions": "Extract the line items. Return one object per table row with description and amount."
+     }
+    },
+    "images": [
+     {
+      "content_type": "image/png",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAZAAAABoCAIAAABQazFbAAACCklEQVR4nO3cMW4CQRREQa/le3D/Y3ESyBz3BAi9VVXkyMaN9PSjuV6v1w9Awe+3PwDASrCADMECMgQLyBAsIEOwgAzBAjIEC8gQLCDjhsG6ruvbHwHfwgFb7W4YLOCuBAvI+Pvcr348Hv8/P5/Pz/2h27Pkzla74lYuLCBDsIAMwQIyBAvIECwg47rfE8nXdcN/Kse3sLPVzoUFZAgWkOEWBTJcWECGYAEZggVkCBaQIVhAhmAd8DLkzlY7W+0EC8gQLCDDi6MBltzZalfcyoUFZAgWkCFYQIZgARmCBWR4XuaAlyF3ttrZaufCAjIEC8hwiwIZLiwgQ7CADMECMgQLyBAsIEOwDngZcmerna12ggVkCBaQ4cXRAEvubLUrbuXCAjIEC8gQLCBDsIAMwQIyPC9zwMuQO1vtbLVzYQEZggVkuEWBDBcWkCFYQIZgARmCBWQIFpAhWAe8DLmz1c5WO8ECMgQLyPDiaIAld7baFbdyYQEZggVkCBaQIVhAhmABGZ6XOeBlyJ2tdrbaubCADMECMtyiQIYLC8gQLCBDsIAMwQIyBAvIEKwDXobc2Wpnq51gARmCBWR4cTTAkjtb7YpbubCADMECMgQLyBAsIEOwgAzPyxzwMuTOVjtb7VxYQIZgARluUSDDhQVkCBaQIVhAhmABGYIFZAgWkCFYQIZgARmCBWS8AbGaityahGVtAAAAAElFTkSuQmCC"
+     }
+    ]
+   },
+   "flags": {
+    "physical_row_view": true
+   },
+   "expected": {
+    "task_names": [
+     "line_items",
+     "line_items.item1",
+     "line_items.item2",
+     "line_items.item3",
+     "line_items.item4",
+     "line_items.item5",
+     "line_items.item6",
+     "line_items.item7",
+     "line_items.item8",
+     "line_items.item9",
+     "line_items.item10",
+     "line_items.item11",
+     "line_items.item12",
+     "line_items.item13",
+     "line_items.item14",
+     "line_items.item15",
+     "line_items.item16",
+     "line_items.item17",
+     "line_items.item18",
+     "line_items.item19",
+     "line_items.item20",
+     "line_items.item21",
+     "line_items.item22",
+     "line_items.item23",
+     "line_items.item24",
+     "line_items.item25",
+     "line_items.item26",
+     "line_items.item27",
+     "line_items.item28",
+     "line_items.item29",
+     "line_items.item30",
+     "line_items.item31",
+     "line_items.item32",
+     "line_items.item33"
+    ],
+    "task_has_media": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "has_head": false,
+    "answer_fields": [
+     [
+      "line_items",
+      "list"
+     ]
+    ],
+    "record": {
+     "fields": {
+      "line_items": {
+       "type": "list",
+       "items": {
+        "type": "object",
+        "properties": {
+         "description": {
+          "type": "text"
+         },
+         "amount": {
+          "type": "number",
+          "decimals": 2
+         }
+        }
+       },
+       "instructions": "Extract the line items. Return one object per table row with description and amount.",
+       "_physical_row_scope": true,
+       "nullable": true,
+       "_image_row_inventory": true
+      },
+      "line_items.item1": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 1 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item2": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 2 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item3": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 3 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item4": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 4 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item5": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 5 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item6": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 6 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item7": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 7 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item8": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 8 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item9": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 9 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item10": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 10 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item11": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 11 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item12": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 12 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item13": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 13 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item14": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 14 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item15": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 15 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item16": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 16 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item17": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 17 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item18": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 18 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item19": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 19 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item20": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 20 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item21": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 21 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item22": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 22 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item23": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 23 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item24": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 24 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item25": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 25 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item26": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 26 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item27": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 27 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item28": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 28 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item29": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 29 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item30": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 30 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item31": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 31 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item32": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 32 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      },
+      "line_items.item33": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 33 of line_items in the supplied document. Extract the line items. Return one object per table row with description and amount. Return null for each missing cell, including absent entire columns. If this physical row does not exist return an object with every cell null.",
+       "nullable": false,
+       "_physical_row_scope": true,
+       "_image_row_proposal": true,
+       "_share_image_row_description": true
+      }
+     },
+     "_meta": {
+      "category": "extraction",
+      "construction": "evidence-v1",
+      "extraction_contract": {
+       "fields": {
+        "line_items.item1": {
+         "parent": "line_items",
+         "index": 1
+        },
+        "line_items.item2": {
+         "parent": "line_items",
+         "index": 2
+        },
+        "line_items.item3": {
+         "parent": "line_items",
+         "index": 3
+        },
+        "line_items.item4": {
+         "parent": "line_items",
+         "index": 4
+        },
+        "line_items.item5": {
+         "parent": "line_items",
+         "index": 5
+        },
+        "line_items.item6": {
+         "parent": "line_items",
+         "index": 6
+        },
+        "line_items.item7": {
+         "parent": "line_items",
+         "index": 7
+        },
+        "line_items.item8": {
+         "parent": "line_items",
+         "index": 8
+        },
+        "line_items.item9": {
+         "parent": "line_items",
+         "index": 9
+        },
+        "line_items.item10": {
+         "parent": "line_items",
+         "index": 10
+        },
+        "line_items.item11": {
+         "parent": "line_items",
+         "index": 11
+        },
+        "line_items.item12": {
+         "parent": "line_items",
+         "index": 12
+        },
+        "line_items.item13": {
+         "parent": "line_items",
+         "index": 13
+        },
+        "line_items.item14": {
+         "parent": "line_items",
+         "index": 14
+        },
+        "line_items.item15": {
+         "parent": "line_items",
+         "index": 15
+        },
+        "line_items.item16": {
+         "parent": "line_items",
+         "index": 16
+        },
+        "line_items.item17": {
+         "parent": "line_items",
+         "index": 17
+        },
+        "line_items.item18": {
+         "parent": "line_items",
+         "index": 18
+        },
+        "line_items.item19": {
+         "parent": "line_items",
+         "index": 19
+        },
+        "line_items.item20": {
+         "parent": "line_items",
+         "index": 20
+        },
+        "line_items.item21": {
+         "parent": "line_items",
+         "index": 21
+        },
+        "line_items.item22": {
+         "parent": "line_items",
+         "index": 22
+        },
+        "line_items.item23": {
+         "parent": "line_items",
+         "index": 23
+        },
+        "line_items.item24": {
+         "parent": "line_items",
+         "index": 24
+        },
+        "line_items.item25": {
+         "parent": "line_items",
+         "index": 25
+        },
+        "line_items.item26": {
+         "parent": "line_items",
+         "index": 26
+        },
+        "line_items.item27": {
+         "parent": "line_items",
+         "index": 27
+        },
+        "line_items.item28": {
+         "parent": "line_items",
+         "index": 28
+        },
+        "line_items.item29": {
+         "parent": "line_items",
+         "index": 29
+        },
+        "line_items.item30": {
+         "parent": "line_items",
+         "index": 30
+        },
+        "line_items.item31": {
+         "parent": "line_items",
+         "index": 31
+        },
+        "line_items.item32": {
+         "parent": "line_items",
+         "index": 32
+        },
+        "line_items.item33": {
+         "parent": "line_items",
+         "index": 33
+        },
+        "line_items": {
+         "image_row_fields": [
+          "line_items.item1",
+          "line_items.item2",
+          "line_items.item3",
+          "line_items.item4",
+          "line_items.item5",
+          "line_items.item6",
+          "line_items.item7",
+          "line_items.item8",
+          "line_items.item9",
+          "line_items.item10",
+          "line_items.item11",
+          "line_items.item12",
+          "line_items.item13",
+          "line_items.item14",
+          "line_items.item15",
+          "line_items.item16",
+          "line_items.item17",
+          "line_items.item18",
+          "line_items.item19",
+          "line_items.item20",
+          "line_items.item21",
+          "line_items.item22",
+          "line_items.item23",
+          "line_items.item24",
+          "line_items.item25",
+          "line_items.item26",
+          "line_items.item27",
+          "line_items.item28",
+          "line_items.item29",
+          "line_items.item30",
+          "line_items.item31",
+          "line_items.item32",
+          "line_items.item33"
+         ]
+        }
+       }
+      },
+      "printed_temporal": {},
+      "printed_numbers": {}
+     },
+     "_ar_constraints": {
+      "line_items": {
+       "json_schema": "{\"type\": [\"array\", \"null\"], \"minItems\": 1, \"maxItems\": 33, \"items\": {\"type\": \"object\", \"properties\": {\"label\": {\"type\": \"string\"}}, \"required\": [\"label\"], \"additionalProperties\": false}}"
+      },
+      "line_items.item1": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item2": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item3": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item4": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item5": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item6": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item7": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item8": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item9": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item10": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item11": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item12": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item13": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item14": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item15": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item16": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item17": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item18": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item19": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item20": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item21": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item22": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item23": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item24": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item25": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item26": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item27": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item28": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item29": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item30": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item31": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item32": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item33": {
+       "json_schema": "{\"type\": \"object\", \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      }
+     },
+     "_ar_source": null,
+     "_ar_sources_keys": [],
+     "_list_source_bounds": {},
+     "_source_row_names": {},
+     "_source_row_inputs": {},
+     "_source_row_gates": [],
+     "_first_item_list_gating": true
+    },
+    "task_view": {},
+    "originals": [
+     {
+      "width": 400,
+      "height": 104
+     }
+    ]
+   }
+  },
+  {
+   "name": "head_typed_compute",
+   "body": {
+    "state": "Invoice 4711 dated 2026-11-30. Supplier: Northwind Traders. Currency: EUR.",
+    "fields": {
+     "total_amount": {
+      "type": "compute",
+      "decimals": 2
+     },
+     "invoice_number": {
+      "type": "text",
+      "instructions": "The invoice reference."
+     }
+    }
+   },
+   "flags": {},
+   "expected": {
+    "task_names": [
+     "invoice_number"
+    ],
+    "task_has_media": [
+     false
+    ],
+    "has_head": true,
+    "answer_fields": [
+     [
+      "total_amount",
+      "compute"
+     ],
+     [
+      "invoice_number",
+      "text"
+     ]
+    ],
+    "record": {
+     "fields": {
+      "total_amount": {
+       "type": "compute",
+       "decimals": 2
+      },
+      "invoice_number": {
+       "type": "text",
+       "instructions": "The invoice reference."
+      }
+     },
+     "_meta": {
+      "category": "extraction",
+      "construction": "evidence-v1",
+      "extraction_contract": {
+       "fields": {}
+      },
+      "printed_temporal": {},
+      "printed_numbers": {}
+     },
+     "_ar_constraints": {
+      "invoice_number": {
+       "ebnf": "root ::= \"null\" | \"\\\"\" s0\ns0 ::= \"I\" s1 | \"n\" s63 | \"v\" s3 | \"o\" s54 | \"i\" s47 | \"c\" s88 | \"e\" s20 | \" \" s15 | \"4\" s9 | \"7\" s10 | \"1\" s13 | \"d\" s22 | \"a\" s70 | \"t\" s58 | \"2\" s27 | \"0\" s37 | \"6\" s28 | \"-\" s34 | \"3\" s35 | \".\" s77 | \"S\" s40 | \"u\" s82 | \"p\" s44 | \"l\" s45 | \"r\" s56 | \":\" s91 | \"N\" s52 | \"h\" s59 | \"w\" s60 | \"T\" s67 | \"s\" s75 | \"C\" s80 | \"y\" s89 | \"E\" s94 | \"U\" s95 | \"R\" s96\ns1 ::= \"\\\"\" | \"n\" s2\ns2 ::= \"\\\"\" | \"v\" s3\ns3 ::= \"\\\"\" | \"o\" s4\ns4 ::= \"\\\"\" | \"i\" s5\ns5 ::= \"\\\"\" | \"c\" s6\ns6 ::= \"\\\"\" | \"e\" s7\ns7 ::= \"\\\"\" | \" \" s8\ns8 ::= \"\\\"\" | \"4\" s9\ns9 ::= \"\\\"\" | \"7\" s10\ns10 ::= \"\\\"\" | \"1\" s11\ns11 ::= \"\\\"\" | \"1\" s12\ns12 ::= \"\\\"\" | \" \" s14\ns13 ::= \"\\\"\" | \"1\" s32 | \" \" s14 | \"-\" s33\ns14 ::= \"\\\"\" | \"d\" s16\ns15 ::= \"\\\"\" | \"4\" s9 | \"d\" s16 | \"2\" s24 | \"S\" s40 | \"N\" s52 | \"T\" s67 | \"C\" s80 | \"E\" s94\ns16 ::= \"\\\"\" | \"a\" s17\ns17 ::= \"\\\"\" | \"t\" s18\ns18 ::= \"\\\"\" | \"e\" s19\ns19 ::= \"\\\"\" | \"d\" s21\ns20 ::= \"\\\"\" | \" \" s8 | \"d\" s21 | \"r\" s74 | \"n\" s86\ns21 ::= \"\\\"\" | \" \" s23\ns22 ::= \"\\\"\" | \"a\" s17 | \" \" s66 | \"e\" s72\ns23 ::= \"\\\"\" | \"2\" s24\ns24 ::= \"\\\"\" | \"0\" s25\ns25 ::= \"\\\"\" | \"2\" s26\ns26 ::= \"\\\"\" | \"6\" s28\ns27 ::= \"\\\"\" | \"0\" s25 | \"6\" s28\ns28 ::= \"\\\"\" | \"-\" s29\ns29 ::= \"\\\"\" | \"1\" s30\ns30 ::= \"\\\"\" | \"1\" s31\ns31 ::= \"\\\"\" | \"-\" s33\ns32 ::= \"\\\"\" | \" \" s14 | \"-\" s33\ns33 ::= \"\\\"\" | \"3\" s35\ns34 ::= \"\\\"\" | \"1\" s30 | \"3\" s35\ns35 ::= \"\\\"\" | \"0\" s36\ns36 ::= \"\\\"\" | \".\" s38\ns37 ::= \"\\\"\" | \"2\" s26 | \".\" s38\ns38 ::= \"\\\"\" | \" \" s39\ns39 ::= \"\\\"\" | \"S\" s40\ns40 ::= \"\\\"\" | \"u\" s41\ns41 ::= \"\\\"\" | \"p\" s42\ns42 ::= \"\\\"\" | \"p\" s43\ns43 ::= \"\\\"\" | \"l\" s45\ns44 ::= \"\\\"\" | \"p\" s43 | \"l\" s45\ns45 ::= \"\\\"\" | \"i\" s46\ns46 ::= \"\\\"\" | \"e\" s48\ns47 ::= \"\\\"\" | \"c\" s6 | \"e\" s48 | \"n\" s62\ns48 ::= \"\\\"\" | \"r\" s49\ns49 ::= \"\\\"\" | \":\" s50\ns50 ::= \"\\\"\" | \" \" s51\ns51 ::= \"\\\"\" | \"N\" s52\ns52 ::= \"\\\"\" | \"o\" s53\ns53 ::= \"\\\"\" | \"r\" s55\ns54 ::= \"\\\"\" | \"i\" s5 | \"r\" s55\ns55 ::= \"\\\"\" | \"t\" s57\ns56 ::= \"\\\"\" | \":\" s50 | \"t\" s57 | \"a\" s69 | \"s\" s75 | \"r\" s84 | \"e\" s85\ns57 ::= \"\\\"\" | \"h\" s59\ns58 ::= \"\\\"\" | \"e\" s19 | \"h\" s59\ns59 ::= \"\\\"\" | \"w\" s60\ns60 ::= \"\\\"\" | \"i\" s61\ns61 ::= \"\\\"\" | \"n\" s62\ns62 ::= \"\\\"\" | \"d\" s64\ns63 ::= \"\\\"\" | \"v\" s3 | \"d\" s64 | \"c\" s87\ns64 ::= \"\\\"\" | \" \" s65\ns65 ::= \"\\\"\" | \"T\" s67\ns66 ::= \"\\\"\" | \"2\" s24 | \"T\" s67\ns67 ::= \"\\\"\" | \"r\" s68\ns68 ::= \"\\\"\" | \"a\" s69\ns69 ::= \"\\\"\" | \"d\" s71\ns70 ::= \"\\\"\" | \"t\" s18 | \"d\" s71\ns71 ::= \"\\\"\" | \"e\" s72\ns72 ::= \"\\\"\" | \"r\" s73\ns73 ::= \"\\\"\" | \"s\" s75\ns74 ::= \"\\\"\" | \":\" s50 | \"s\" s75\ns75 ::= \"\\\"\" | \".\" s76\ns76 ::= \"\\\"\" | \" \" s78\ns77 ::= \"\\\"\" | \" \" s79\ns78 ::= \"\\\"\" | \"C\" s80\ns79 ::= \"\\\"\" | \"S\" s40 | \"C\" s80\ns80 ::= \"\\\"\" | \"u\" s81\ns81 ::= \"\\\"\" | \"r\" s83\ns82 ::= \"\\\"\" | \"p\" s42 | \"r\" s83\ns83 ::= \"\\\"\" | \"r\" s84\ns84 ::= \"\\\"\" | \"e\" s85\ns85 ::= \"\\\"\" | \"n\" s86\ns86 ::= \"\\\"\" | \"c\" s87\ns87 ::= \"\\\"\" | \"y\" s89\ns88 ::= \"\\\"\" | \"e\" s7 | \"y\" s89\ns89 ::= \"\\\"\" | \":\" s90\ns90 ::= \"\\\"\" | \" \" s92\ns91 ::= \"\\\"\" | \" \" s93\ns92 ::= \"\\\"\" | \"E\" s94\ns93 ::= \"\\\"\" | \"N\" s52 | \"E\" s94\ns94 ::= \"\\\"\" | \"U\" s95\ns95 ::= \"\\\"\" | \"R\" s96\ns96 ::= \"\\\"\" | \".\" s97\ns97 ::= \"\\\"\""
+      }
+     },
+     "_ar_source": true,
+     "_ar_sources_keys": [],
+     "_list_source_bounds": {},
+     "_source_row_names": {},
+     "_source_row_inputs": {},
+     "_source_row_gates": [],
+     "_first_item_list_gating": false
+    },
+    "task_view": {},
+    "originals": []
+   }
+  },
+  {
+   "name": "text_only_baseline",
+   "body": {
+    "state": "Invoice 4711 dated 2026-11-30. Supplier: Northwind Traders. Currency: EUR.",
+    "fields": {
+     "line_items": {
+      "type": "list",
+      "items": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       }
+      },
+      "instructions": "Extract the line items. Return one object per table row with description and amount."
+     }
+    }
+   },
+   "flags": {},
+   "expected": {
+    "task_names": [
+     "line_items.item1",
+     "line_items.item2",
+     "line_items.item3",
+     "line_items.item4",
+     "line_items.item5",
+     "line_items.item6",
+     "line_items.item7",
+     "line_items.item8",
+     "line_items.item9",
+     "line_items.item10",
+     "line_items.item11",
+     "line_items.item12",
+     "line_items.item13",
+     "line_items.item14",
+     "line_items.item15",
+     "line_items.item16",
+     "line_items.item17",
+     "line_items.item18",
+     "line_items.item19"
+    ],
+    "task_has_media": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "has_head": false,
+    "answer_fields": [
+     [
+      "line_items",
+      "list"
+     ]
+    ],
+    "record": {
+     "fields": {
+      "line_items": {
+       "type": "list",
+       "items": {
+        "type": "object",
+        "properties": {
+         "description": {
+          "type": "text"
+         },
+         "amount": {
+          "type": "number",
+          "decimals": 2
+         }
+        }
+       },
+       "instructions": "Extract the line items. Return one object per table row with description and amount."
+      },
+      "line_items.item1": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 1 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item2": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 2 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item3": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 3 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item4": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 4 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item5": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 5 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item6": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 6 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item7": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 7 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item8": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 8 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item9": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 9 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item10": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 10 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item11": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 11 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item12": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 12 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item13": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 13 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item14": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 14 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item15": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 15 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item16": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 16 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item17": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 17 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item18": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 18 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      },
+      "line_items.item19": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "text"
+        },
+        "amount": {
+         "type": "number",
+         "decimals": 2
+        }
+       },
+       "instructions": "Item 19 of line_items, following requested order and duplicate policy. Extract the line items. Return one object per table row with description and amount. Return null if this item does not exist.",
+       "nullable": true
+      }
+     },
+     "_meta": {
+      "category": "extraction",
+      "construction": "evidence-v1",
+      "extraction_contract": {
+       "fields": {
+        "line_items.item1": {
+         "parent": "line_items",
+         "index": 1
+        },
+        "line_items.item2": {
+         "parent": "line_items",
+         "index": 2
+        },
+        "line_items.item3": {
+         "parent": "line_items",
+         "index": 3
+        },
+        "line_items.item4": {
+         "parent": "line_items",
+         "index": 4
+        },
+        "line_items.item5": {
+         "parent": "line_items",
+         "index": 5
+        },
+        "line_items.item6": {
+         "parent": "line_items",
+         "index": 6
+        },
+        "line_items.item7": {
+         "parent": "line_items",
+         "index": 7
+        },
+        "line_items.item8": {
+         "parent": "line_items",
+         "index": 8
+        },
+        "line_items.item9": {
+         "parent": "line_items",
+         "index": 9
+        },
+        "line_items.item10": {
+         "parent": "line_items",
+         "index": 10
+        },
+        "line_items.item11": {
+         "parent": "line_items",
+         "index": 11
+        },
+        "line_items.item12": {
+         "parent": "line_items",
+         "index": 12
+        },
+        "line_items.item13": {
+         "parent": "line_items",
+         "index": 13
+        },
+        "line_items.item14": {
+         "parent": "line_items",
+         "index": 14
+        },
+        "line_items.item15": {
+         "parent": "line_items",
+         "index": 15
+        },
+        "line_items.item16": {
+         "parent": "line_items",
+         "index": 16
+        },
+        "line_items.item17": {
+         "parent": "line_items",
+         "index": 17
+        },
+        "line_items.item18": {
+         "parent": "line_items",
+         "index": 18
+        },
+        "line_items.item19": {
+         "parent": "line_items",
+         "index": 19
+        },
+        "line_items": {
+         "query_fields": [
+          "line_items.item1",
+          "line_items.item2",
+          "line_items.item3",
+          "line_items.item4",
+          "line_items.item5",
+          "line_items.item6",
+          "line_items.item7",
+          "line_items.item8",
+          "line_items.item9",
+          "line_items.item10",
+          "line_items.item11",
+          "line_items.item12",
+          "line_items.item13",
+          "line_items.item14",
+          "line_items.item15",
+          "line_items.item16",
+          "line_items.item17",
+          "line_items.item18",
+          "line_items.item19"
+         ]
+        }
+       }
+      },
+      "printed_temporal": {},
+      "printed_numbers": {}
+     },
+     "_ar_constraints": {
+      "line_items.item1": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item2": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item3": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item4": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item5": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item6": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item7": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item8": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item9": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item10": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item11": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item12": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item13": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item14": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item15": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item16": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item17": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item18": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      },
+      "line_items.item19": {
+       "json_schema": "{\"type\": [\"object\", \"null\"], \"properties\": {\"description\": {\"type\": [\"string\", \"null\"]}, \"amount\": {\"type\": [\"number\", \"null\"]}}, \"required\": [\"description\", \"amount\"], \"additionalProperties\": false}"
+      }
+     },
+     "_ar_source": true,
+     "_ar_sources_keys": [],
+     "_list_source_bounds": {},
+     "_source_row_names": {},
+     "_source_row_inputs": {},
+     "_source_row_gates": [],
+     "_first_item_list_gating": false
+    },
+    "task_view": {},
+    "originals": []
+   }
+  }
+ ]
+}

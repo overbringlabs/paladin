@@ -1,0 +1,30 @@
+{
+  "fixture": "seed-pr33729/case-answers",
+  "source": "llama.cpp PR #33729 tests/test-server-component.cpp, test_extraction_answers",
+  "expect": {"answers": "pr-validated deterministic"},
+  "truncated": false,
+  "rows": "rows.json",
+  "answers": {
+    "total": {"value": 1080.46, "type": "compute"},
+    "delta": {"value": -0.25},
+    "term": {"value": 30, "integer": true, "unit": "days"},
+    "start": {"value": "2028-02-29T15:30:00"},
+    "none": {"value": null, "guess": "00:00:00"},
+    "days": {"value": ["2028-02-29"], "complete": true},
+    "users": {"value_strictly_between": [100.0, 101.0], "quantiles": "absent"}
+  },
+  "derivation_notes": [
+    "total: exponent class 16 -> p = 3; digits 1,0,8,0,4,5,5 -> 1080.455; decimals 2, round half up -> 1080.46; a compute field reports its declared type 'compute'.",
+    "delta: sign negative, exponent class 12 -> p = -1; digits 2,5 -> 25 -> 0.25 -> -0.25.",
+    "term: exponent class 14 -> p = 1; digits 2,9,6 -> 296 -> 29.6; integer true -> rounds to 30; unit echoed as 'days'.",
+    "start: year slots 12-15 digits 2,0,2,8 -> 2028; months+1 -> February; day slots 16,17 digits 2,9 -> 29 (2028 is a leap year); hour slots 18,19 -> 15; minute slots 20,21 -> 30; seconds unset -> 00; wire form YYYY-MM-DDTHH:MM:SS.",
+    "none: the NULL logit is high -> value null; a time field with no value carries the default guess '00:00:00'.",
+    "days: max_items 2 -> three item queries; item1 carries the leap-day row -> '2028-02-29'; item2 is null, and the list ends at the first item without a value -> value length 1 with complete true.",
+    "users: all mass in bin 100 of 256 with estimate_gate forced to -40 -> the value lies strictly between 100 and 101; the low gate yields no quantiles."
+  ],
+  "contract_sources": [
+    "llama.cpp PR #33729 tests/test-server-component.cpp",
+    "llama.cpp PR #33729 tools/server/server-extraction.cpp (format_answers: round half up, integer durations, list completion)",
+    "llama.cpp PR #33729 src/llama-ext.h (row layout)"
+  ]
+}

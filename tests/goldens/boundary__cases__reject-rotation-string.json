@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-rotation-string",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\nimages.0\n  rotation must be 0, 90, 180 or 270 clockwise degrees [type=invalid_image, input_value={'content_type': 'image/p...gg==', 'rotation': '90'}, input_type=dict]"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "invalid_image",
+  "error_message": "rotation must be 0, 90, 180 or 270 clockwise degrees"
+ },
+ "hashes": {
+  "request_file_sha256": "3d10616443eafbda88cd551b22c4676c55e66f013d4fb9ff1d1202f7e59bda21",
+  "expanded_request_sha256": "1cd432c276628ad8be140765cc332da1f16d7b94599296df68bb61824128591a"
+ }
+}

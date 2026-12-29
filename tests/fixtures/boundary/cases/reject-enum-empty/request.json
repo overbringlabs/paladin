@@ -1,0 +1,9 @@
+{
+  "state": "text",
+  "fields": {
+    "pick": {
+      "type": "enum",
+      "enum": []
+    }
+  }
+}

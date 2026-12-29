@@ -1,0 +1,28 @@
+{
+  "state": "Invoice 2026-1183 issued 2026-11-28 at 14:05. Amount due 404.60 EUR. Payments received: 200.00, 204.60.",
+  "fields": {
+    "amount": {
+      "type": "number",
+      "source_only": true,
+      "decimals": 2,
+      "instructions": "The amount due."
+    },
+    "issued": {
+      "type": "date",
+      "source_only": true,
+      "instructions": "The issue date."
+    },
+    "issued_time": {
+      "type": "time",
+      "source_only": true,
+      "instructions": "The printed time."
+    },
+    "payments": {
+      "type": "list",
+      "items": "number",
+      "source_only": true,
+      "max_items": 4,
+      "instructions": "Every payment received, in printed order."
+    }
+  }
+}

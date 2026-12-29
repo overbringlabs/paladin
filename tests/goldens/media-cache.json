@@ -1,0 +1,1990 @@
+{
+ "meta": {
+  "module": "clairic_runtime/media_cache.py",
+  "ref_sha256": "80b830c262c2dd654f9624a4354a6edeb5f5d04372b8882576269cf4b3a4e367",
+  "python": "3.10.13",
+  "pillow": "12.3.0",
+  "notes": "stdlib-only reference (no torch locally): the tensor walk (69-73) never fires, every recorded size is the retained-image width*height*3 formula - the port's documented domain. Source/Media are duck-type stubs mirroring the reference's getattr/attribute reads (including the attribute-absent ClairDocument shape). Bitmap identity is by name (the shared_ptr mapping); put with media.media None raises AttributeError in the reference (out of domain - header contract, never goldens). Salt/namespace are opaque uuid4().hex strings - format + uniqueness only."
+ },
+ "key": [
+  {
+   "name": "key-default",
+   "sources": [
+    {
+     "base64": "QUJDREVG",
+     "content_type": "image",
+     "rotation": 0,
+     "rotation_explicit": false
+    }
+   ],
+   "key": "f7c7e89bed0a1fb02cfa1813941d9f7bfb66ae90795bd98229c81863ff282f63"
+  },
+  {
+   "name": "key-explicit-rotation-90",
+   "sources": [
+    {
+     "base64": "QUJDREVG",
+     "content_type": "image",
+     "rotation": 90,
+     "rotation_explicit": true
+    }
+   ],
+   "key": "8a934995ebe05a4821600c0e8b78231f983ed1d13b2f703bdb7b2aa0ec2d72e6"
+  },
+  {
+   "name": "key-implicit-rotation-90",
+   "sources": [
+    {
+     "base64": "QUJDREVG",
+     "content_type": "image",
+     "rotation": 90,
+     "rotation_explicit": false
+    }
+   ],
+   "key": "4f88b760566531031fcd366703b621ccc07c323e6928dead9744c3faf0bc0b61"
+  },
+  {
+   "name": "key-rotation-zero-explicit",
+   "sources": [
+    {
+     "base64": "QUJDREVG",
+     "content_type": "image",
+     "rotation": 0,
+     "rotation_explicit": true
+    }
+   ],
+   "key": "443c81d98bf091e192c45b7a1830f9e26f5ff36bfe4cf487cb6721134951b9cc"
+  },
+  {
+   "name": "key-document-like",
+   "sources": [
+    {
+     "base64": "JVBERi0",
+     "content_type": "application/pdf",
+     "rotation": 0,
+     "rotation_explicit": false
+    }
+   ],
+   "key": "195fabb1c0dee03da2327cad89bca858782fb4b0ce9a92c4114585453730877e"
+  },
+  {
+   "name": "key-empty-union",
+   "sources": [],
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "key-multi-order",
+   "sources": [
+    {
+     "base64": "QUJD",
+     "content_type": "image",
+     "rotation": 0,
+     "rotation_explicit": false
+    },
+    {
+     "base64": "RVVGRw",
+     "content_type": "application/pdf",
+     "rotation": 0,
+     "rotation_explicit": false
+    },
+    {
+     "base64": "SElJ",
+     "content_type": "image",
+     "rotation": 270,
+     "rotation_explicit": true
+    }
+   ],
+   "key": "775ccbd5129f9062775c96f09b344b9941c7ebf4f16f9992e597b4762033ddf7"
+  },
+  {
+   "name": "key-multi-reversed",
+   "sources": [
+    {
+     "base64": "SElJ",
+     "content_type": "image",
+     "rotation": 270,
+     "rotation_explicit": true
+    },
+    {
+     "base64": "RVVGRw",
+     "content_type": "application/pdf",
+     "rotation": 0,
+     "rotation_explicit": false
+    },
+    {
+     "base64": "QUJD",
+     "content_type": "image",
+     "rotation": 0,
+     "rotation_explicit": false
+    }
+   ],
+   "key": "8c8996659376afc13145a89c50c8648ff1f0f07806cf3ff965efd4d68fb33a74"
+  },
+  {
+   "name": "key-long-base64",
+   "sources": [
+    {
+     "base64": "QUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVGQUJDREVG",
+     "content_type": "image",
+     "rotation": 0,
+     "rotation_explicit": false
+    }
+   ],
+   "key": "97556aba5f0c3740d509d9362a486e7e71f5f2a24950eb1c155ba55bfe5f12c3"
+  },
+  {
+   "name": "key-unicode-content-type",
+   "sources": [
+    {
+     "base64": "QUJD",
+     "content_type": "image/\u65e5\u672c\u8a9e",
+     "rotation": 0,
+     "rotation_explicit": false
+    }
+   ],
+   "key": "969083d7a098eb997a7557d27edf4b147582140df44435cafd746718e26a64e0"
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "lru-order",
+   "max_bytes": 134217728,
+   "max_entries": 2,
+   "bitmaps": {
+    "a": [
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5
+    ],
+    "c": [
+     1,
+     1
+    ]
+   },
+   "ops": [
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 18,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k2",
+     "images": [
+      "b"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 60,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1",
+       "k2"
+      ],
+      "cache_size": 78,
+      "returned_images": [
+       "b"
+      ],
+      "returned_source_images": [
+       "b"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "get",
+     "key": "k1",
+     "expect": {
+      "hit": true,
+      "entries": [
+       "k2",
+       "k1"
+      ],
+      "cache_size": 78,
+      "returned_images": [
+       "a"
+      ]
+     }
+    },
+    {
+     "op": "find",
+     "key": "k1",
+     "expect": {
+      "hit": true,
+      "entries": [
+       "k2",
+       "k1"
+      ],
+      "cache_size": 78
+     }
+    },
+    {
+     "op": "get",
+     "key": "k2",
+     "expect": {
+      "hit": true,
+      "entries": [
+       "k1",
+       "k2"
+      ],
+      "cache_size": 78,
+      "returned_images": [
+       "b"
+      ]
+     }
+    },
+    {
+     "op": "put",
+     "key": "k3",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k2",
+       "k3"
+      ],
+      "cache_size": 78,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k3",
+       "k1"
+      ],
+      "cache_size": 36,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "get",
+     "key": "k2",
+     "expect": {
+      "hit": false,
+      "entries": [
+       "k3",
+       "k1"
+      ],
+      "cache_size": 36,
+      "returned_images": null
+     }
+    },
+    {
+     "op": "clear",
+     "expect": {
+      "entries": [],
+      "cache_size": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "dup-key",
+   "max_bytes": 134217728,
+   "max_entries": 8,
+   "bitmaps": {
+    "a": [
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5
+    ],
+    "c": [
+     1,
+     1
+    ]
+   },
+   "ops": [
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 18,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [
+      "b"
+     ],
+     "source_images": [
+      "a",
+      "b"
+     ],
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 78,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 78,
+      "returned_images": [
+       "b"
+      ],
+      "returned_source_images": [
+       "a",
+       "b"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "get",
+     "key": "k1",
+     "expect": {
+      "hit": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 78,
+      "returned_images": [
+       "b"
+      ]
+     }
+    },
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 18,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "dedup-shared",
+   "max_bytes": 134217728,
+   "max_entries": 8,
+   "bitmaps": {
+    "a": [
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5
+    ],
+    "c": [
+     1,
+     1
+    ]
+   },
+   "ops": [
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [
+      "a",
+      "b"
+     ],
+     "source_images": [
+      "a",
+      "b"
+     ],
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 78,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 78,
+      "returned_images": [
+       "a",
+       "b"
+      ],
+      "returned_source_images": [
+       "a",
+       "b"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k2",
+     "images": [
+      "a",
+      "b"
+     ],
+     "source_images": [
+      "a",
+      "c"
+     ],
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 81,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1",
+       "k2"
+      ],
+      "cache_size": 159,
+      "returned_images": [
+       "a",
+       "b"
+      ],
+      "returned_source_images": [
+       "a",
+       "c"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k3",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1",
+       "k2",
+       "k3"
+      ],
+      "cache_size": 177,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k4",
+     "images": [],
+     "source_images": [],
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 0,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1",
+       "k2",
+       "k3",
+       "k4"
+      ],
+      "cache_size": 177,
+      "returned_images": [],
+      "returned_source_images": [],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "cap-bytes",
+   "max_bytes": 40,
+   "max_entries": 8,
+   "bitmaps": {
+    "a": [
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5
+    ],
+    "c": [
+     1,
+     1
+    ]
+   },
+   "ops": [
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 18,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k2",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1",
+       "k2"
+      ],
+      "cache_size": 36,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k3",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k2",
+       "k3"
+      ],
+      "cache_size": 36,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k4",
+     "images": [
+      "b"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 60,
+      "salt_hex32": true,
+      "cached": false,
+      "entries": [
+       "k2",
+       "k3"
+      ],
+      "cache_size": 36,
+      "returned_images": [
+       "b"
+      ],
+      "returned_source_images": [
+       "b"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "cap-strict-eq",
+   "max_bytes": 36,
+   "max_entries": 8,
+   "bitmaps": {
+    "a": [
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5
+    ],
+    "c": [
+     1,
+     1
+    ]
+   },
+   "ops": [
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 18,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k2",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1",
+       "k2"
+      ],
+      "cache_size": 36,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k3",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k2",
+       "k3"
+      ],
+      "cache_size": 36,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "zero-cap",
+   "max_bytes": 0,
+   "max_entries": 8,
+   "bitmaps": {
+    "a": [
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5
+    ],
+    "c": [
+     1,
+     1
+    ]
+   },
+   "ops": [
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 0,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 0,
+      "returned_images": [],
+      "returned_source_images": [],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k2",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": false,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 0,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "replace-on",
+   "max_bytes": 134217728,
+   "max_entries": 8,
+   "bitmaps": {
+    "a": [
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5
+    ],
+    "c": [
+     1,
+     1
+    ]
+   },
+   "ops": [
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 18,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "replace-gates",
+   "max_bytes": 134217728,
+   "max_entries": 8,
+   "bitmaps": {
+    "a": [
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5
+    ],
+    "c": [
+     1,
+     1
+    ]
+   },
+   "ops": [
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {},
+      "expansion": 0
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 18,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {},
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 0,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {}
+     }
+    },
+    {
+     "op": "put",
+     "key": "k2",
+     "images": [
+      "b"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "P1"
+      },
+      {
+       "pixel_values": "P2"
+      }
+     ],
+     "expect": {
+      "size": 60,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1",
+       "k2"
+      ],
+      "cache_size": 78,
+      "returned_images": [
+       "b"
+      ],
+      "returned_source_images": [
+       "b"
+      ],
+      "returned_media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "P1"
+       },
+       {
+        "pixel_values": "P2"
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k3",
+     "images": [
+      "c"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "other": 7
+      },
+      "expansion": 0
+     },
+     "payload": [
+      {
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 3,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1",
+       "k2",
+       "k3"
+      ],
+      "cache_size": 81,
+      "returned_images": [
+       "c"
+      ],
+      "returned_source_images": [
+       "c"
+      ],
+      "returned_media": {
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 0,
+      "returned_payload": [
+       {
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k4",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "OLD"
+      },
+      "expansion": 0
+     },
+     "payload": [
+      {
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1",
+       "k2",
+       "k3",
+       "k4"
+      ],
+      "cache_size": 99,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "OLD"
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 0,
+      "returned_payload": [
+       {
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "OLD"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "clear-reset",
+   "max_bytes": 134217728,
+   "max_entries": 8,
+   "bitmaps": {
+    "a": [
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5
+    ],
+    "c": [
+     1,
+     1
+    ]
+   },
+   "ops": [
+    {
+     "op": "put",
+     "key": "k1",
+     "images": [
+      "a"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 18,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1"
+      ],
+      "cache_size": 18,
+      "returned_images": [
+       "a"
+      ],
+      "returned_source_images": [
+       "a"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "put",
+     "key": "k2",
+     "images": [
+      "b"
+     ],
+     "source_images": null,
+     "media_input": {
+      "ids": [
+       1
+      ],
+      "media": {
+       "pixel_values": "PV",
+       "other": 7
+      },
+      "expansion": 2
+     },
+     "payload": [
+      {
+       "pixel_values": "PV2",
+       "extra": 9
+      }
+     ],
+     "expect": {
+      "size": 60,
+      "salt_hex32": true,
+      "cached": true,
+      "entries": [
+       "k1",
+       "k2"
+      ],
+      "cache_size": 78,
+      "returned_images": [
+       "b"
+      ],
+      "returned_source_images": [
+       "b"
+      ],
+      "returned_media": {
+       "pixel_values": "PV2",
+       "other": 7
+      },
+      "returned_ids": [
+       1
+      ],
+      "returned_expansion": 2,
+      "returned_payload": [
+       {
+        "pixel_values": "PV2",
+        "extra": 9
+       }
+      ],
+      "input_media_after": {
+       "pixel_values": "PV",
+       "other": 7
+      }
+     }
+    },
+    {
+     "op": "clear",
+     "expect": {
+      "entries": [],
+      "cache_size": 0
+     }
+    },
+    {
+     "op": "get",
+     "key": "k1",
+     "expect": {
+      "hit": false,
+      "entries": [],
+      "cache_size": 0,
+      "returned_images": null
+     }
+    }
+   ]
+  }
+ ],
+ "format": {
+  "hex32_pattern": "^[0-9a-f]{32}$",
+  "namespace_instances": 3,
+  "namespace_all_hex32": true,
+  "namespace_unique": true,
+  "salt_entries": 20,
+  "salt_all_hex32": true,
+  "salt_unique": true
+ }
+}

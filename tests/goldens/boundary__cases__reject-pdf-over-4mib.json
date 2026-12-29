@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-pdf-over-4mib",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\ndocuments.0\n  Value error, document must be a PDF within the decoded byte limit [type=value_error, input_value={'content_type': 'applica...o0NTAwNDI2CiUlRU9GCg=='}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+   }
+  ]
+ },
+ "wall_seconds": 0.05,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "validation_error",
+  "error_message": "document must be a PDF within the decoded byte limit"
+ },
+ "hashes": {
+  "request_file_sha256": "fe4f00e8e83bca95b0ce499619fc4cd85565fab3d0fb448a86179fba1bd5e82c",
+  "expanded_request_sha256": "5611ce49b22c6a4ec1f9eb6a63ea249d4a577128c91bb04437c3c13a7c51b7f1"
+ }
+}

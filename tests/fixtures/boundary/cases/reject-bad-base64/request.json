@@ -1,0 +1,14 @@
+{
+  "state": "text",
+  "images": [
+    {
+      "content_type": "image/png",
+      "base64": "not!!base64"
+    }
+  ],
+  "fields": {
+    "when": {
+      "type": "date"
+    }
+  }
+}

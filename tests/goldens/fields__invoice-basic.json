@@ -1,0 +1,198 @@
+{
+ "fixture": "fields/invoice-basic",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "vendor": {
+    "type": "text",
+    "value": "Northwind Supply",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "\"Northwind Supply\"",
+    "span": [
+     13,
+     29
+    ],
+    "grounding_method": "literal_source",
+    "span_method": "unique_literal_match",
+    "p_null": 3.7265536610316345e-06,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.999058986561552,
+    "log_probability": -0.0009414564695475747,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "invoice_number": {
+    "type": "text",
+    "value": "NW-2026-0917",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 14,
+    "raw": "\"NW-2026-0917\"",
+    "span": [
+     119,
+     131
+    ],
+    "grounding_method": "literal_source",
+    "span_method": "unique_literal_match",
+    "p_null": 9.239467852882467e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.8651486429870549,
+    "log_probability": -0.14485394520980321,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "issued": {
+    "type": "date",
+    "p_null": 0.00647449865937233,
+    "guess": "2026-09-02",
+    "confidence": 0.9496089805201382,
+    "value": "2026-09-02"
+   },
+   "due": {
+    "type": "date",
+    "p_null": 0.00581575371325016,
+    "guess": "2026-10-02",
+    "confidence": 0.9554329243017294,
+    "value": "2026-10-02"
+   },
+   "subtotal": {
+    "type": "number",
+    "value": 340.0,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 4,
+    "raw": "340",
+    "span": [
+     281,
+     287
+    ],
+    "p_null": 0.00020342471411898496,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9963601348384703,
+    "log_probability": -0.003646505589131266,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "total": {
+    "type": "number",
+    "value": 404.6,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "404.6",
+    "span": [
+     322,
+     328
+    ],
+    "p_null": 0.0002611798360020028,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9968204487438866,
+    "log_probability": -0.003184616769431159,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "terms": {
+    "type": "enum",
+    "value": "net 30",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "\"net 30\"",
+    "span": [
+     140,
+     146
+    ],
+    "p_null": 1.0929528610355039e-10,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9399070507988893,
+    "log_probability": -0.06197429073608873,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "items": {
+    "type": "list",
+    "value": [
+     "Wireless keyboard",
+     "USB-C hub",
+     "Laptop stand"
+    ],
+    "confidences": [
+     0.9921462085647785,
+     0.9980380688544158,
+     0.9943524177155603
+    ],
+    "confidence": 0.9845936018335653,
+    "valid": true,
+    "complete": true,
+    "p_null": 3.2779883237657787e-06,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     3.2779883237657787e-06,
+     0.00033533276467562873,
+     4.784113539858256e-06
+    ],
+    "log_probability": -0.015526309918470815,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     [
+      157,
+      174
+     ],
+     [
+      202,
+      211
+     ],
+     [
+      239,
+      251
+     ]
+    ]
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 187,
+   "image_tokens": 0,
+   "schema_tokens": 1684,
+   "input_tokens": 3928,
+   "output_tokens": 59,
+   "passes": 14
+  }
+ },
+ "error": null,
+ "wall_seconds": 4.02,
+ "usage": {
+  "state_tokens": 187,
+  "image_tokens": 0,
+  "schema_tokens": 1684,
+  "input_tokens": 3928,
+  "output_tokens": 59,
+  "passes": 14
+ },
+ "shim": {
+  "native": 0,
+  "fallback": 3720,
+  "fallback_shapes": {
+   "(4096, 8192)": 480,
+   "(4096, 4096)": 840,
+   "(4096, 32)": 720,
+   "(4096, 12288)": 960,
+   "(12288, 4096)": 480,
+   "(4096, 1024)": 240
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "293c37c879d02cd11fdfca851f133acd58af5666839d50682e209f9f693bbf81",
+  "expanded_request_sha256": "748a7110845d88ea22398c3e3b8f2eff888213bc667f7963e18bf8c7021edf76"
+ }
+}

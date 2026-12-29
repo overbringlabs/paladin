@@ -1,0 +1,118 @@
+{
+  "fixture": "seed-pr33729/case-invalid",
+  "source": "llama.cpp PR #33729 tests/test-server-component.cpp, test_extraction_request invalid list",
+  "expect_each": "reject",
+  "bodies": [
+    {
+      "id": 1,
+      "body": "{\"state\": \"text\", \"fields\": {}}",
+      "reason": "fields must declare at least one field",
+      "sources": ["api.py check_content (empty_fields)", "PR #33729 server-extraction.cpp"]
+    },
+    {
+      "id": 2,
+      "body": "{\"state\": \" \", \"fields\": {\"a\": {\"type\": \"date\"}}}",
+      "reason": "state must be non-empty when no images are sent",
+      "sources": ["api.py check_content (empty_state)"]
+    },
+    {
+      "id": 3,
+      "body": "{\"state\": \"text\", \"fields\": {\"a\": {\"type\": \"text\"}}}",
+      "reason": "PR #33729 is the text-only head-read port: generative types are rejected",
+      "pr_note": "invalid under the PR; the reference runtime answers text by generation and paladin G3 must accept it. Kept verbatim as a PR-era case.",
+      "sources": ["PR #33729 server-extraction.cpp ('the type ... is not supported')", "README.md (field specifications support text ...)"]
+    },
+    {
+      "id": 4,
+      "body": "{\"state\": \"text\", \"fields\": {\"1a\": {\"type\": \"date\"}}}",
+      "reason": "field names must match FIELD_NAME: ^[A-Za-z_][A-Za-z0-9_.\\-]{0,63}$ (first char a letter or underscore)",
+      "sources": ["clair_schema.py FIELD_NAME"]
+    },
+    {
+      "id": 5,
+      "body": "{\"state\": \"text\", \"fields\": {\"a\": {\"type\": \"date\", \"unit\": \"days\"}}}",
+      "reason": "date specs take no unit: unknown option",
+      "sources": ["contracts.py OPTIONS['date'] = {null_threshold, source_only} + COMMON"]
+    },
+    {
+      "id": 6,
+      "body": "{\"state\": \"text\", \"fields\": {\"a\": {\"type\": \"compute\", \"decimals\": 7}}}",
+      "reason": "decimals must be an integer from 0 to MAX_DECIMALS (6)",
+      "sources": ["clair_schema.py MAX_DECIMALS", "PR #33729 EXTRACT_MAX_DECIMALS"]
+    },
+    {
+      "id": 7,
+      "body": "{\"state\": \"text\", \"fields\": {\"a\": {\"type\": \"duration\", \"unit\": \"eons\"}}}",
+      "reason": "duration unit must be one of seconds, minutes, hours, days, weeks, months, years",
+      "sources": ["clair_schema.py DURATION_UNITS", "PR #33729 EXTRACT_DURATION_UNITS"]
+    },
+    {
+      "id": 8,
+      "body": "{\"state\": \"text\", \"fields\": {\"a\": {\"type\": \"estimate\", \"min\": 2, \"max\": 1}}}",
+      "reason": "estimate needs finite min < max",
+      "sources": ["clair_schema.py validate_number_range"]
+    },
+    {
+      "id": 9,
+      "body": "{\"state\": \"text\", \"fields\": {\"a\": {\"type\": \"estimate\", \"min\": 0, \"max\": 1, \"scale\": \"log\"}}}",
+      "reason": "scale 'log' needs min > 0",
+      "sources": ["clair_schema.py validate_number_range"]
+    },
+    {
+      "id": 10,
+      "body": "{\"state\": \"text\", \"fields\": {\"a\": {\"type\": \"estimate\", \"min\": \"2026-01-01\", \"max\": \"2026-02-30\"}}}",
+      "reason": "string bounds make a date estimate; 2026-02-30 is not a real ISO date",
+      "sources": ["clair_schema.py is_date_estimate, validate_date_range"]
+    },
+    {
+      "id": 11,
+      "body": "{\"state\": \"text\", \"fields\": {\"a\": {\"type\": \"forecast\", \"min\": 0, \"max\": 1, \"horizon\": 65}}}",
+      "reason": "horizon must be an integer from 1 to MAX_FORECAST_HORIZON (64)",
+      "sources": ["clair_schema.py MAX_FORECAST_HORIZON", "PR #33729 EXTRACT_MAX_HORIZON"]
+    },
+    {
+      "id": 12,
+      "body": "{\"state\": \"text\", \"fields\": {\"a\": {\"type\": \"list\", \"items\": \"date\", \"max_items\": 33}}}",
+      "reason": "max_items must be an integer from 0 to MAX_LIST_ITEMS (32)",
+      "sources": ["clair_schema.py MAX_LIST_ITEMS", "PR #33729 EXTRACT_N_LIST_ITEM"]
+    },
+    {
+      "id": 13,
+      "body": "{\"state\": \"text\", \"fields\": {\"a\": {\"type\": \"list\", \"items\": \"text\"}}}",
+      "reason": "PR #33729 supports only lists of dates in the head port",
+      "pr_note": "invalid under the PR; the reference LIST_ITEM_TYPES includes text and number (README example uses a text list), answered by generation. Kept verbatim as a PR-era case.",
+      "sources": ["PR #33729 server-extraction.cpp ('only lists of dates are supported')", "clair_schema.py LIST_ITEM_TYPES"]
+    },
+    {
+      "id": 14,
+      "body": "{\"state\": \"text\", \"fields\": {\"a.item1\": {\"type\": \"date\"}, \"a\": {\"type\": \"list\", \"items\": \"date\"}}}",
+      "reason": "the generated list item name a.item1 collides with a declared field",
+      "sources": ["backend.py expand_request ('Generated list field conflicts with')", "PR #33729 ('the name is used twice')"]
+    },
+    {
+      "id": 15,
+      "body": "{\"state\": \"text\", \"fields\": {\"a.1\": {\"type\": \"date\"}, \"a\": {\"type\": \"forecast\", \"min\": 0, \"max\": 1, \"horizon\": 1}}}",
+      "reason": "forecast step a.1 collides with a declared field",
+      "sources": ["clair_schema.py expand_forecasts ('forecast ... step ... collides with another field')"]
+    },
+    {
+      "id": 16,
+      "body": "{\"state\": \"text\", \"images\": [\"x\"], \"fields\": {\"a\": {\"type\": \"date\"}}}",
+      "reason": "PR #33729 rejects images outright (text-only port)",
+      "pr_note": "under the reference and paladin G5 the body is rejected a second way: 'x' is neither an embedded data URI nor a {content_type, base64} object. Kept verbatim as a PR-era case.",
+      "sources": ["PR #33729 server-extraction.cpp ('images are not supported')", "embedded.py normalize_embedded_image"]
+    },
+    {
+      "id": 17,
+      "body": "{\"state\": \"text\", \"reference_date\": \"yesterday\", \"fields\": {\"a\": {\"type\": \"date\"}}}",
+      "reason": "reference_date must be an ISO date",
+      "sources": ["clair_schema.py validate_reference_date", "api.py PredictRequest"]
+    },
+    {
+      "id": 18,
+      "body": "{\"state\": \"text\", \"stream\": true, \"fields\": {\"a\": {\"type\": \"date\"}}}",
+      "reason": "unknown top-level key: PredictRequest is extra=forbid",
+      "sources": ["api.py PredictRequest model_config", "PR #33729 ('unknown option')"]
+    }
+  ]
+}

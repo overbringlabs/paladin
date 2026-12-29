@@ -1,0 +1,53 @@
+{
+  "fixture": "seed-pr33729/case-answers",
+  "source": "llama.cpp PR #33729 tests/test-server-component.cpp, test_extraction_answers (extraction_row / extraction_digit helpers)",
+  "purpose": "Machine-readable form of the synthetic head rows the PR test feeds to format_answers. The harness can either replay these rows through paladin's format_answers path or skip the row replay and check the answer contract in expected.json.",
+  "row_size": 10804,
+  "layout": {
+    "null": 0,
+    "exponent": {"offset": 1, "size": 29, "meaning": "zero, then the powers of ten from -12 to 15"},
+    "bins": {"offset": 30, "size": 256, "meaning": "bins of the estimate range"},
+    "bin_offset": 286,
+    "overflow": {"offset": 542, "size": 2},
+    "estimate_gate": 544,
+    "estimate_spread": {"offset": 545, "size": 5},
+    "digits": {"offset": 550, "slots": 24, "per_slot": 10, "meaning": "12 number slots, 4 year, 2 each day/hour/minute/second"},
+    "months": {"offset": 790, "size": 12},
+    "signs": {"offset": 802, "size": 2, "meaning": "positive, negative"},
+    "groups": {"offset": 804, "size": 10}
+  },
+  "encoding": {
+    "default_logit": 0.0,
+    "null_logit": -20.0,
+    "high_logit": 20.0,
+    "rules": {
+      "row": "LLAMA_EXTRACT_ROW_SIZE vector of 0.0; entries in 'high' set to 20.0; row[null] set to -20.0 unless overridden",
+      "digit(slot, d)": "550 + 10*slot + d",
+      "signs+s": "802 + s (s=0 positive, s=1 negative)",
+      "exponent+p+13": "1 + p + 13 (the exponent class of 10^p is p + 13)",
+      "months+m": "790 + m (m=0 is January)"
+    }
+  },
+  "rows_in_query_order": [
+    {"query": "total", "high": ["signs+0", "exponent+16", "digit(0,1)", "digit(1,0)", "digit(2,8)", "digit(3,0)", "digit(4,4)", "digit(5,5)", "digit(6,5)"]},
+    {"query": "delta", "high": ["signs+1", "exponent+12", "digit(0,2)", "digit(1,5)"]},
+    {"query": "term", "high": ["signs+0", "exponent+14", "digit(0,2)", "digit(1,9)", "digit(2,6)"]},
+    {
+      "query": "start",
+      "high": ["digit(12,2)", "digit(13,0)", "digit(14,2)", "digit(15,8)", "months+1", "digit(16,2)", "digit(17,9)", "digit(18,1)", "digit(19,5)", "digit(20,3)", "digit(21,0)"]
+    },
+    {"query": "none", "high": ["null"]},
+    {"query": "users", "high": ["bins+100"], "overrides": {"estimate_gate": -40.0}},
+    {
+      "query": "days.item1",
+      "high": ["digit(12,2)", "digit(13,0)", "digit(14,2)", "digit(15,8)", "months+1", "digit(16,2)", "digit(17,9)"]
+    },
+    {"query": "days.item2", "high": ["null"]},
+    {"query": "days.item3", "high": ["null"]}
+  ],
+  "query_order_note": "fields in declaration order (total, delta, term, start, none, users; the days list itself takes no row), then the list items days.item1..item3 (max_items 2 -> 3 item queries).",
+  "contract_sources": [
+    "llama.cpp PR #33729 src/llama-ext.h (enum llama_extract_row)",
+    "llama.cpp PR #33729 tests/test-server-component.cpp"
+  ]
+}

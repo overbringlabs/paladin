@@ -1,0 +1,152 @@
+{
+ "fixture": "receipts/case-07-payments",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "merchant": {
+    "type": "text",
+    "value": "Wheelwright Cycles",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 7,
+    "raw": "\"Wheelwright Cycles\"",
+    "span": null,
+    "p_null": 6.255174177365888e-10,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9947995572078012,
+    "log_probability": -0.005214012159740378,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "date": {
+    "type": "date",
+    "p_null": 0.0034466313663870096,
+    "guess": "2026-12-04",
+    "confidence": 0.9665932660866053,
+    "value": "2026-12-04"
+   },
+   "total": {
+    "type": "number",
+    "value": 50.0,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 3,
+    "raw": "50",
+    "span": null,
+    "p_null": 3.161671743656847e-06,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9890026124545431,
+    "log_probability": -0.011058305851747718,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "payments": {
+    "type": "list",
+    "value": [
+     40,
+     10
+    ],
+    "confidences": [
+     0.959909985096691,
+     0.9214897158358647
+    ],
+    "confidence": 0.8843872463756965,
+    "valid": true,
+    "complete": true,
+    "p_null": 1.3804466217502787e-05,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     1.3804466217502787e-05,
+     1.2067132620230601e-06
+    ],
+    "log_probability": -0.1228602507544565,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     null,
+     null
+    ]
+   },
+   "change": {
+    "type": "number",
+    "value": 0.0,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 2,
+    "raw": "0",
+    "span": null,
+    "p_null": 1.6373771305908126e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9964054540717528,
+    "log_probability": -0.003601021831741491,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "items": {
+    "type": "list",
+    "value": [
+     "Service call, basic",
+     "Brake pads, pair"
+    ],
+    "confidences": [
+     0.9995690687809988,
+     0.9990840219461307
+    ],
+    "confidence": 0.9986534854506689,
+    "valid": true,
+    "complete": true,
+    "p_null": 9.422266114201782e-07,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     9.422266114201782e-07,
+     2.081369829267249e-08
+    ],
+    "log_probability": -0.001347421914658753,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     null,
+     null
+    ]
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 6,
+   "image_tokens": 408,
+   "schema_tokens": 7621,
+   "input_tokens": 25009,
+   "output_tokens": 111,
+   "passes": 8
+  }
+ },
+ "error": null,
+ "wall_seconds": 17.82,
+ "usage": {
+  "state_tokens": 6,
+  "image_tokens": 408,
+  "schema_tokens": 7621,
+  "input_tokens": 25009,
+  "output_tokens": 111,
+  "passes": 8
+ },
+ "shim": {
+  "native": 440,
+  "fallback": 6696,
+  "fallback_shapes": {
+   "(4096, 8192)": 864,
+   "(4096, 4096)": 1512,
+   "(4096, 32)": 1296,
+   "(4096, 12288)": 1728,
+   "(12288, 4096)": 864,
+   "(4096, 1024)": 432
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "bcd4d847480ce6099a26a6216b654d3bfc9d1cbcb4d2f49dee07f0812990d74a",
+  "expanded_request_sha256": "61ec3f2a72731efb781e8c3211e9fc679301a2d955f0fc9e6ec4b1ff41c3db52"
+ }
+}

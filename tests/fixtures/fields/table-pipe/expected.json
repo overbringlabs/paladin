@@ -1,0 +1,49 @@
+{
+  "fixture": "fields/table-pipe",
+  "doc_style": "table-pipe",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "counted": "2026-12-10",
+    "rows": [
+      {
+        "sku": "A-101",
+        "name": "steel bolt m8",
+        "qty": 1200,
+        "unit_price": 0.35,
+        "amount": 420.0
+      },
+      {
+        "sku": "A-102",
+        "name": "steel nut m8",
+        "qty": 2400,
+        "unit_price": 0.22,
+        "amount": 528.0
+      },
+      {
+        "sku": "B-201",
+        "name": "copper pipe 1m",
+        "qty": 85,
+        "unit_price": 14.9,
+        "amount": 1266.5
+      },
+      {
+        "sku": "B-202",
+        "name": "pvc elbow",
+        "qty": 310,
+        "unit_price": 1.15,
+        "amount": 356.5
+      }
+    ],
+    "total": 2571.0
+  },
+  "basis": "Pipe-delimited table in the state; row values verbatim; 420.00+528.00+1266.50+356.50 = 2571.00.",
+  "contract_sources": [
+    "clairic_runtime/contracts.py",
+    "clairic_runtime/table_rows.py",
+    "clairic_runtime/row_omission.py"
+  ],
+  "note": "Table-shaped text state: targets the table_rows / row_omission heuristics."
+}

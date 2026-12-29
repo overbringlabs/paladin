@@ -1,0 +1,3986 @@
+{
+ "meta": {
+  "module": "clairic_runtime/pdf_number_focus.py",
+  "ref_sha256": "15640accec8e8b67c6b942aea6da47a09c795b7861b10c8993e0c12fd043b5b1",
+  "dependency_sha256": {
+   "grounding.py": "4c12758b8ca39b658f322b05689d0f7f57664aab120d9576661aa3ac00f3b24a",
+   "image_focus.py": "d62c8aa2373b581ff645edfc2939aaa8bc974dfcd3491221f671030b4cacc168"
+  },
+  "python": "3.10.13",
+  "pillow": "12.3.0",
+  "notes": "prepare replayed with the deterministic stub (contract in the generator docstring; EXTENDED with typed/eos + violation flags for the two ValueError paths and the set mismatch). Fixtures are lossless RGB PNGs - the battery decodes them to bitmaps whose pixels equal the PIL arrays (focus transform + view descriptors agree across languages). Error shape: reference_error=<python class> + expected_error_port=<PORT_ERROR_MAP token> + expected_error_message (ValueError only; messages compare exactly, cross-language texts are provenance). Non-str instructions reaching state_only raise in the reference (TypeError) - grounding pins throw-parity at its layer; the corpus keeps instructions in-domain (the contract layer owns instructions typing upstream)."
+ },
+ "page_scope": [
+  {
+   "name": "page-scope/00",
+   "value": "page 1",
+   "expected": true
+  },
+  {
+   "name": "page-scope/01",
+   "value": "PAGE 2 TOTAL",
+   "expected": true
+  },
+  {
+   "name": "page-scope/02",
+   "value": "page 3",
+   "expected": true
+  },
+  {
+   "name": "page-scope/03",
+   "value": "page 4",
+   "expected": true
+  },
+  {
+   "name": "page-scope/04",
+   "value": "page one",
+   "expected": true
+  },
+  {
+   "name": "page-scope/05",
+   "value": "page four",
+   "expected": true
+  },
+  {
+   "name": "page-scope/06",
+   "value": "the total on page 3 is X",
+   "expected": true
+  },
+  {
+   "name": "page-scope/07",
+   "value": "page  2",
+   "expected": true
+  },
+  {
+   "name": "page-scope/08",
+   "value": "Page 1.",
+   "expected": true
+  },
+  {
+   "name": "page-scope/09",
+   "value": "first page",
+   "expected": true
+  },
+  {
+   "name": "page-scope/10",
+   "value": "4TH page",
+   "expected": true
+  },
+  {
+   "name": "page-scope/11",
+   "value": "1st page",
+   "expected": true
+  },
+  {
+   "name": "page-scope/12",
+   "value": "second page",
+   "expected": true
+  },
+  {
+   "name": "page-scope/13",
+   "value": "third page",
+   "expected": true
+  },
+  {
+   "name": "page-scope/14",
+   "value": "fourth page",
+   "expected": true
+  },
+  {
+   "name": "page-scope/15",
+   "value": "2nd page",
+   "expected": true
+  },
+  {
+   "name": "page-scope/16",
+   "value": "3rd page",
+   "expected": true
+  },
+  {
+   "name": "page-scope/17",
+   "value": "page 5",
+   "expected": false
+  },
+  {
+   "name": "page-scope/18",
+   "value": "page 10",
+   "expected": false
+  },
+  {
+   "name": "page-scope/19",
+   "value": "page five",
+   "expected": false
+  },
+  {
+   "name": "page-scope/20",
+   "value": "page1",
+   "expected": false
+  },
+  {
+   "name": "page-scope/21",
+   "value": "fifth page",
+   "expected": false
+  },
+  {
+   "name": "page-scope/22",
+   "value": "cover",
+   "expected": false
+  },
+  {
+   "name": "page-scope/23",
+   "value": "",
+   "expected": false
+  },
+  {
+   "name": "page-scope/24",
+   "value": "pages 1",
+   "expected": false
+  },
+  {
+   "name": "page-scope/25",
+   "value": "page 12",
+   "expected": false
+  },
+  {
+   "name": "page-scope/26",
+   "value": "not page 2",
+   "expected": false
+  },
+  {
+   "name": "page-scope/27",
+   "value": "ignore the first page",
+   "expected": false
+  },
+  {
+   "name": "page-scope/28",
+   "value": "exclude page 3",
+   "expected": false
+  },
+  {
+   "name": "page-scope/29",
+   "value": "except page 1",
+   "expected": false
+  },
+  {
+   "name": "page-scope/30",
+   "value": "without page 4",
+   "expected": false
+  },
+  {
+   "name": "page-scope/31",
+   "value": "rather than page 2",
+   "expected": false
+  },
+  {
+   "name": "page-scope/32",
+   "value": "NOT PAGE 1",
+   "expected": false
+  },
+  {
+   "name": "page-scope/33",
+   "value": "do not touch page 1",
+   "expected": false
+  },
+  {
+   "name": "page-scope/34",
+   "value": "Ignoring page 1",
+   "expected": true
+  },
+  {
+   "name": "page-scope/35",
+   "value": "page 1 is fine, not blank",
+   "expected": true
+  },
+  {
+   "name": "page-scope/36",
+   "value": "page 2. do not touch page 1",
+   "expected": true
+  },
+  {
+   "name": "page-scope/37",
+   "value": "not; xyz page 1",
+   "expected": true
+  },
+  {
+   "name": "page-scope/38",
+   "value": "ignore this\npage 1",
+   "expected": false
+  },
+  {
+   "name": "page-scope/39",
+   "value": "page 1\nignore",
+   "expected": true
+  },
+  {
+   "name": "page-scope/40",
+   "value": 42,
+   "expected": false
+  },
+  {
+   "name": "page-scope/41",
+   "value": null,
+   "expected": false
+  },
+  {
+   "name": "page-scope/42",
+   "value": [],
+   "expected": false
+  },
+  {
+   "name": "page-scope/43",
+   "value": true,
+   "expected": false
+  },
+  {
+   "name": "page-scope/44",
+   "value": 3.5,
+   "expected": false
+  }
+ ],
+ "prepare": [
+  {
+   "name": "happy_single_page",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt",
+     "invoice_number": "stub-salt-1"
+    },
+    "_ar_prefix": [],
+    "_ar_group_prefixes": [],
+    "_ar_tasks": [
+     [
+      "invoice_number",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "invoice_number"
+      }
+     ]
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": [
+    {
+     "fields": {
+      "invoice_number": {
+       "type": "number",
+       "source_only": true,
+       "instructions": "total on page 1"
+      }
+     },
+     "physical_row_view": false,
+     "identifier_view": true,
+     "image_view_key": "pdf-source-only-scalars-v1",
+     "views": [
+      {
+       "width": 24,
+       "height": 18,
+       "sha256": "db5d7a5a62c5c64f54860f49d9e21b099597c46f8572d71115a6c3a51ece7493"
+      },
+      {
+       "width": 120,
+       "height": 90,
+       "sha256": "ba35a929bce2083f7f0c7d021b70c35d84e164de6f32de129de96be0e21bed8a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "happy_two_pages_one_transformed",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "TOTAL ON PAGE 3"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "TOTAL ON PAGE 3"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "TOTAL ON PAGE 3"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA3klEQVR4nO3QQREAIRDAsOP8e15UUB4kCjpdM/Nx3n874BVGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjG3FOA7GuDsVzAAAAAElFTkSuQmCC",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "TOTAL ON PAGE 3"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "TOTAL ON PAGE 3"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt",
+     "invoice_number": "stub-salt-1"
+    },
+    "_ar_prefix": [],
+    "_ar_group_prefixes": [],
+    "_ar_tasks": [
+     [
+      "invoice_number",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "invoice_number"
+      }
+     ]
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": [
+    {
+     "fields": {
+      "invoice_number": {
+       "type": "number",
+       "source_only": true,
+       "instructions": "TOTAL ON PAGE 3"
+      }
+     },
+     "physical_row_view": false,
+     "identifier_view": true,
+     "image_view_key": "pdf-source-only-scalars-v1",
+     "views": [
+      {
+       "width": 24,
+       "height": 18,
+       "sha256": "db5d7a5a62c5c64f54860f49d9e21b099597c46f8572d71115a6c3a51ece7493"
+      },
+      {
+       "width": 120,
+       "height": 90,
+       "sha256": "682a387ec62c4338e6ba238c81587700231b5c74329714310ddd41a72c10de09"
+      },
+      {
+       "width": 120,
+       "height": 90,
+       "sha256": "ba35a929bce2083f7f0c7d021b70c35d84e164de6f32de129de96be0e21bed8a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "happy_multi_selected_task_swap",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    },
+    "notes": {
+     "type": "text",
+     "instructions": "summary on page 1"
+    },
+    "total": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "cover figure"
+    },
+    "receipt_id": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "id on page 2"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     },
+     "notes": {
+      "type": "text",
+      "instructions": "summary on page 1"
+     },
+     "total": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "cover figure"
+     },
+     "receipt_id": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "id on page 2"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       },
+       "notes": {
+        "type": "text",
+        "instructions": "summary on page 1"
+       },
+       "total": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "cover figure"
+       },
+       "receipt_id": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "id on page 2"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     },
+     "notes": {
+      "c": "notes"
+     },
+     "total": {
+      "c": "total"
+     },
+     "receipt_id": {
+      "stub_constraint": "receipt_id"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ],
+    [
+     "notes",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "notes"
+     }
+    ],
+    [
+     "total",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "total"
+     }
+    ],
+    [
+     "receipt_id",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "receipt_id"
+     }
+    ],
+    [
+     "unrelated",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "unrelated"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA3klEQVR4nO3QQREAIRDAsOP8e15UUB4kCjpdM/Nx3n874BVGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjG3FOA7GuDsVzAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     },
+     "notes": {
+      "type": "text",
+      "instructions": "summary on page 1"
+     },
+     "total": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "cover figure"
+     },
+     "receipt_id": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "id on page 2"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       },
+       "notes": {
+        "type": "text",
+        "instructions": "summary on page 1"
+       },
+       "total": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "cover figure"
+       },
+       "receipt_id": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "id on page 2"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     },
+     "notes": {
+      "c": "notes"
+     },
+     "total": {
+      "c": "total"
+     },
+     "receipt_id": {
+      "stub_constraint": "receipt_id"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt",
+     "invoice_number": "stub-salt-1",
+     "receipt_id": "stub-salt-1"
+    },
+    "_ar_prefix": [],
+    "_ar_group_prefixes": [],
+    "_ar_tasks": [
+     [
+      "invoice_number",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "invoice_number"
+      }
+     ],
+     [
+      "notes",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "notes"
+      }
+     ],
+     [
+      "total",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "total"
+      }
+     ],
+     [
+      "receipt_id",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "receipt_id"
+      }
+     ],
+     [
+      "unrelated",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "unrelated"
+      }
+     ]
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ],
+    [
+     "notes",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "notes"
+     }
+    ],
+    [
+     "total",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "total"
+     }
+    ],
+    [
+     "receipt_id",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "receipt_id"
+     }
+    ],
+    [
+     "unrelated",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "unrelated"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": [
+    {
+     "fields": {
+      "invoice_number": {
+       "type": "number",
+       "source_only": true,
+       "instructions": "total on page 1"
+      },
+      "receipt_id": {
+       "type": "number",
+       "source_only": true,
+       "instructions": "id on page 2"
+      }
+     },
+     "physical_row_view": false,
+     "identifier_view": true,
+     "image_view_key": "pdf-source-only-scalars-v1",
+     "views": [
+      {
+       "width": 24,
+       "height": 18,
+       "sha256": "db5d7a5a62c5c64f54860f49d9e21b099597c46f8572d71115a6c3a51ece7493"
+      },
+      {
+       "width": 120,
+       "height": 90,
+       "sha256": "ba35a929bce2083f7f0c7d021b70c35d84e164de6f32de129de96be0e21bed8a"
+      },
+      {
+       "width": 120,
+       "height": 90,
+       "sha256": "682a387ec62c4338e6ba238c81587700231b5c74329714310ddd41a72c10de09"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "happy_knowledge_falsy_zero",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "knowledge": 0,
+     "instructions": "page 1 total"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "knowledge": 0,
+      "instructions": "page 1 total"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "knowledge": 0,
+        "instructions": "page 1 total"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "knowledge": 0,
+      "instructions": "page 1 total"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "knowledge": 0,
+        "instructions": "page 1 total"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt",
+     "invoice_number": "stub-salt-1"
+    },
+    "_ar_prefix": [],
+    "_ar_group_prefixes": [],
+    "_ar_tasks": [
+     [
+      "invoice_number",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "invoice_number"
+      }
+     ]
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": [
+    {
+     "fields": {
+      "invoice_number": {
+       "type": "number",
+       "source_only": true,
+       "knowledge": 0,
+       "instructions": "page 1 total"
+      }
+     },
+     "physical_row_view": false,
+     "identifier_view": true,
+     "image_view_key": "pdf-source-only-scalars-v1",
+     "views": [
+      {
+       "width": 24,
+       "height": 18,
+       "sha256": "db5d7a5a62c5c64f54860f49d9e21b099597c46f8572d71115a6c3a51ece7493"
+      },
+      {
+       "width": 120,
+       "height": 90,
+       "sha256": "ba35a929bce2083f7f0c7d021b70c35d84e164de6f32de129de96be0e21bed8a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "happy_duplicate_seed_tasks_both_replace",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "page 1 total"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "page 1 total"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "page 1 total"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ],
+    [
+     "invoice_number",
+     [
+      9
+     ],
+     {
+      "stub_payload": "dup"
+     }
+    ],
+    [
+     "invoice_number",
+     [
+      10
+     ],
+     {
+      "stub_payload": "dup2"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "page 1 total"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "page 1 total"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt",
+     "invoice_number": "stub-salt-1"
+    },
+    "_ar_prefix": [],
+    "_ar_group_prefixes": [],
+    "_ar_tasks": [
+     [
+      "invoice_number",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "invoice_number"
+      }
+     ],
+     [
+      "invoice_number",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "invoice_number"
+      }
+     ],
+     [
+      "invoice_number",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "invoice_number"
+      }
+     ]
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ],
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ],
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": [
+    {
+     "fields": {
+      "invoice_number": {
+       "type": "number",
+       "source_only": true,
+       "instructions": "page 1 total"
+      }
+     },
+     "physical_row_view": false,
+     "identifier_view": true,
+     "image_view_key": "pdf-source-only-scalars-v1",
+     "views": [
+      {
+       "width": 24,
+       "height": 18,
+       "sha256": "db5d7a5a62c5c64f54860f49d9e21b099597c46f8572d71115a6c3a51ece7493"
+      },
+      {
+       "width": 120,
+       "height": 90,
+       "sha256": "ba35a929bce2083f7f0c7d021b70c35d84e164de6f32de129de96be0e21bed8a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "passthrough_disabled",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": false,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "passthrough_no_documents",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": false,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "passthrough_no_selected",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "cover figure"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "cover figure"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "cover figure"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "cover figure"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "cover figure"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "passthrough_no_pages",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg=="
+   ],
+   "image_count": 2,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "passthrough_untransformed_pages",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA3klEQVR4nO3QQREAIRDAsOP8e15UUB4kCjpdM/Nx3n874BVGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjG3FOA7GuDsVzAAAAAElFTkSuQmCC",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA3klEQVR4nO3QQREAIRDAsOP8e15UUB4kCjpdM/Nx3n874BVGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjRkeMjhgdMTpidMToiNERoyNGR4yOGB0xOmJ0xOiI0RGjI0ZHjI4YHTE6YnTE6IjREaMjG3FOA7GuDsVzAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "gate_source_only_missing",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "gate_source_only_int_one",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": 1,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": 1,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": 1,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": 1,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": 1,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "gate_source_only_string",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": "true",
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": "true",
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": "true",
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": "true",
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": "true",
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "gate_source_only_false",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": false,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": false,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": false,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": false,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": false,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "gate_type_text",
+   "request_fields": {
+    "invoice_number": {
+     "type": "text",
+     "source_only": true,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "text",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "text",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "text",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "text",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "gate_type_missing",
+   "request_fields": {
+    "invoice_number": {
+     "source_only": true,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "gate_knowledge_truthy",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "knowledge": "gpt",
+     "instructions": "page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "knowledge": "gpt",
+      "instructions": "page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "knowledge": "gpt",
+        "instructions": "page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "knowledge": "gpt",
+      "instructions": "page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "knowledge": "gpt",
+        "instructions": "page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "gate_state_only",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total from state text only on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total from state text only on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total from state text only on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total from state text only on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total from state text only on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "gate_instructions_missing",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": []
+  },
+  {
+   "name": "gate_inactive_name",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    },
+    "absent_field": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "page 2 total"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     },
+     "absent_field": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "page 2 total"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       },
+       "absent_field": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "page 2 total"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     },
+     "absent_field": {
+      "c": "absent_field"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     },
+     "absent_field": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "page 2 total"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       },
+       "absent_field": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "page 2 total"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     },
+     "absent_field": {
+      "c": "absent_field"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt",
+     "invoice_number": "stub-salt-1"
+    },
+    "_ar_prefix": [],
+    "_ar_group_prefixes": [],
+    "_ar_tasks": [
+     [
+      "invoice_number",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "invoice_number"
+      }
+     ]
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": [
+    {
+     "fields": {
+      "invoice_number": {
+       "type": "number",
+       "source_only": true,
+       "instructions": "total on page 1"
+      }
+     },
+     "physical_row_view": false,
+     "identifier_view": true,
+     "image_view_key": "pdf-source-only-scalars-v1",
+     "views": [
+      {
+       "width": 24,
+       "height": 18,
+       "sha256": "db5d7a5a62c5c64f54860f49d9e21b099597c46f8572d71115a6c3a51ece7493"
+      },
+      {
+       "width": 120,
+       "height": 90,
+       "sha256": "ba35a929bce2083f7f0c7d021b70c35d84e164de6f32de129de96be0e21bed8a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "gate_nonobject_spec_inactive",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    },
+    "absent_field": "not-a-spec"
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     },
+     "absent_field": "not-a-spec"
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       },
+       "absent_field": "not-a-spec"
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     },
+     "absent_field": {
+      "c": "absent_field"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     },
+     "absent_field": "not-a-spec"
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       },
+       "absent_field": "not-a-spec"
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     },
+     "absent_field": {
+      "c": "absent_field"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt",
+     "invoice_number": "stub-salt-1"
+    },
+    "_ar_prefix": [],
+    "_ar_group_prefixes": [],
+    "_ar_tasks": [
+     [
+      "invoice_number",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "invoice_number"
+      }
+     ]
+    ]
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": [
+    {
+     "fields": {
+      "invoice_number": {
+       "type": "number",
+       "source_only": true,
+       "instructions": "total on page 1"
+      }
+     },
+     "physical_row_view": false,
+     "identifier_view": true,
+     "image_view_key": "pdf-source-only-scalars-v1",
+     "views": [
+      {
+       "width": 24,
+       "height": 18,
+       "sha256": "db5d7a5a62c5c64f54860f49d9e21b099597c46f8572d71115a6c3a51ece7493"
+      },
+      {
+       "width": 120,
+       "height": 90,
+       "sha256": "ba35a929bce2083f7f0c7d021b70c35d84e164de6f32de129de96be0e21bed8a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "raise_contract_typed",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": "typed",
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "reference_error": "ValueError",
+   "expected_error_port": "ValueError",
+   "expected_error_message": "A literal PDF number view must retain the scalar AR contract"
+  },
+  {
+   "name": "raise_contract_eos",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": "eos",
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "reference_error": "ValueError",
+   "expected_error_port": "ValueError",
+   "expected_error_message": "A literal PDF number view must retain the scalar AR contract"
+  },
+  {
+   "name": "raise_set_mismatch_dropped_task",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": "drop_task",
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "reference_error": "ValueError",
+   "expected_error_port": "ValueError",
+   "expected_error_message": "PDF number detail tasks differ from the selected public fields"
+  },
+  {
+   "name": "raise_nonobject_spec_active",
+   "request_fields": {
+    "invoice_number": "not-a-spec"
+   },
+   "record": {
+    "fields": {
+     "invoice_number": "not-a-spec"
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": "not-a-spec"
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "c": "invoice_number"
+     }
+    },
+    "_ar_task_salts": {
+     "pre_existing": "old-salt"
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "reference_error": "AttributeError",
+   "expected_error_port": "logic_error"
+  },
+  {
+   "name": "record_missing_task_salts",
+   "request_fields": {
+    "invoice_number": {
+     "type": "number",
+     "source_only": true,
+     "instructions": "total on page 1"
+    }
+   },
+   "record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     }
+    },
+    "_ar_prefix": [
+     1,
+     2
+    ],
+    "_ar_group_prefixes": [
+     {
+      "g": 1
+     }
+    ]
+   },
+   "seed_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "originals_b64": [
+    "iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAIAAADOjonJAAAAH0lEQVR4nGO8dGIfAzUAE1VMGTVo1KBRg0YNGkQGAQBlTgJ86J5d6AAAAABJRU5ErkJggg==",
+    "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA80lEQVR4nO3bQQ0DMRAEwfMpZMwfjOE4KLbzSBWAkdXar9e992He++sH/AuhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCRz5z03vvoeVzztDyHBcdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRk+WfYcNERoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNARoSNCR4SOCB0ROiJ0ROiI0BGhI0JHhI4IHRE6InRE6IjQEaEjQkeEjggdEToidEToiNCRL+WNCa/PRh9zAAAAAElFTkSuQmCC"
+   ],
+   "image_count": 1,
+   "has_documents": true,
+   "enabled": true,
+   "stub_violation": null,
+   "seed_forecasts": {
+    "f": "seed"
+   },
+   "seed_typed": {
+    "t": "seed"
+   },
+   "seed_eos": "seed-eos",
+   "expected_record": {
+    "fields": {
+     "invoice_number": {
+      "type": "number",
+      "source_only": true,
+      "instructions": "total on page 1"
+     }
+    },
+    "_meta": {
+     "extraction_contract": {
+      "fields": {
+       "invoice_number": {
+        "type": "number",
+        "source_only": true,
+        "instructions": "total on page 1"
+       }
+      }
+     }
+    },
+    "_ar_constraints": {
+     "invoice_number": {
+      "stub_constraint": "invoice_number"
+     }
+    },
+    "_ar_prefix": [],
+    "_ar_group_prefixes": [],
+    "_ar_tasks": [
+     [
+      "invoice_number",
+      [
+       7,
+       8
+      ],
+      {
+       "stub_payload": "invoice_number"
+      }
+     ]
+    ],
+    "_ar_task_salts": {
+     "invoice_number": "stub-salt-1"
+    }
+   },
+   "expected_tasks": [
+    [
+     "invoice_number",
+     [
+      7,
+      8
+     ],
+     {
+      "stub_payload": "invoice_number"
+     }
+    ]
+   ],
+   "expected_forecasts": {
+    "f": "seed"
+   },
+   "expected_typed": {
+    "t": "seed"
+   },
+   "expected_eos": "seed-eos",
+   "call_log": [
+    {
+     "fields": {
+      "invoice_number": {
+       "type": "number",
+       "source_only": true,
+       "instructions": "total on page 1"
+      }
+     },
+     "physical_row_view": false,
+     "identifier_view": true,
+     "image_view_key": "pdf-source-only-scalars-v1",
+     "views": [
+      {
+       "width": 24,
+       "height": 18,
+       "sha256": "db5d7a5a62c5c64f54860f49d9e21b099597c46f8572d71115a6c3a51ece7493"
+      },
+      {
+       "width": 120,
+       "height": 90,
+       "sha256": "ba35a929bce2083f7f0c7d021b70c35d84e164de6f32de129de96be0e21bed8a"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

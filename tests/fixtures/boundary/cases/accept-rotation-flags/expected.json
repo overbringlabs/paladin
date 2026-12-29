@@ -1,0 +1,11 @@
+{
+  "fixture": "boundary/cases/accept-rotation-flags",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "contract_sources": [
+    "clairic_runtime/api.py"
+  ],
+  "note": "rotation accepts exactly 0, 90, 180, 270 (clockwise degrees after EXIF orientation)."
+}

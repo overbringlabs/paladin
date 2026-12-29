@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-images-5",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\nimages\n  request exceeds the image count limit [type=too_many_images, input_value=[{'content_type': 'image/...QtgAAAABJRU5ErkJggg=='}], input_type=list]"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "too_many_images",
+  "error_message": "request exceeds the image count limit"
+ },
+ "hashes": {
+  "request_file_sha256": "d0c28e1dcfd960b8fee2fba82f4ca9134fa4adc81623fcf8b36e8567a3a73ae2",
+  "expanded_request_sha256": "0541eaad9418e359a5667fb1f498988bf1af5e6900d0501b8399eef0e7a1c4af"
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "fixture": "boundary/cases/reject-source-only-knowledge",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "field amount: source_only cannot permit knowledge answers"
+  },
+  "contract_sources": [
+    "clairic_runtime/contracts.py"
+  ]
+}

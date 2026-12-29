@@ -1,0 +1,15 @@
+{
+  "fixture": "boundary/cases/accept-pdf-4pages",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "contract_sources": [
+    "clairic_runtime/documents.py"
+  ],
+  "ground_truth": {
+    "first_line": "Fixture PDF page 1 of 4"
+  },
+  "basis": "gen_pdfs.py draws exactly this string on page 1 of pdf-4p.pdf.",
+  "note": "Four rendered pages is exactly MAX_IMAGES; pages and images share the limit."
+}

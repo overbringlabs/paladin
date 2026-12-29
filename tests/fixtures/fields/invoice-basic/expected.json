@@ -1,0 +1,28 @@
+{
+  "fixture": "fields/invoice-basic",
+  "doc_style": "invoice-basic",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "vendor": "Northwind Supply",
+    "invoice_number": "NW-2026-0917",
+    "issued": "2026-09-02",
+    "due": "2026-10-02",
+    "subtotal": 340.0,
+    "total": 404.6,
+    "terms": "net 30",
+    "items": [
+      "Wireless keyboard",
+      "USB-C hub",
+      "Laptop stand"
+    ]
+  },
+  "basis": "Every ground-truth value appears verbatim in the state or is its printed arithmetic (340.00 + 64.60 = 404.60).",
+  "contract_sources": [
+    "HF Cloudflare/clairic-flash README.md (input format)",
+    "clairic_runtime/clair_schema.py",
+    "clairic_runtime/contracts.py"
+  ]
+}

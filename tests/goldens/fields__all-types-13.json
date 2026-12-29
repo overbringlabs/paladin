@@ -1,0 +1,247 @@
+{
+ "fixture": "fields/all-types-13",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "manager": {
+    "type": "text",
+    "value": "Dana Whitfield",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "\"Dana Whitfield\"",
+    "span": [
+     102,
+     116
+    ],
+    "grounding_method": "literal_source",
+    "span_method": "unique_literal_match",
+    "p_null": 0.015855694780306486,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9701205947752,
+    "log_probability": -0.030334890701844586,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "output": {
+    "type": "number",
+    "value": 12450,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "12450",
+    "span": [
+     126,
+     132
+    ],
+    "p_null": 4.8307514417895864e-05,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9990670589020559,
+    "log_probability": -0.0009333765583505738,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "week_end": {
+    "type": "date",
+    "p_null": 0.0044059487991034985,
+    "guess": "2026-12-13",
+    "confidence": 0.9523250656799487,
+    "value": "2026-12-13"
+   },
+   "inspection": {
+    "type": "datetime",
+    "p_null": 0.004899336490780115,
+    "guess": "2026-12-12T15:40:00",
+    "confidence": 0.881389720530851,
+    "value": "2026-12-12T15:40:00"
+   },
+   "shift_start": {
+    "type": "time",
+    "p_null": 0.006394583266228437,
+    "guess": "06:00:00",
+    "confidence": 0.9140216669960995,
+    "value": "06:00:00"
+   },
+   "downtime": {
+    "type": "duration",
+    "p_null": 0.0023766467347741127,
+    "unit": "minutes",
+    "guess": 200,
+    "confidence": 0.9765198970588347,
+    "value": 200
+   },
+   "passed_lines": {
+    "type": "list",
+    "value": [
+     "2026-12-08",
+     "2026-12-10",
+     "2026-12-12"
+    ],
+    "confidences": [
+     0.9600672460999952,
+     0.9563353498280924,
+     0.9576061416037228
+    ],
+    "confidence": 0.8664091903286928,
+    "valid": true,
+    "complete": true,
+    "p_null": 0.0034909702371805906,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     0.0034909702371805906,
+     0.004122364800423384,
+     0.003683328628540039
+    ]
+   },
+   "overtime": {
+    "type": "boolean",
+    "value": true,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 2,
+    "raw": "true",
+    "span": null,
+    "p_null": 2.260322940135999e-06,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9999966621509202,
+    "log_probability": -3.3378546504536644e-06,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "quality": {
+    "type": "enum",
+    "value": "A",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 3,
+    "raw": "\"A\"",
+    "span": [
+     470,
+     471
+    ],
+    "p_null": 7.734407154916583e-08,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9999974966112362,
+    "log_probability": -2.50339189733495e-06,
+    "confidence_method": "ar_sequence_probability",
+    "span_method": "unique_literal_match"
+   },
+   "scrap": {
+    "type": "estimate",
+    "value": 2.139545040777199,
+    "mean": 2.139545040777199,
+    "median": 2.2157792022079854,
+    "p10": 1.6436728235161575,
+    "p90": 2.3502324212110475,
+    "p_below": 3.3317377528874204e-05,
+    "p_above": 0.00017680937889963388
+   },
+   "output_forecast": {
+    "type": "forecast",
+    "value": [
+     12513.013181176491,
+     12354.423858720078
+    ],
+    "median": [
+     12507.20019461208,
+     12411.02817751126
+    ],
+    "p10": [
+     11791.73623702495,
+     11450.141232895998
+    ],
+    "p90": [
+     13253.837136510063,
+     13267.49609772976
+    ],
+    "steps": [
+     {
+      "value": 12513.013181176491,
+      "mean": 12513.013181176491,
+      "median": 12507.20019461208,
+      "p10": 11791.73623702495,
+      "p90": 13253.837136510063,
+      "p_below": 0.003371643600985408,
+      "p_above": 0.00461931899189949
+     },
+     {
+      "value": 12354.423858720078,
+      "mean": 12354.423858720078,
+      "median": 12411.02817751126,
+      "p10": 11450.141232895998,
+      "p90": 13267.49609772976,
+      "p_below": 0.014084771275520325,
+      "p_above": 0.019334562122821808
+     }
+    ]
+   },
+   "margin": {
+    "type": "compute",
+    "p_null": 0.0015340822283178568,
+    "guess": 77170,
+    "confidence": 0.06362961491269317,
+    "value": 77170
+   },
+   "plant": {
+    "type": "object",
+    "value": {
+     "name": "Rivertown plant",
+     "manager": "Dana Whitfield"
+    },
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 20,
+    "raw": "{\"name\": \"Rivertown plant\", \"manager\": \"Dana Whitfield\"}",
+    "span": null,
+    "p_null": 0.3482074301984806,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.5454362583863203,
+    "log_probability": -0.6061693304240805,
+    "confidence_method": "ar_sequence_probability"
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 297,
+   "image_tokens": 0,
+   "schema_tokens": 2047,
+   "input_tokens": 3829,
+   "output_tokens": 37,
+   "passes": 20
+  }
+ },
+ "error": null,
+ "wall_seconds": 5.57,
+ "usage": {
+  "state_tokens": 297,
+  "image_tokens": 0,
+  "schema_tokens": 2047,
+  "input_tokens": 3829,
+  "output_tokens": 37,
+  "passes": 20
+ },
+ "shim": {
+  "native": 1,
+  "fallback": 5208,
+  "fallback_shapes": {
+   "(4096, 8192)": 672,
+   "(4096, 4096)": 1176,
+   "(4096, 32)": 1008,
+   "(4096, 12288)": 1344,
+   "(12288, 4096)": 672,
+   "(4096, 1024)": 336
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "00f8fd251a098da1bc234bcc4e018cf4ae19c4529b59b4cc10765c606dc93f77",
+  "expanded_request_sha256": "851dc95f08c5db83d0fb60c71d32b2dbb386e6376c66d10722d73245ee206088"
+ }
+}

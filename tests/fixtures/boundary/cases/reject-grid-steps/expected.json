@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-grid-steps",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "estimate pick: step 0.5 divides 0 to 1000000 into 2,000,000 steps; the limit is 1,000,000. Use a larger step or omit it"
+  },
+  "contract_sources": [
+    "clairic_runtime/clair_schema.py"
+  ],
+  "note": "MAX_GRID_STEPS = 1,000,000 (clair_schema.py)."
+}

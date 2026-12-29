@@ -1,0 +1,22 @@
+*
+!*.*
+!snapshots/
+!fusion/
+!llama-context/
+*.o
+ggml-common.h
+**/*.swp
+!peg-parser
+!fixtures/
+!fixtures/**
+!goldens/
+!goldens/**
+!parity/
+!parity/**
+!probes/
+!probes/**
+!heuristics/
+!heuristics/**
+
+# Re-ignore bytecode inside re-included subtrees (deny-by-default above re-includes them wholesale)
+__pycache__/

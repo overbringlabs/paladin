@@ -1,0 +1,107 @@
+{
+ "fixture": "fields/table-html",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "week_end": {
+    "type": "date",
+    "p_null": 0.0031149135902523994,
+    "guess": "2026-12-13",
+    "confidence": 0.9566600368311603,
+    "value": "2026-12-13"
+   },
+   "employees": {
+    "type": "list",
+    "value": [
+     {
+      "name": "Ana Silva",
+      "hours": 38,
+      "rate": 21.5,
+      "pay": 817.0
+     },
+     {
+      "name": "Bo Chen",
+      "hours": 41,
+      "rate": 19.75,
+      "pay": 809.75
+     },
+     {
+      "name": "Cira Adams",
+      "hours": 36,
+      "rate": 24.0,
+      "pay": 864.0
+     }
+    ],
+    "confidences": [
+     0.7015669990532944,
+     0.998358258995027,
+     0.9228579502050257
+    ],
+    "confidence": 0.6463837429103285,
+    "valid": true,
+    "complete": true,
+    "p_null": 3.058988197476206e-07,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     3.058988197476206e-07,
+     4.22101526179443e-06,
+     8.315247540751075e-07
+    ],
+    "log_probability": -0.43636192229212867,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     null,
+     null,
+     null
+    ]
+   },
+   "pay_total": {
+    "type": "compute",
+    "p_null": 0.011355374939739704,
+    "guess": 2489,
+    "confidence": 0.033080930089208115,
+    "value": 2489
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 195,
+   "image_tokens": 0,
+   "schema_tokens": 1879,
+   "input_tokens": 3244,
+   "output_tokens": 105,
+   "passes": 36
+  }
+ },
+ "error": null,
+ "wall_seconds": 6.36,
+ "usage": {
+  "state_tokens": 195,
+  "image_tokens": 0,
+  "schema_tokens": 1879,
+  "input_tokens": 3244,
+  "output_tokens": 105,
+  "passes": 36
+ },
+ "shim": {
+  "native": 1,
+  "fallback": 9176,
+  "fallback_shapes": {
+   "(4096, 8192)": 1184,
+   "(4096, 4096)": 2072,
+   "(4096, 32)": 1776,
+   "(4096, 12288)": 2368,
+   "(12288, 4096)": 1184,
+   "(4096, 1024)": 592
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "790b1bd8bd2d9372a6df40f1efe6f20632e9cb2de7178c41cf6f065a4d9c43ec",
+  "expanded_request_sha256": "a2a711c88e768766a667858ef0ad4d412b408c40c7a9f0fdfffe5c44d4c18a9a"
+ }
+}

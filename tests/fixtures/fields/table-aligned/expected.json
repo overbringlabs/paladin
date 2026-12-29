@@ -1,0 +1,45 @@
+{
+  "fixture": "fields/table-aligned",
+  "doc_style": "table-aligned",
+  "expect": {
+    "request": "accept",
+    "answers": "golden pending oracle"
+  },
+  "ground_truth": {
+    "sailing": "2026-12-11",
+    "vehicles": [
+      {
+        "vehicle": "Car",
+        "klass": "standard",
+        "weight_kg": 1450,
+        "fee": 32.0
+      },
+      {
+        "vehicle": "Van",
+        "klass": "standard",
+        "weight_kg": 2300,
+        "fee": 48.5
+      },
+      {
+        "vehicle": "Motorcycle",
+        "klass": "light",
+        "weight_kg": 260,
+        "fee": 18.0
+      },
+      {
+        "vehicle": "Bus",
+        "klass": "heavy",
+        "weight_kg": 11800,
+        "fee": 95.0
+      }
+    ],
+    "fee_total": 193.5,
+    "heaviest": 11800
+  },
+  "basis": "Whitespace-aligned column state; row values verbatim; 32.00+48.50+18.00+95.00 = 193.50.",
+  "contract_sources": [
+    "clairic_runtime/contracts.py",
+    "clairic_runtime/table_rows.py"
+  ],
+  "note": "Fixed-width aligned columns: a third table style for the row heuristics."
+}

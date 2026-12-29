@@ -1,0 +1,34 @@
+{
+ "fixture": "boundary/cases/reject-source-only-threshold",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ClairRequestError",
+    "message": "field amount: unknown options ['null_threshold']"
+   },
+   {
+    "type": "ValueError",
+    "message": "field amount: unknown options ['null_threshold']"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "validation_error",
+  "error_message": "field amount: source_only does not support typed null_threshold"
+ },
+ "hashes": {
+  "request_file_sha256": "4d32b4dbc5326c4b2c120937a53d18782497574554f9248b4729345b16a34747",
+  "expanded_request_sha256": "9ae8dab0597f9dc34b63238dc4c623bb15a9b3a42bf742072d78890a1ed651ac"
+ }
+}

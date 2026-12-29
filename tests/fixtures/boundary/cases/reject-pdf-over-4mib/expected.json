@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-pdf-over-4mib",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "document must be a PDF within the decoded byte limit"
+  },
+  "contract_sources": [
+    "clairic_runtime/documents.py"
+  ],
+  "note": "pdf-over-4mib.pdf decodes to 4,500,613 bytes > MAX_IMAGE_BYTES (4 MiB per document too)."
+}

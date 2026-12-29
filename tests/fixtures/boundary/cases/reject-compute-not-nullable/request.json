@@ -1,0 +1,9 @@
+{
+  "state": "text",
+  "fields": {
+    "total": {
+      "type": "compute",
+      "nullable": false
+    }
+  }
+}

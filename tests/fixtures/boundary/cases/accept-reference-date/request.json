@@ -1,0 +1,10 @@
+{
+  "state": "The contract was signed three days before the reference date.",
+  "reference_date": "2026-12-15",
+  "fields": {
+    "signed": {
+      "type": "date",
+      "instructions": "The day the contract was signed."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "state": "Read the attached document.",
+  "documents": [
+    {
+      "content_type": "application/pdf",
+      "$file": "payloads/pdf-4p.pdf"
+    }
+  ],
+  "fields": {
+    "first_line": {
+      "type": "text",
+      "instructions": "The text printed on the first page."
+    }
+  }
+}

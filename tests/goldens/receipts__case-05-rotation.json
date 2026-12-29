@@ -1,0 +1,177 @@
+{
+ "fixture": "receipts/case-05-rotation",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "merchant": {
+    "type": "text",
+    "value": "Hillside Deli",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "\"Hillside Deli\"",
+    "span": null,
+    "p_null": 8.504541624553182e-11,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9142714156977664,
+    "log_probability": -0.08962779789254682,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "date": {
+    "type": "date",
+    "p_null": 0.00751726608723402,
+    "guess": "2026-12-06",
+    "confidence": 0.9639550452711403,
+    "value": "2026-12-06"
+   },
+   "time": {
+    "type": "time",
+    "value": "12:10:00",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 8,
+    "raw": "\"12:10\"",
+    "span": null,
+    "p_null": 6.475729845485267e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9987444194299306,
+    "log_probability": -0.0012563694717755425,
+    "confidence_method": "ar_sequence_probability",
+    "printed_value": "12:10",
+    "normalization_method": "printed_temporal_v1"
+   },
+   "subtotal": {
+    "type": "number",
+    "value": 10.45,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "10.45",
+    "span": null,
+    "p_null": 1.571115356768211e-08,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9998374223143383,
+    "log_probability": -0.0001625909028462047,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "total": {
+    "type": "number",
+    "value": 10.45,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "10.45",
+    "span": null,
+    "p_null": 3.768047277039218e-08,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9996007987113689,
+    "log_probability": -0.0003992809906776529,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "payment_method": {
+    "type": "enum",
+    "value": "cash",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 4,
+    "raw": "\"cash\"",
+    "span": null,
+    "p_null": 9.748878478239101e-09,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9914199952823981,
+    "log_probability": -0.008617024865543499,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "items": {
+    "type": "list",
+    "value": [
+     "Ham sandwich",
+     "Iced tea",
+     "Crisps, ready salted"
+    ],
+    "confidences": [
+     0.9958007179894421,
+     0.9999355115890222,
+     0.9507932528420721
+    ],
+    "confidence": 0.9467395461731981,
+    "valid": true,
+    "complete": true,
+    "p_null": 8.118643877268563e-09,
+    "p_null_method": "first_item_null_probability",
+    "p_nulls": [
+     8.118643877268563e-09,
+     7.582112100992104e-10,
+     1.5596614075155805e-07
+    ],
+    "log_probability": -0.05473125406399504,
+    "confidence_method": "ar_sequence_probability",
+    "spans": [
+     null,
+     null,
+     null
+    ]
+   },
+   "change": {
+    "type": "number",
+    "value": 4.55,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "4.55",
+    "span": null,
+    "p_null": 5.3044824416663675e-06,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9481655848647147,
+    "log_probability": -0.05322612440090779,
+    "confidence_method": "ar_sequence_probability"
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 6,
+   "image_tokens": 384,
+   "schema_tokens": 1907,
+   "input_tokens": 6977,
+   "output_tokens": 60,
+   "passes": 9
+  }
+ },
+ "error": null,
+ "wall_seconds": 6.54,
+ "usage": {
+  "state_tokens": 6,
+  "image_tokens": 384,
+  "schema_tokens": 1907,
+  "input_tokens": 6977,
+  "output_tokens": 60,
+  "passes": 9
+ },
+ "shim": {
+  "native": 330,
+  "fallback": 4464,
+  "fallback_shapes": {
+   "(4096, 8192)": 576,
+   "(4096, 4096)": 1008,
+   "(4096, 32)": 864,
+   "(4096, 12288)": 1152,
+   "(12288, 4096)": 576,
+   "(4096, 1024)": 288
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "8dd6d07eeb85779afb427617528245417c52343ab4c1a7401c4bb0963e247692",
+  "expanded_request_sha256": "db441371aa89c1e1f3f95de0a8721cf8fb15d0f42c560f5453127256654c1956"
+ }
+}

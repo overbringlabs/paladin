@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-empty-payload",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\nimages.0\n  image payload is empty [type=invalid_image, input_value={'content_type': 'image/png', 'base64': ''}, input_type=dict]"
+   }
+  ]
+ },
+ "wall_seconds": 0.0,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "invalid_image",
+  "error_message": "image payload is empty"
+ },
+ "hashes": {
+  "request_file_sha256": "f8ede14c554c5b451d8e1fe6eca1dcec57ba96855ef8178768e15ef0e8ac5496",
+  "expanded_request_sha256": "193a83d16a9f3eba04a8aab86d6f1b2a8d730ddbae344918b152b75555b400ef"
+ }
+}

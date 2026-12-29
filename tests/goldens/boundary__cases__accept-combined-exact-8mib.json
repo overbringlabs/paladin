@@ -1,0 +1,78 @@
+{
+ "fixture": "boundary/cases/accept-combined-exact-8mib",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "merchant": {
+    "type": "text",
+    "value": "Fresh & Co Grocers",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 8,
+    "raw": "\"Fresh & Co Grocers\"",
+    "span": null,
+    "p_null": 3.7741338077613944e-11,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9995279687305705,
+    "log_probability": -0.00047214271125994856,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "total": {
+    "type": "number",
+    "value": 7.45,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "7.45",
+    "span": null,
+    "p_null": 4.1789087558056114e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9994379964458744,
+    "log_probability": -0.0005621615373172517,
+    "confidence_method": "ar_sequence_probability"
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 6,
+   "image_tokens": 768,
+   "schema_tokens": 252,
+   "input_tokens": 1800,
+   "output_tokens": 13,
+   "passes": 8
+  }
+ },
+ "error": null,
+ "wall_seconds": 27.85,
+ "usage": {
+  "state_tokens": 6,
+  "image_tokens": 768,
+  "schema_tokens": 252,
+  "input_tokens": 1800,
+  "output_tokens": 13,
+  "passes": 8
+ },
+ "shim": {
+  "native": 110,
+  "fallback": 1984,
+  "fallback_shapes": {
+   "(4096, 8192)": 256,
+   "(4096, 4096)": 448,
+   "(4096, 32)": 384,
+   "(4096, 12288)": 512,
+   "(12288, 4096)": 256,
+   "(4096, 1024)": 128
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "fae30447856aefdf869f7d3a52b655cc623e291152b9b24e0097943789d4a909",
+  "expanded_request_sha256": "b72d24a27b758ce60c773139b3c20d20c8c24e4bd761b14d05e90cc20c1f12ba"
+ }
+}

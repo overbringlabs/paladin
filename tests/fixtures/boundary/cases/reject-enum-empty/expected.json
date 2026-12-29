@@ -1,0 +1,12 @@
+{
+  "fixture": "boundary/cases/reject-enum-empty",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "field pick: enum must be a nonempty array"
+  },
+  "contract_sources": [
+    "clairic_runtime/contracts.py"
+  ]
+}

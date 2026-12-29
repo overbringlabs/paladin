@@ -1,0 +1,1153 @@
+{
+  "corpus": "paladin golden-fixture inputs",
+  "purpose": "Input corpus for the paladin parity harness: request bodies, media payloads and expected values. Golden model outputs are deferred by the operator; entries marked 'golden pending oracle' carry only deterministically derivable ground truth.",
+  "generated": "2026-12-15",
+  "tooling": {
+    "python": "3.10.13",
+    "image_render": "Pillow 12.3.0, DejaVu fonts (/usr/share/fonts/truetype/dejavu)",
+    "pdf": "handcrafted writer in generators/gen_pdfs.py (no PDF library available); validated with pdfinfo/pdftotext",
+    "generators": [
+      "generators/common.py",
+      "generators/gen_receipts.py",
+      "generators/gen_pdfs.py",
+      "generators/gen_boundaries.py",
+      "generators/gen_fields.py",
+      "generators/gen_manifest.py"
+    ]
+  },
+  "conventions": {
+    "$file": "A request image/document object may carry \"$file\": \"<path relative to the fixtures root>\" instead of inline base64 (used for multi-MiB payloads so the JSON stays small). The harness loader expands it to {content_type, base64} (or a data URI) before sending.",
+    "golden pending oracle": "Answers that depend on the model are not frozen yet; expected.json ground_truth lists only values the fixture determines by construction (render parameters, verbatim state literals, PR-validated rows).",
+    "reject": "expected.json expect.request == 'reject' with error_code/error_message copied from the reference contract; paladin answers HTTP 400."
+  },
+  "contract_sources": [
+    "HF Cloudflare/clairic-flash: clairic_runtime/api, embedded, documents, contracts, clair_schema, lists, backend.py, README.md",
+    "llama.cpp PR #33729: tests/test-server-component.cpp, tools/server/server-extraction.{h,cpp}, src/llama-ext.h",
+    "the paladin design notes (read-only)"
+  ],
+  "constants": {
+    "MAX_IMAGES": 4,
+    "MAX_IMAGE_BYTES": 4194304,
+    "MAX_IMAGES_BYTES": 8388608,
+    "MAX_PIXELS": 16000000,
+    "MAX_LIST_ITEMS": 32,
+    "MAX_DECIMALS": 6,
+    "MAX_FORECAST_HORIZON": 64,
+    "MAX_GRID_STEPS": 1000000,
+    "rotation_values": [
+      0,
+      90,
+      180,
+      270
+    ]
+  },
+  "coverage_field_types": {
+    "date": [
+      "seed-pr33729/case-parse",
+      "fields/all-types-13",
+      "fields/financial-statement",
+      "fields/invoice-basic",
+      "fields/invoice-compute",
+      "fields/receipt-text",
+      "fields/schedule",
+      "fields/table-aligned",
+      "fields/table-html",
+      "fields/table-pipe",
+      "receipts/case-01-grocery",
+      "receipts/case-02-invoice",
+      "receipts/case-03-jpeg",
+      "receipts/case-04-fuel",
+      "receipts/case-05-rotation",
+      "receipts/case-06-table",
+      "receipts/case-07-payments",
+      "boundary/cases/accept-data-uri-string",
+      "boundary/cases/accept-images-4",
+      "boundary/cases/accept-pixels-16m",
+      "boundary/cases/accept-reference-date",
+      "boundary/cases/accept-rotation-flags",
+      "boundary/cases/accept-schema-limits",
+      "boundary/cases/accept-source-only",
+      "boundary/cases/reject-bad-base64",
+      "boundary/cases/reject-combined-over-8mib",
+      "boundary/cases/reject-content-type-gif",
+      "boundary/cases/reject-data-uri-gif",
+      "boundary/cases/reject-empty-payload",
+      "boundary/cases/reject-image-over-4mib",
+      "boundary/cases/reject-images-5",
+      "boundary/cases/reject-knowledge-on-date",
+      "boundary/cases/reject-name-too-long",
+      "boundary/cases/reject-null-threshold-zero",
+      "boundary/cases/reject-pixels-over",
+      "boundary/cases/reject-remote-url",
+      "boundary/cases/reject-rotation-45",
+      "boundary/cases/reject-rotation-float",
+      "boundary/cases/reject-rotation-string",
+      "boundary/cases/reject-type-mismatch"
+    ],
+    "time": [
+      "seed-pr33729/case-answers",
+      "fields/all-types-13",
+      "fields/receipt-text",
+      "fields/schedule",
+      "receipts/case-01-grocery",
+      "receipts/case-03-jpeg",
+      "receipts/case-04-fuel",
+      "receipts/case-05-rotation",
+      "boundary/cases/accept-source-only"
+    ],
+    "datetime": [
+      "seed-pr33729/case-answers",
+      "fields/all-types-13",
+      "fields/schedule"
+    ],
+    "duration": [
+      "seed-pr33729/case-answers",
+      "fields/all-types-13",
+      "fields/receipt-text",
+      "fields/schedule"
+    ],
+    "compute": [
+      "seed-pr33729/case-parse",
+      "seed-pr33729/case-answers",
+      "fields/all-types-13",
+      "fields/financial-statement",
+      "fields/invoice-compute",
+      "fields/table-aligned",
+      "fields/table-html",
+      "fields/table-pipe",
+      "boundary/cases/reject-compute-not-nullable"
+    ],
+    "estimate": [
+      "seed-pr33729/case-answers",
+      "fields/all-types-13",
+      "fields/financial-statement",
+      "fields/schedule",
+      "boundary/cases/accept-schema-limits",
+      "boundary/cases/reject-grid-steps",
+      "boundary/cases/reject-step-larger-than-range"
+    ],
+    "forecast": [
+      "seed-pr33729/case-parse",
+      "fields/all-types-13",
+      "fields/financial-statement",
+      "boundary/cases/accept-schema-limits"
+    ],
+    "date-lists": [
+      "seed-pr33729/case-parse",
+      "seed-pr33729/case-answers",
+      "fields/all-types-13",
+      "fields/schedule",
+      "boundary/cases/accept-schema-limits"
+    ],
+    "text": [
+      "fields/all-types-13",
+      "fields/invoice-basic",
+      "fields/receipt-text",
+      "receipts/case-01-grocery",
+      "receipts/case-02-invoice",
+      "receipts/case-03-jpeg",
+      "receipts/case-04-fuel",
+      "receipts/case-05-rotation",
+      "receipts/case-06-table",
+      "receipts/case-07-payments",
+      "boundary/cases/accept-combined-exact-8mib",
+      "boundary/cases/accept-image-exact-4mib",
+      "boundary/cases/accept-knowledge",
+      "boundary/cases/accept-pdf-4pages",
+      "boundary/cases/accept-pdf-plus-images-4",
+      "boundary/cases/reject-document-not-pdf",
+      "boundary/cases/reject-documents-5",
+      "boundary/cases/reject-pdf-over-4mib",
+      "boundary/cases/reject-pdf-pages-5",
+      "boundary/cases/reject-pdf-plus-images-5",
+      "boundary/cases/reject-source-only-text-list"
+    ],
+    "number": [
+      "fields/all-types-13",
+      "fields/financial-statement",
+      "fields/invoice-basic",
+      "fields/invoice-compute",
+      "fields/receipt-text",
+      "fields/schedule",
+      "fields/table-aligned",
+      "receipts/case-01-grocery",
+      "receipts/case-02-invoice",
+      "receipts/case-03-jpeg",
+      "receipts/case-04-fuel",
+      "receipts/case-05-rotation",
+      "receipts/case-06-table",
+      "receipts/case-07-payments",
+      "boundary/cases/accept-combined-exact-8mib",
+      "boundary/cases/accept-image-exact-4mib",
+      "boundary/cases/accept-knowledge",
+      "boundary/cases/accept-schema-limits",
+      "boundary/cases/accept-source-only",
+      "boundary/cases/reject-integer-decimals",
+      "boundary/cases/reject-source-only-knowledge",
+      "boundary/cases/reject-source-only-threshold",
+      "boundary/cases/reject-unknown-key"
+    ],
+    "boolean": [
+      "fields/all-types-13",
+      "fields/receipt-text"
+    ],
+    "enum": [
+      "fields/all-types-13",
+      "fields/financial-statement",
+      "fields/invoice-basic",
+      "fields/receipt-text",
+      "fields/schedule",
+      "receipts/case-01-grocery",
+      "receipts/case-03-jpeg",
+      "receipts/case-04-fuel",
+      "receipts/case-05-rotation",
+      "boundary/cases/reject-enum-empty"
+    ],
+    "object": [
+      "fields/all-types-13",
+      "fields/financial-statement",
+      "fields/table-aligned",
+      "fields/table-html",
+      "fields/table-pipe",
+      "receipts/case-06-table",
+      "boundary/cases/reject-object-child-date"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "seed-pr33729/case-parse",
+      "path": "seed-pr33729/case-parse",
+      "kind": "seed",
+      "doc_style": "synthetic (PR test body)",
+      "field_types": [
+        "date",
+        "date-lists",
+        "forecast",
+        "compute"
+      ],
+      "expected": {
+        "parse": "accept"
+      },
+      "expect_kind": "pr-validated structure",
+      "source": "llama.cpp PR #33729"
+    },
+    {
+      "id": "seed-pr33729/case-invalid",
+      "path": "seed-pr33729/case-invalid",
+      "kind": "seed",
+      "doc_style": "synthetic (PR test bodies)",
+      "expected": "reject expected: validation_error",
+      "expect_kind": "reject expected (18 bodies)",
+      "source": "llama.cpp PR #33729",
+      "cases": "cases.json",
+      "n_cases": 18
+    },
+    {
+      "id": "seed-pr33729/case-answers",
+      "path": "seed-pr33729/case-answers",
+      "kind": "seed",
+      "doc_style": "synthetic (PR test body)",
+      "field_types": [
+        "compute",
+        "duration",
+        "datetime",
+        "time",
+        "date-lists",
+        "estimate"
+      ],
+      "expected": {
+        "answers": "pr-validated deterministic"
+      },
+      "expect_kind": "pr-validated deterministic answers",
+      "source": "llama.cpp PR #33729",
+      "rows": "rows.json"
+    },
+    {
+      "id": "fields/all-types-13",
+      "path": "fields/all-types-13",
+      "kind": "field",
+      "doc_style": "operations report (all 13 types)",
+      "field_types": [
+        "text",
+        "number",
+        "date",
+        "datetime",
+        "time",
+        "duration",
+        "date-lists",
+        "boolean",
+        "enum",
+        "estimate",
+        "forecast",
+        "compute",
+        "object"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash + llama.cpp PR #33729"
+    },
+    {
+      "id": "fields/financial-statement",
+      "path": "fields/financial-statement",
+      "kind": "field",
+      "doc_style": "financial statement",
+      "field_types": [
+        "number",
+        "compute",
+        "enum",
+        "date",
+        "object",
+        "estimate",
+        "forecast"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash + llama.cpp PR #33729"
+    },
+    {
+      "id": "fields/invoice-basic",
+      "path": "fields/invoice-basic",
+      "kind": "field",
+      "doc_style": "invoice",
+      "field_types": [
+        "text",
+        "date",
+        "number",
+        "enum"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash + llama.cpp PR #33729"
+    },
+    {
+      "id": "fields/invoice-compute",
+      "path": "fields/invoice-compute",
+      "kind": "field",
+      "doc_style": "invoice",
+      "field_types": [
+        "compute",
+        "number",
+        "date"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash + llama.cpp PR #33729"
+    },
+    {
+      "id": "fields/receipt-text",
+      "path": "fields/receipt-text",
+      "kind": "field",
+      "doc_style": "receipt text-state",
+      "field_types": [
+        "text",
+        "date",
+        "time",
+        "number",
+        "boolean",
+        "enum",
+        "duration"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash + llama.cpp PR #33729"
+    },
+    {
+      "id": "fields/schedule",
+      "path": "fields/schedule",
+      "kind": "field",
+      "doc_style": "schedule",
+      "field_types": [
+        "date",
+        "date-lists",
+        "time",
+        "duration",
+        "datetime",
+        "estimate",
+        "number",
+        "enum"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash + llama.cpp PR #33729"
+    },
+    {
+      "id": "fields/table-aligned",
+      "path": "fields/table-aligned",
+      "kind": "field",
+      "doc_style": "table (aligned columns)",
+      "field_types": [
+        "date",
+        "object",
+        "compute",
+        "number"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash + llama.cpp PR #33729"
+    },
+    {
+      "id": "fields/table-html",
+      "path": "fields/table-html",
+      "kind": "field",
+      "doc_style": "table (HTML)",
+      "field_types": [
+        "date",
+        "object",
+        "compute"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash + llama.cpp PR #33729"
+    },
+    {
+      "id": "fields/table-pipe",
+      "path": "fields/table-pipe",
+      "kind": "field",
+      "doc_style": "table (pipe-delimited)",
+      "field_types": [
+        "date",
+        "object",
+        "compute"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash + llama.cpp PR #33729"
+    },
+    {
+      "id": "receipts/case-01-grocery",
+      "path": "receipts/case-01-grocery",
+      "kind": "receipt-image",
+      "doc_style": "receipt",
+      "field_types": [
+        "text",
+        "date",
+        "time",
+        "number",
+        "enum"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash (embedded images) + llama.cpp PR #33729",
+      "image": {
+        "file": "image.png",
+        "format": "image/png",
+        "width": 760,
+        "height": 524,
+        "bytes": 31184
+      },
+      "rotation_flag": 0
+    },
+    {
+      "id": "receipts/case-02-invoice",
+      "path": "receipts/case-02-invoice",
+      "kind": "receipt-image",
+      "doc_style": "invoice receipt",
+      "field_types": [
+        "text",
+        "date",
+        "number"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash (embedded images) + llama.cpp PR #33729",
+      "image": {
+        "file": "image.png",
+        "format": "image/png",
+        "width": 760,
+        "height": 526,
+        "bytes": 33023
+      },
+      "rotation_flag": 0
+    },
+    {
+      "id": "receipts/case-03-jpeg",
+      "path": "receipts/case-03-jpeg",
+      "kind": "receipt-image",
+      "doc_style": "receipt (JPEG)",
+      "field_types": [
+        "text",
+        "date",
+        "time",
+        "number",
+        "enum"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash (embedded images) + llama.cpp PR #33729",
+      "image": {
+        "file": "image.jpg",
+        "format": "image/jpeg",
+        "width": 760,
+        "height": 524,
+        "bytes": 46788
+      },
+      "rotation_flag": 0
+    },
+    {
+      "id": "receipts/case-04-fuel",
+      "path": "receipts/case-04-fuel",
+      "kind": "receipt-image",
+      "doc_style": "fuel receipt (WebP)",
+      "field_types": [
+        "text",
+        "date",
+        "time",
+        "number",
+        "enum"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash (embedded images) + llama.cpp PR #33729",
+      "image": {
+        "file": "image.webp",
+        "format": "image/webp",
+        "width": 760,
+        "height": 460,
+        "bytes": 6934
+      },
+      "rotation_flag": 0
+    },
+    {
+      "id": "receipts/case-05-rotation",
+      "path": "receipts/case-05-rotation",
+      "kind": "receipt-image",
+      "doc_style": "receipt (rotation flag 90)",
+      "field_types": [
+        "text",
+        "date",
+        "time",
+        "number",
+        "enum"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash (embedded images) + llama.cpp PR #33729",
+      "image": {
+        "file": "image.png",
+        "format": "image/png",
+        "width": 524,
+        "height": 760,
+        "bytes": 37448
+      },
+      "rotation_flag": 90
+    },
+    {
+      "id": "receipts/case-06-table",
+      "path": "receipts/case-06-table",
+      "kind": "receipt-image",
+      "doc_style": "table receipt",
+      "field_types": [
+        "text",
+        "date",
+        "object",
+        "number"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash (embedded images) + llama.cpp PR #33729",
+      "image": {
+        "file": "image.png",
+        "format": "image/png",
+        "width": 760,
+        "height": 498,
+        "bytes": 29072
+      },
+      "rotation_flag": 0
+    },
+    {
+      "id": "receipts/case-07-payments",
+      "path": "receipts/case-07-payments",
+      "kind": "receipt-image",
+      "doc_style": "receipt (split payments, source_only list)",
+      "field_types": [
+        "text",
+        "date",
+        "number"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "HF Cloudflare/clairic-flash (embedded images) + llama.cpp PR #33729",
+      "image": {
+        "file": "image.png",
+        "format": "image/png",
+        "width": 760,
+        "height": 552,
+        "bytes": 30879
+      },
+      "rotation_flag": 0
+    },
+    {
+      "id": "boundary/cases/accept-combined-exact-8mib",
+      "path": "boundary/cases/accept-combined-exact-8mib",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "text",
+        "number"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/accept-data-uri-string",
+      "path": "boundary/cases/accept-data-uri-string",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle"
+      },
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/accept-image-exact-4mib",
+      "path": "boundary/cases/accept-image-exact-4mib",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "text",
+        "number"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/accept-images-4",
+      "path": "boundary/cases/accept-images-4",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle"
+      },
+      "source": "clairic_runtime/embedded.py, clairic_runtime/api.py"
+    },
+    {
+      "id": "boundary/cases/accept-knowledge",
+      "path": "boundary/cases/accept-knowledge",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "text",
+        "number"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "clairic_runtime/contracts.py"
+    },
+    {
+      "id": "boundary/cases/accept-pdf-4pages",
+      "path": "boundary/cases/accept-pdf-4pages",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "text"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "clairic_runtime/documents.py"
+    },
+    {
+      "id": "boundary/cases/accept-pdf-plus-images-4",
+      "path": "boundary/cases/accept-pdf-plus-images-4",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "text"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "clairic_runtime/documents.py"
+    },
+    {
+      "id": "boundary/cases/accept-pixels-16m",
+      "path": "boundary/cases/accept-pixels-16m",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle"
+      },
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/accept-reference-date",
+      "path": "boundary/cases/accept-reference-date",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "clairic_runtime/api.py, clairic_runtime/clair_schema.py"
+    },
+    {
+      "id": "boundary/cases/accept-rotation-flags",
+      "path": "boundary/cases/accept-rotation-flags",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle"
+      },
+      "source": "clairic_runtime/api.py"
+    },
+    {
+      "id": "boundary/cases/accept-schema-limits",
+      "path": "boundary/cases/accept-schema-limits",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "number",
+        "forecast",
+        "date-lists",
+        "date",
+        "estimate"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle"
+      },
+      "source": "clairic_runtime/clair_schema.py, clairic_runtime/contracts.py"
+    },
+    {
+      "id": "boundary/cases/accept-source-only",
+      "path": "boundary/cases/accept-source-only",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "number",
+        "date",
+        "time"
+      ],
+      "expected": {
+        "request": "accept",
+        "answers": "golden pending oracle",
+        "ground_truth": "derivable"
+      },
+      "source": "clairic_runtime/contracts.py"
+    },
+    {
+      "id": "boundary/cases/reject-bad-base64",
+      "path": "boundary/cases/reject-bad-base64",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: invalid_image",
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/reject-combined-over-8mib",
+      "path": "boundary/cases/reject-combined-over-8mib",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: images_too_large",
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/reject-compute-not-nullable",
+      "path": "boundary/cases/reject-compute-not-nullable",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "compute"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "llama.cpp PR #33729 tools/server/server-extraction.cpp"
+    },
+    {
+      "id": "boundary/cases/reject-content-type-gif",
+      "path": "boundary/cases/reject-content-type-gif",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: invalid_image",
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/reject-data-uri-gif",
+      "path": "boundary/cases/reject-data-uri-gif",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: invalid_image",
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/reject-document-not-pdf",
+      "path": "boundary/cases/reject-document-not-pdf",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "text"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/documents.py"
+    },
+    {
+      "id": "boundary/cases/reject-documents-5",
+      "path": "boundary/cases/reject-documents-5",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "text"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/api.py, clairic_runtime/documents.py"
+    },
+    {
+      "id": "boundary/cases/reject-empty-payload",
+      "path": "boundary/cases/reject-empty-payload",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: invalid_image",
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/reject-enum-empty",
+      "path": "boundary/cases/reject-enum-empty",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "enum"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/contracts.py"
+    },
+    {
+      "id": "boundary/cases/reject-grid-steps",
+      "path": "boundary/cases/reject-grid-steps",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "estimate"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/clair_schema.py"
+    },
+    {
+      "id": "boundary/cases/reject-image-over-4mib",
+      "path": "boundary/cases/reject-image-over-4mib",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: image_too_large",
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/reject-images-5",
+      "path": "boundary/cases/reject-images-5",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: too_many_images",
+      "source": "clairic_runtime/embedded.py, clairic_runtime/api.py"
+    },
+    {
+      "id": "boundary/cases/reject-integer-decimals",
+      "path": "boundary/cases/reject-integer-decimals",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "number"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/clair_schema.py, llama.cpp PR #33729 tools/server/server-extraction.cpp"
+    },
+    {
+      "id": "boundary/cases/reject-knowledge-on-date",
+      "path": "boundary/cases/reject-knowledge-on-date",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/contracts.py"
+    },
+    {
+      "id": "boundary/cases/reject-name-too-long",
+      "path": "boundary/cases/reject-name-too-long",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/clair_schema.py"
+    },
+    {
+      "id": "boundary/cases/reject-null-threshold-zero",
+      "path": "boundary/cases/reject-null-threshold-zero",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/clair_schema.py"
+    },
+    {
+      "id": "boundary/cases/reject-object-child-date",
+      "path": "boundary/cases/reject-object-child-date",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "object"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/contracts.py"
+    },
+    {
+      "id": "boundary/cases/reject-pdf-over-4mib",
+      "path": "boundary/cases/reject-pdf-over-4mib",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "text"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/documents.py"
+    },
+    {
+      "id": "boundary/cases/reject-pdf-pages-5",
+      "path": "boundary/cases/reject-pdf-pages-5",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "text"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/documents.py"
+    },
+    {
+      "id": "boundary/cases/reject-pdf-plus-images-5",
+      "path": "boundary/cases/reject-pdf-plus-images-5",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "text"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/documents.py"
+    },
+    {
+      "id": "boundary/cases/reject-pixels-over",
+      "path": "boundary/cases/reject-pixels-over",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: invalid_image",
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/reject-remote-url",
+      "path": "boundary/cases/reject-remote-url",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: invalid_image",
+      "source": "clairic_runtime/embedded.py, clairic_runtime/api.py"
+    },
+    {
+      "id": "boundary/cases/reject-rotation-45",
+      "path": "boundary/cases/reject-rotation-45",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: invalid_image",
+      "source": "clairic_runtime/api.py"
+    },
+    {
+      "id": "boundary/cases/reject-rotation-float",
+      "path": "boundary/cases/reject-rotation-float",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: invalid_image",
+      "source": "clairic_runtime/api.py"
+    },
+    {
+      "id": "boundary/cases/reject-rotation-string",
+      "path": "boundary/cases/reject-rotation-string",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: invalid_image",
+      "source": "clairic_runtime/api.py"
+    },
+    {
+      "id": "boundary/cases/reject-source-only-knowledge",
+      "path": "boundary/cases/reject-source-only-knowledge",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "number"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/contracts.py"
+    },
+    {
+      "id": "boundary/cases/reject-source-only-text-list",
+      "path": "boundary/cases/reject-source-only-text-list",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "text"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/contracts.py"
+    },
+    {
+      "id": "boundary/cases/reject-source-only-threshold",
+      "path": "boundary/cases/reject-source-only-threshold",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "number"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/contracts.py"
+    },
+    {
+      "id": "boundary/cases/reject-step-larger-than-range",
+      "path": "boundary/cases/reject-step-larger-than-range",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "estimate"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/clair_schema.py"
+    },
+    {
+      "id": "boundary/cases/reject-type-mismatch",
+      "path": "boundary/cases/reject-type-mismatch",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "date"
+      ],
+      "expected": "reject expected: invalid_image",
+      "source": "clairic_runtime/embedded.py"
+    },
+    {
+      "id": "boundary/cases/reject-unknown-key",
+      "path": "boundary/cases/reject-unknown-key",
+      "kind": "boundary",
+      "doc_style": "-",
+      "field_types": [
+        "number"
+      ],
+      "expected": "reject expected: validation_error",
+      "source": "clairic_runtime/clair_schema.py"
+    }
+  ]
+}

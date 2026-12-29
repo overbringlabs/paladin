@@ -1,0 +1,11 @@
+{
+  "state": "text",
+  "images": [
+    "https://example.com/receipt.png"
+  ],
+  "fields": {
+    "when": {
+      "type": "date"
+    }
+  }
+}

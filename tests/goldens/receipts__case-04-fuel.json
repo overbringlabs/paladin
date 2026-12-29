@@ -1,0 +1,147 @@
+{
+ "fixture": "receipts/case-04-fuel",
+ "status": "accept",
+ "response": {
+  "model": "clairic-flash",
+  "answers": {
+   "merchant": {
+    "type": "text",
+    "value": "RoadFuel Station 12",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 9,
+    "raw": "\"RoadFuel Station 12\"",
+    "span": null,
+    "p_null": 7.19411930861867e-09,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9996967951806337,
+    "log_probability": -0.00030325079524118337,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "date": {
+    "type": "date",
+    "p_null": 0.005808405578136444,
+    "guess": "2026-12-11",
+    "confidence": 0.8932432738978865,
+    "value": "2026-12-11"
+   },
+   "time": {
+    "type": "time",
+    "value": "19:48:00",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 8,
+    "raw": "\"19:48\"",
+    "span": null,
+    "p_null": 3.6893937034859965e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9993499094053785,
+    "log_probability": -0.000650301995136715,
+    "confidence_method": "ar_sequence_probability",
+    "printed_value": "19:48",
+    "normalization_method": "printed_temporal_v1"
+   },
+   "volume_litres": {
+    "type": "number",
+    "value": 38.2,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "38.2",
+    "span": null,
+    "p_null": 6.274631297810463e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.8171932210403413,
+    "log_probability": -0.2018797114226345,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "price_per_litre": {
+    "type": "number",
+    "value": 1.65,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 5,
+    "raw": "1.65",
+    "span": null,
+    "p_null": 8.2123585143202e-08,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9974570608250298,
+    "log_probability": -0.0025461779366082737,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "total": {
+    "type": "number",
+    "value": 63.03,
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 6,
+    "raw": "63.03",
+    "span": null,
+    "p_null": 7.803671225695095e-07,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9989366485432761,
+    "log_probability": -0.0010639172159869759,
+    "confidence_method": "ar_sequence_probability"
+   },
+   "payment_method": {
+    "type": "enum",
+    "value": "card",
+    "valid": true,
+    "complete": true,
+    "decoder": "parallel-ar-json-scalar-v1",
+    "tokens": 4,
+    "raw": "\"card\"",
+    "span": null,
+    "p_null": 2.335593038799337e-09,
+    "p_null_method": "ar_first_token_null_probability",
+    "confidence": 0.9999974966107885,
+    "log_probability": -2.5033923449768736e-06,
+    "confidence_method": "ar_sequence_probability"
+   }
+  },
+  "truncated": false,
+  "usage": {
+   "state_tokens": 6,
+   "image_tokens": 336,
+   "schema_tokens": 1020,
+   "input_tokens": 3414,
+   "output_tokens": 37,
+   "passes": 9
+  }
+ },
+ "error": null,
+ "wall_seconds": 3.61,
+ "usage": {
+  "state_tokens": 6,
+  "image_tokens": 336,
+  "schema_tokens": 1020,
+  "input_tokens": 3414,
+  "output_tokens": 37,
+  "passes": 9
+ },
+ "shim": {
+  "native": 220,
+  "fallback": 2480,
+  "fallback_shapes": {
+   "(4096, 8192)": 320,
+   "(4096, 4096)": 560,
+   "(4096, 32)": 480,
+   "(4096, 12288)": 640,
+   "(12288, 4096)": 320,
+   "(4096, 1024)": 160
+  }
+ },
+ "expected": {
+  "request": "accept",
+  "answers": "golden pending oracle"
+ },
+ "hashes": {
+  "request_file_sha256": "ad078d381b518ec93f0a8ba0d65a086ccf7602775778718760e76a6e8dadadcd",
+  "expanded_request_sha256": "c40b39877ed42c5469659bebf0514831e30f1328b95e48300883d0463c6ab30b"
+ }
+}

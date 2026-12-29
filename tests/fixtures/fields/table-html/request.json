@@ -1,0 +1,39 @@
+{
+  "state": "<p>Payroll extract, week 50 of 2026.</p>\n<table>\n<tr><th>name</th><th>hours</th><th>rate</th><th>pay</th></tr>\n<tr><td>Ana Silva</td><td>38</td><td>21.50</td><td>817.00</td></tr>\n<tr><td>Bo Chen</td><td>41</td><td>19.75</td><td>809.75</td></tr>\n<tr><td>Cira Adams</td><td>36</td><td>24.00</td><td>864.00</td></tr>\n</table>\n<p>Week ends 2026-12-13.</p>\n",
+  "fields": {
+    "week_end": {
+      "type": "date",
+      "instructions": "The end of the payroll week."
+    },
+    "employees": {
+      "type": "list",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "text"
+          },
+          "hours": {
+            "type": "number",
+            "integer": true
+          },
+          "rate": {
+            "type": "number",
+            "decimals": 2
+          },
+          "pay": {
+            "type": "number",
+            "decimals": 2
+          }
+        }
+      },
+      "max_items": 5,
+      "instructions": "Every payroll row, in printed order."
+    },
+    "pay_total": {
+      "type": "compute",
+      "decimals": 2,
+      "instructions": "The sum of the pay column."
+    }
+  }
+}

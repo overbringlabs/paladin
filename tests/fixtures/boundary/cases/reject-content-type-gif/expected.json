@@ -1,0 +1,13 @@
+{
+  "fixture": "boundary/cases/reject-content-type-gif",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "invalid_image",
+    "error_message": "image content type is not supported"
+  },
+  "contract_sources": [
+    "clairic_runtime/embedded.py"
+  ],
+  "note": "Object form with an unsupported content type."
+}

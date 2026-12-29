@@ -1,0 +1,9 @@
+{
+  "state": "text",
+  "fields": {
+    "when": {"type": "date"},
+    "days": {"type": "list", "items": "date", "max_items": 2, "instructions": "All days."},
+    "sales": {"type": "forecast", "min": 0, "max": 10, "horizon": 2, "interval": "day", "instructions": "Units sold.\n"},
+    "ratio": {"type": "compute", "decimals": 1}
+  }
+}

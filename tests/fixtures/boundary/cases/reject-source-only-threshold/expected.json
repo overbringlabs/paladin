@@ -1,0 +1,12 @@
+{
+  "fixture": "boundary/cases/reject-source-only-threshold",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "field amount: source_only does not support typed null_threshold"
+  },
+  "contract_sources": [
+    "clairic_runtime/contracts.py"
+  ]
+}

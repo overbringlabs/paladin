@@ -1,0 +1,30 @@
+{
+ "fixture": "boundary/cases/reject-image-over-4mib",
+ "status": "reject",
+ "response": null,
+ "error": {
+  "chain": [
+   {
+    "type": "ValidationError",
+    "message": "1 validation error for PredictRequest\nimages.0\n  image exceeds the decoded byte limit [type=image_too_large, input_value={'content_type': 'image/p...FdCwAAAABJRU5ErkJggg=='}, input_type=dict]"
+   }
+  ]
+ },
+ "wall_seconds": 0.08,
+ "usage": null,
+ "shim": {
+  "native": 0,
+  "fallback": 0,
+  "fallback_shapes": {}
+ },
+ "expected": {
+  "request": "reject",
+  "http_status": 400,
+  "error_code": "image_too_large",
+  "error_message": "image exceeds the decoded byte limit"
+ },
+ "hashes": {
+  "request_file_sha256": "ce61cbccaecc2013061055f333dab3e05e5d08474f13c010967e7aa536986c1e",
+  "expanded_request_sha256": "1bc2951b8293fec2889b961cbc08f777d14363ef2a8f63dc46d199651231ceb0"
+ }
+}

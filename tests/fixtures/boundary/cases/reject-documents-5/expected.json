@@ -1,0 +1,14 @@
+{
+  "fixture": "boundary/cases/reject-documents-5",
+  "expect": {
+    "request": "reject",
+    "http_status": 400,
+    "error_code": "validation_error",
+    "error_message": "List should have at most 4 items, not 5"
+  },
+  "contract_sources": [
+    "clairic_runtime/api.py",
+    "clairic_runtime/documents.py"
+  ],
+  "note": "PredictRequest.documents has pydantic max_length=MAX_IMAGES."
+}
